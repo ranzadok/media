@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>נסו את תגיד · הצעת מחיר בדיבור</title>
+<meta property="og:title" content="נסו את תגיד בעצמכם">
+<meta property="og:description" content="אומרים משפט אחד ורואים הצעת מחיר נבנית. בלי התקנה.">
+<meta property="og:image" content="../og.png">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Heebo;src:url(../Heebo.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--ink:#10131A;--y:#FFC72C;--paper:#F7F5F0;--line:#E6E2DA;--muted:#5D6270;--green:#1FA055;--red:#B3261E;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:12px}
+.top{background:var(--ink);color:#fff;padding:20px 20px 28px;border-radius:0 0 28px 28px}
+.top .in,.wrap{max-width:560px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.brand a{color:#fff;text-decoration:none;font-weight:900;font-size:24px;letter-spacing:-.02em}
+.brand a i{color:var(--y);font-style:normal}
+.tag{background:var(--y);color:var(--ink);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.top h1{margin:18px 0 0;font-size:32px;font-weight:900;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.top p{margin:10px 0 0;color:#C9CCD4;font-size:16px;max-width:34ch}
+.wrap{padding:0 16px 56px}
+.card{background:#fff;border-radius:24px;margin-top:16px;padding:20px;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(16,19,26,.06)}
+.card h2{margin:0 0 4px;font-size:21px;font-weight:900;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:15px;margin:0}
+label.f{display:grid;gap:6px;margin-top:14px;font-weight:700;font-size:15px}
+input[type=email],#lform input:not([type=checkbox]),textarea{width:100%;font-family:inherit;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;font-size:17px}
+input[type=email]{direction:ltr;text-align:right}
+textarea{min-height:104px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{border-color:var(--ink);outline:none}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14.5px;color:var(--muted)}
+.chk input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;font-weight:900;font-size:18px;text-decoration:none;transition:transform 140ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--y);color:var(--ink)}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn[disabled]{opacity:.45;cursor:default}
+.err{color:var(--red);font-weight:700;font-size:14.5px;min-height:22px;margin:10px 0 0}
+.fine{color:var(--muted);font-size:13px;margin:12px 0 0}
+.fine a{color:inherit}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.seg button{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:16px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+details{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
+summary{font-weight:800;font-size:15px;min-height:48px;display:flex;align-items:center;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-inline-start:auto;font-size:22px;font-weight:500}
+details[open] summary::after{content:"−"}
+.pl{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.pl li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pl li:last-child{border-bottom:0}
+.pl li b{font-weight:800;white-space:nowrap}
+.mic{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:18px;background:var(--y);color:var(--ink);font-weight:900;font-size:19px;margin-top:16px;transition:transform 140ms var(--ease)}
+.mic:active{transform:scale(.97)}
+.mic svg{width:26px;height:26px}
+.mic.on{background:var(--red);color:#fff}
+.mic.on .dot{display:inline-block}
+.dot{display:none;width:10px;height:10px;border-radius:50%;background:#fff;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.say{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14.5px;font-weight:600;min-height:44px;text-align:right}
+.doc{border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;margin-top:14px}
+.doc header{background:var(--ink);color:#fff;padding:14px 16px;display:grid;gap:2px}
+.doc header b{font-size:19px;font-weight:900}
+.doc header span{font-size:13px;color:#C9CCD4}
+.doc .to{padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.doc table{width:100%;border-collapse:collapse}
+.doc td{padding:11px 16px;border-bottom:1px solid var(--line);font-size:15.5px;vertical-align:top}
+.doc td:last-child{text-align:left;white-space:nowrap;font-weight:700}
+.doc td small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.doc .tot td{border:0;padding:6px 16px;font-size:15px;color:var(--muted);font-weight:500}
+.doc .tot.big td{color:var(--ink);font-weight:900;font-size:21px;padding:8px 16px 14px}
+.row{animation:in 380ms var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.note{background:#FFF6D6;border-radius:14px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+.heard{font-size:14.5px;color:var(--muted);margin:12px 0 0}
+.heard b{color:var(--ink)}
+ul.more{margin:12px 0 0;padding:0 18px 0 0;font-size:15.5px}
+ul.more li{margin:6px 0}
+.stack{display:grid;gap:10px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){.row,.dot{animation:none}.btn,.mic{transition:none}}
+</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zj8k70pmv6");</script><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","2567203183757163");fbq("track","PageView");</script></head>
+<body>
+<div class="top"><div class="in">
+  <div class="brand"><a href="../">תגיד<i>.</i></a><span class="tag">דמו</span></div>
+  <h1 id="h1">אומרים את העבודה. ההצעה מוכנה.</h1>
+  <p id="lead">נסו בעצמכם: משפט אחד, והצעת מחיר נבנית מול העיניים.</p>
+</div></div>
+
+<main class="wrap">
+
+  <!-- שלב 1: מייל -->
+  <section class="card" id="gate" hidden>
+    <h2>מתחילים</h2>
+    <p class="sub">הדמו פתוח לניסיון אחד לכל מייל.</p>
+    <form data-clarity-mask="true" id="gf" novalidate>
+      <label class="f">המייל שלך
+        <input type="email" id="em" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+      </label>
+      <label class="chk"><input type="checkbox" id="ok"><span>עדכנו אותי במייל כשתגיד עולה ל-App Store ול-Google Play. אפשר להסיר בכל רגע.</span></label>
+      <input type="text" name="bot" id="bot" tabindex="-1" autocomplete="off" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0" aria-hidden="true">
+      <p class="err" id="gerr" role="alert"></p>
+      <button class="btn y" type="submit">לנסות עכשיו</button>
+      <p class="fine">בלי סימון התיבה, המייל נשאר במכשיר שלך ולא נשלח אלינו. <a href="../privacy.html">מדיניות פרטיות</a></p>
+    </form>
+  </section>
+
+  <!-- שלב 2: מדברים -->
+  <section class="card" id="try" hidden>
+    <h2>בחרו מחירון לדוגמה</h2>
+    <p class="sub">באפליקציה זה המחירון שלכם. כאן יש שניים לדוגמה.</p>
+    <div class="seg" role="group" aria-label="מחירון">
+      <button type="button" data-pl="plumb" aria-pressed="true">אינסטלציה</button>
+      <button type="button" data-pl="reno" aria-pressed="false">שיפוצים וצבע</button>
+    </div>
+
+    <button class="mic" id="mic" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <span id="micT">ללחוץ ולדבר</span><span class="dot" aria-hidden="true"></span>
+    </button>
+    <p class="say" id="micHint">אומרים למי ההצעה ומה העבודה, כמו שמדברים. אפשר גם להקליד.</p>
+
+    <label class="f">מה שנאמר
+      <textarea id="txt" placeholder="למשל: הצעה לדני כהן, החלפת ברז מטבח ושתי ניאגרות סמויות"></textarea>
+    </label>
+    <div class="chips" id="chips" aria-label="דוגמאות"></div>
+    <details id="plBox"><summary>מה יש במחירון לדוגמה</summary><ul class="pl" id="pl"></ul></details>
+    <p class="err" id="terr" role="alert"></p>
+    <button class="btn ink" id="go" type="button">להכין הצעה</button>
+    <p class="fine">הניסיון נספר רק כשיוצאת הצעה. אפשר לתקן את הטקסט לפני שלוחצים.</p>
+  </section>
+
+  <!-- שלב 3: ההצעה -->
+  <section class="card" id="res" hidden>
+    <h2 id="resH">ההצעה מוכנה</h2>
+    <p class="heard" id="heard"></p>
+    <div class="doc" id="doc"></div>
+    <div class="note" id="unk" hidden></div>
+    <div class="note">זו הצעה לדוגמה עם מחירון לדוגמה. שום דבר לא נשלח ללקוח.</div>
+  </section>
+
+  <section class="card" id="cta" hidden>
+    <h2>ככה זה עובד אצלכם, עם המחירון שלכם</h2>
+    <ul class="more">
+      <li>ההצעה נשלחת ללקוח בוואטסאפ, והוא מאשר וחותם מהנייד.</li>
+      <li>לקוח שלא ענה? מחכה לכם תזכורת מוכנה.</li>
+      <li>רואים בכל רגע מה פתוח, מה נסגר וכמה.</li>
+    </ul>
+    <div id="lf">
+      <h3 style="margin:18px 0 0;font-size:19px">רוצים את זה אצלכם? נעדכן אתכם ראשונים.</h3>
+      <form data-clarity-mask="true" id="lform" name="demo-leads" method="POST" data-netlify="true" netlify-honeypot="bot" novalidate>
+        <input type="hidden" name="form-name" value="demo-leads"><input type="hidden" name="src" id="lsrc"><input type="hidden" name="consent" value="כן">
+        <label class="f">שם מלא<input id="ln" name="name" autocomplete="name"></label>
+        <label class="f">טלפון<input id="lp" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="05X-XXXXXXX"></label>
+        <label class="chk"><input type="checkbox" id="lc"><span>מאשר/ת לקבל עדכונים מתגיד בוואטסאפ, ב-SMS או במייל. אפשר להסיר בכל רגע.</span></label>
+        <input type="text" name="bot" id="lbot" tabindex="-1" autocomplete="off" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0" aria-hidden="true">
+        <p class="err" id="lerr" role="alert"></p>
+        <button class="btn y" type="submit" style="width:100%">שמרו לי מקום</button>
+      </form>
+    </div>
+    <div class="stack">
+      <button class="btn line" type="button" id="again">לנסות משפט אחר</button>
+      <a class="btn line" href="../?src=demo">לדף הבית</a>
+    </div>
+    <p class="fine">בקרוב ב-App Store וב-Google Play. <a href="../privacy.html">מדיניות פרטיות</a> · <a href="../accessibility.html">הצהרת נגישות</a></p>
+  </section>
+
+</main>
+
+<script src="../r/nlu.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const r2 = n => Math.round(n*100)/100;
+const money = n => r2(Number(n)).toLocaleString("he-IL",{maximumFractionDigits:2}) + " ₪";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+let mem = {};   /* גיבוי בזיכרון כשאין אחסון במכשיר */
+const KEY = "tagid:demo";
+const state = () => LS.get(KEY) || mem;
+const save = s => { mem = s; LS.set(KEY, s); };
+
+const PL = {
+  plumb: { biz:"אינסטלציה לדוגמה", items:[["החלפת ברז מטבח",350],["החלפת ברז אמבטיה",300],["התקנת ניאגרה סמויה",900],["פתיחת סתימה",400],["החלפת סיפון",220],["התקנת דוד שמש",1400],["איתור נזילה",450],["התקנת אסלה",650]],
+    ex:["הצעה לדני כהן, החלפת ברז מטבח ושתי ניאגרות סמויות","לרונית, פתיחת סתימה והחלפת סיפון","שלושה ברזים במטבח ואיתור נזילה"] },
+  reno: { biz:"שיפוצים לדוגמה", items:[["צביעת חדר",900],["צביעת תקרה",450],["תיקון קיר גבס",350],["התקנת דלת פנים",480],["ריצוף למטר",180],["התקנת מדף",120],["החלפת שקע חשמל",150],["תליית טלוויזיה",250]],
+    ex:["לצבוע שני חדרים ותקרה אחת לאבי","הצעה לשרה לוי, צביעת חדר ותיקון קיר גבס","ריצוף 20 מטר ושני מדפים"] }
+};
+let cur = "plumb";
+const plOf = k => PL[k].items.map((x,i)=>({ id:String(i), name:x[0], price:x[1] }));
+
+function drawPl(){
+  $("pl").innerHTML = PL[cur].items.map(x=>`<li><span>${esc(x[0])}</span><b>${money(x[1])}</b></li>`).join("");
+  $("chips").innerHTML = PL[cur].ex.map(t=>`<button type="button">${esc(t)}</button>`).join("");
+  $("chips").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ $("txt").value=b.textContent; $("terr").textContent=""; $("txt").focus(); }));
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.pl===cur)));
+}
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{ cur=b.dataset.pl; drawPl(); }));
+
+/* ===== שלב 1 ===== */
+$("gf").addEventListener("submit", ev=>{
+  ev.preventDefault(); $("gerr").textContent="";
+  const em = $("em").value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ $("gerr").textContent="המייל לא נראה תקין."; return $("em").focus(); }
+  const s = state(), used = s.used || [];
+  if(used.includes(em)){ $("gerr").textContent="עם המייל הזה כבר ניסיתם את הדמו."; return; }
+  s.email = em; save(s);
+  if($("ok").checked && !$("bot").value){
+    try{ fetch("https://script.google.com/macros/s/AKfycbybRtlB2QfESEt8nBV62BpbiZhM3OEQFOKDFpL_9PusEyyuaKX_vLhHPqFWtNkk-j4qbA/exec",{method:"POST",mode:"no-cors",body:new URLSearchParams({name:em,phone:"",trade:"",src:"demo"+(((new URLSearchParams(location.search).get("src")||"").replace(/[^\w-]/g,"").slice(0,30))?"/"+(new URLSearchParams(location.search).get("src")||"").replace(/[^\w-]/g,"").slice(0,30):""),consent:"כן",bot:""})}).catch(()=>{}); }catch(e){}
+  }
+  show("try");
+});
+
+/* ===== דיבור ===== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false, base = "";
+function setMic(on){ listening = on; $("mic").classList.toggle("on", on); $("micT").textContent = on ? "מקשיב. ללחוץ כדי לסיים" : "ללחוץ ולדבר"; }
+if(!SR){ $("mic").hidden = true; $("micHint").textContent = "בדפדפן הזה אין הקלטת דיבור, אז מקלידים את המשפט. באפליקציה מדברים."; }
+$("mic").addEventListener("click", ()=>{
+  if(listening){ try{ rec && rec.stop(); }catch(e){} return; }
+  $("terr").textContent = "";
+  try{
+    rec = new SR(); rec.lang = "he-IL"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    base = $("txt").value.trim();
+    rec.onresult = e => { let t=""; for(let i=0;i<e.results.length;i++) t += e.results[i][0].transcript; $("txt").value = (base ? base+" " : "") + t.trim(); };
+    rec.onerror = e => { setMic(false); $("terr").textContent = e.error==="not-allowed" || e.error==="service-not-allowed" ? "אין הרשאה למיקרופון. אפשר לאשר בדפדפן, או להקליד את המשפט." : e.error==="no-speech" ? "לא שמעתי כלום. נסו שוב, או הקלידו." : "ההקלטה לא הצליחה. אפשר להקליד את המשפט."; };
+    rec.onend = () => setMic(false);
+    rec.start(); setMic(true);
+  }catch(e){ setMic(false); $("terr").textContent = "ההקלטה לא הצליחה. אפשר להקליד את המשפט."; }
+});
+
+/* ===== שלב 2: בניית ההצעה ===== */
+function build(text){
+  const pl = plOf(cur), q = (window.tagidParse && window.tagidParse(pl, text)) || { items:[] };
+  const lines = [], unknown = [];
+  for(const it of q.items || []){
+    const qty = Number(it.qty) > 0 ? Number(it.qty) : 1;
+    let p = it.id != null ? pl.find(x => x.id === it.id) : null;
+    if(!p && it.name) p = pl.find(x => x.name === String(it.name).trim());   /* שירות מהמחירון שנאמר עם מחיר אחר */
+    if(p) lines.push({ name:p.name, qty, unit: Number(it.price) > 0 ? Number(it.price) : p.price });
+    else if(it.name && Number(it.price) > 0) lines.push({ name:String(it.name).trim(), qty, unit:Number(it.price) });
+    else if(it.name) unknown.push(String(it.name).trim());
+  }
+  const sum = r2(lines.reduce((s,l)=>s+l.unit*l.qty,0)), vat = r2(sum*.18);
+  return { pl:cur, text, client:(q.client||"").trim(), lines, unknown, sum, vat, total:r2(sum+vat), at:Date.now() };
+}
+$("go").addEventListener("click", ()=>{
+  const text = $("txt").value.trim(); $("terr").textContent = "";
+  if(listening){ try{ rec && rec.stop(); }catch(e){} }
+  if(text.length < 3){ $("terr").textContent = "אמרו או הקלידו משפט אחד על העבודה."; return $("txt").focus(); }
+  const d = build(text);
+  if(!d.lines.length){ $("terr").textContent = "לא מצאתי במשפט שירות מהמחירון לדוגמה. פתחתי לכם את הרשימה למטה. הניסיון לא נספר."; $("plBox").open = true; return $("txt").focus(); }
+  const s = state(); s.n = (s.n||0)+1; s.last = d; save(s); if(window.tgEv) tgEv("quote");
+  render(d, true); show("res");
+});
+
+/* ===== שלב 3 ===== */
+function render(d, fresh){
+  const P = PL[d.pl] || PL.plumb, dt = new Date(d.at).toLocaleDateString("he-IL");
+  $("resH").textContent = fresh ? "ההצעה מוכנה" : "ההצעה שהכנתם בדמו";
+  $("heard").innerHTML = `אמרתם: <b>${esc(d.text)}</b>`;
+  const rows = d.lines.map((l,i)=>`<tr class="row" style="animation-delay:${fresh?120+i*110:0}ms"><td>${esc(l.name)}${l.qty>1?`<small>${l.qty} × ${money(l.unit)}</small>`:""}</td><td>${money(l.unit*l.qty)}</td></tr>`).join("");
+  const n = d.lines.length, dl = k => fresh ? 160+(n+k)*110 : 0;
+  $("doc").innerHTML = `<header><b>${esc(P.biz)}</b><span>הצעת מחיר · ${dt}</span></header>
+    <div class="to">עבור: <b>${esc(d.client || "לקוח לדוגמה")}</b></div>
+    <table><tbody>${rows}
+    <tr class="tot row" style="animation-delay:${dl(0)}ms"><td>סה״כ לפני מע״מ</td><td>${money(d.sum)}</td></tr>
+    <tr class="tot row" style="animation-delay:${dl(1)}ms"><td>מע״מ 18%</td><td>${money(d.vat)}</td></tr>
+    <tr class="tot big row" style="animation-delay:${dl(2)}ms"><td>לתשלום</td><td>${money(d.total)}</td></tr></tbody></table>`;
+  if(d.unknown.length){ $("unk").hidden = false; $("unk").textContent = `לא נכלל, כי אין לזה מחיר במחירון לדוגמה: ${d.unknown.join(", ")}. באפליקציה מוסיפים שירות חדש למחירון בלחיצה.`; } else $("unk").hidden = true;
+}
+function show(step){
+  $("gate").hidden = step!=="gate"; $("try").hidden = step!=="try"; $("res").hidden = step!=="res"; $("cta").hidden = step!=="res";
+  if(step==="res"){ $("h1").textContent = "זה לקח משפט אחד."; $("lead").textContent = "בלי להקליד שורות, בלי מחשבון ובלי לחפש את המחירון."; }
+  window.scrollTo(0,0);
+}
+
+/* ===== השארת פרטים אחרי הדמו ===== */
+$("again").addEventListener("click",()=>{ $("txt").value=""; show("try"); $("h1").textContent=H1; $("lead").textContent=LEAD; });
+const H1=$("h1").textContent, LEAD=$("lead").textContent;
+$("lform").addEventListener("input",()=>{ if(window.tgEv) tgEv("start"); });
+$("lform").addEventListener("submit", ev=>{ ev.preventDefault(); const er=$("lerr"); er.textContent="";
+  const n=$("ln").value.trim(), ph=$("lp").value.trim();
+  if(!n){ er.textContent="חסר שם מלא."; return $("ln").focus(); }
+  if(!/^[0-9+\-\s]{9,15}$/.test(ph)){ er.textContent="מספר הטלפון לא נראה תקין."; return $("lp").focus(); }
+  if(!$("lc").checked){ er.textContent="צריך לאשר שנחזור אליך."; return; }
+  if($("lbot").value) return;
+  const sr=(new URLSearchParams(location.search).get("src")||"").replace(/[^\w-]/g,"").slice(0,30), d=(state().last||{});
+  try{ fetch("https://script.google.com/macros/s/AKfycbybRtlB2QfESEt8nBV62BpbiZhM3OEQFOKDFpL_9PusEyyuaKX_vLhHPqFWtNkk-j4qbA/exec",{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({name:n,phone:ph,trade:(PL[d.pl]||{}).biz?(d.pl==="reno"?"שיפוצים":"אינסטלציה"):"",src:"demo-lead"+(sr?"/"+sr:""),consent:"כן",bot:""})}); }catch(e){}
+  try{ $("lsrc").value="demo-lead"+(sr?"/"+sr:""); fetch(location.pathname.replace(/[^/]*$/,""),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData($("lform"))).toString()}).catch(()=>{}); }catch(e){}
+  if(window.tgEv) tgEv("sent"); if(window.fbq) fbq("track","Lead");
+  $("lf").innerHTML=`<div class="note" style="margin-top:16px"><b>נרשמת ✓</b><br>נעדכן אותך ראשון כשתגיד יוצאת.</div>`;
+});
+
+/* ===== פתיחה ===== */
+drawPl();
+(function(){ const s = state();
+  if(s.last && (s.n || (s.used||[]).length)){ render(s.last, false); return show("res"); }
+  show("try");
+})();
+})();
+</script>
+<script>
+/* מונה ביקורים אנונימי: שלב + מקור + מזהה אקראי לביקור. בלי שם, טלפון או עוגיות. */
+window.tgEv=(function(){ var U="https://pldnasuwffdztpjlskzv.supabase.co/rest/v1/site_events", K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBsZG5hc3V3ZmZkenRwamxza3p2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMDU2NzksImV4cCI6MjExMDc4MTY3OX0.78FmUvZHsJC9X370ZJgOhetTy9PADWccwczQH0G8mMU", P="demo", seen={}, sid="";
+  try{ sid=sessionStorage.getItem("tg_sid")||""; if(!sid){ sid=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4); sessionStorage.setItem("tg_sid",sid); } }catch(e){ sid=Math.random().toString(36).slice(2,12); }
+  var src=""; try{ src=(new URLSearchParams(location.search).get("src")||"").slice(0,40); }catch(e){}
+  if(/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) return function(){};
+  return function(ev){ if(seen[ev]) return; seen[ev]=1;
+    try{ fetch(U,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K,Prefer:"return=minimal"},body:JSON.stringify({ev:ev,page:P,src:src||null,sid:sid})}).catch(function(){}); }catch(e){} }; })();
+tgEv("demo");
+</script>
+</body>
+</html>

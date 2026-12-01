@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<script>try{var u=new URL(location.href);if(!u.searchParams.get("src")){u.searchParams.set("src","p-inst");history.replaceState(null,"",u);}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הצעת מחיר לאינסטלטור, בקול · תגיד</title>
+<meta name="description" content="אינסטלטור? אומרים את העבודה במשפט אחד, והלקוח מקבל הצעת מחיר כתובה לאישור. 5 הצעות ראשונות חינם, בלי הרשמה.">
+<meta property="og:title" content="הצעת מחיר לאינסטלטור, בקול · תגיד">
+<meta property="og:description" content="אומרים את העבודה, וההצעה יוצאת ללקוח עוד מהשטח. 5 הצעות ראשונות חינם.">
+<meta name="theme-color" content="#10131A">
+<link rel="icon" href="mark.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Heebo;src:url(Heebo.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--ink:#10131A;--y:#FFC72C;--paper:#F7F5F0;--muted:#9CA0AB;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+html{overflow-x:clip}
+body{font-family:Heebo,system-ui,sans-serif;background:var(--ink);color:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100dvh}
+main{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px calc(36px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:24px}
+.brand img{width:44px;height:44px}
+.brand i{color:var(--y);font-style:normal}
+h1{font-size:42px;line-height:1.05;letter-spacing:-1px;font-weight:900;margin:26px 0 10px;text-wrap:balance;position:relative}
+h1 span{color:var(--y)}
+.lead{font-size:18px;color:#D5D7DD;margin:0;position:relative}
+ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+li{display:flex;gap:12px;align-items:flex-start;font-size:17px;font-weight:600}
+li:before{content:"";flex:none;width:24px;height:24px;margin-top:2px;border-radius:8px;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310131A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/15px no-repeat}
+li small{display:block;font-weight:500;color:var(--muted);font-size:15px}
+.money{margin:34px 0 0;background:#FFF6DC;color:#10131A;border-radius:28px;padding:22px 20px}.money h2{margin:0 0 14px;font-size:27px;line-height:1.15;font-weight:900}.money h2 span{color:#B45309}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.mrow>div{flex:1;background:#fff;border-radius:18px;padding:12px;text-align:center}.mrow small{display:block;font-size:13px;color:#5D6270;font-weight:700}.mrow b{display:block;font-size:28px;font-weight:900;direction:ltr}.mrow b i{display:block;font-style:normal;font-size:13px;color:#5D6270;font-weight:700;direction:rtl}.mrow .vs{flex:none;background:none;padding:0;font-weight:900;color:#5D6270}
+.money p{margin:12px 2px 0;font-weight:700;font-size:16px}.money .ill{display:block;margin-top:8px;color:#8a8f9c;font-size:12px}
+.why{margin:34px 0 0}.why h2{font-size:28px;line-height:1.15;font-weight:900;margin:0 0 8px;letter-spacing:-.01em}.why h2 span{color:var(--y)}.why-sub{color:#C9CCD3;margin:0 0 16px;font-size:16px}
+.why ol{list-style:none;margin:0;padding:0;counter-reset:w;display:grid;gap:10px}.why ol li{counter-increment:w;display:block;background:#1A1E27;border-radius:20px;padding:14px 16px 14px 16px;position:relative;padding-inline-start:56px}
+.why ol li:before{content:counter(w);position:absolute;inset-inline-start:14px;top:14px;width:30px;height:30px;border-radius:10px;background:var(--y);color:var(--ink);font-weight:900;display:grid;place-items:center;margin:0}
+.why ol li b{display:block;font-size:17px;color:#fff}.why ol li span{display:block;color:#C9CCD3;font-size:15px;margin-top:2px}
+.why-plus{margin:14px 2px 0;color:#C9CCD3;font-size:15px}.why-plus b{color:var(--y)}.why .cta{margin-top:16px}
+.card{background:#FFF6DC;color:var(--ink);border-radius:28px;padding:24px 20px}
+.card h2{margin:0 0 4px;font-size:26px;line-height:1.15;font-weight:900}
+.card .sub{margin:0 0 16px;color:#3b3420;font-size:16px}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;font-weight:700;font-size:16px}
+input,select{font:inherit;font-size:17px;min-height:54px;border-radius:16px;border:2px solid #E3D6AE;background:#fff;padding:0 16px;color:var(--ink);width:100%}
+input:focus,select:focus{outline:none;border-color:var(--ink)}
+input[aria-invalid=true]{border-color:#9b1c1c}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;line-height:1.4}
+.ck input{min-height:24px;width:24px;flex:none;margin:1px 0 0;accent-color:var(--ink)}
+.err{color:#9b1c1c;font-weight:700;min-height:1.4em;margin:0;font-size:15px}
+button{font:inherit;font-weight:900;font-size:19px;min-height:58px;border:0;border-radius:999px;background:var(--ink);color:var(--y);cursor:pointer;transition:transform .16s var(--ease),opacity .2s}
+button:active{transform:scale(.97)}
+button[disabled]{opacity:.6}
+.ok{text-align:center;padding:18px 6px}
+.ok b{display:block;font-size:30px;font-weight:900}
+.ok p{margin:8px 0 0;font-size:17px;color:#3b3420}
+.fine{color:var(--muted);font-size:13px;margin:22px 0 0;text-align:center}
+
+/* 3D hero */
+.hero{position:relative;overflow:hidden;overflow:clip;margin:0 -22px;padding:0 22px}
+.glow{position:absolute;width:760px;height:760px;left:50%;top:150px;margin-left:-380px;border-radius:50%;background:radial-gradient(circle,rgba(255,199,44,.34),rgba(255,199,44,0) 62%);pointer-events:none}
+.floor{position:absolute;left:-40%;right:-40%;bottom:-6%;height:46%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 60px);transform:perspective(700px) rotateX(66deg);transform-origin:50% 0;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.stage{position:relative;height:480px;margin:0 -22px;overflow:hidden;overflow:clip;perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.rig{position:absolute;left:50%;top:14px;width:210px;height:454px;margin-left:-105px;transform-style:preserve-3d;will-change:transform}
+.ph{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:40px;background:#000;padding:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 2px #2b303c}
+.face img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:32px;display:block;background:#F7F5F0}
+.face.b{transform:rotateY(180deg)}
+.edge{position:absolute;top:14px;bottom:14px;width:14px;background:linear-gradient(90deg,#1b1f29,#3a404d,#1b1f29);border-radius:7px}
+.edge.l{left:-7px;transform:rotateY(90deg)}.edge.r{right:-7px;transform:rotateY(-90deg)}
+.shadow{position:absolute;left:50%;bottom:4px;width:250px;height:40px;margin-left:-125px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.65),transparent 70%);filter:blur(4px)}
+.chip3{position:absolute;left:50%;top:50%;white-space:nowrap;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:rgba(27,31,42,.82);border:1px solid rgba(255,255,255,.12);color:var(--paper);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(0,0,0,.4);will-change:transform}
+.chip3.y{background:var(--y);color:var(--ink);border-color:transparent}
+.chip3.g{background:#1FA855;color:#fff;border-color:transparent}
+.step{position:relative;text-align:center;margin:-6px 0 0;min-height:64px}
+.step b{display:block;font-size:22px;font-weight:900}
+.step span{color:#c4c7cf;font-size:16px}
+.step em{font-style:normal;font-size:12px;font-weight:800;background:rgba(255,199,44,.16);color:var(--y);padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:2px}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0 0}
+.dots i{width:7px;height:7px;border-radius:9px;background:#3a3f4b;transition:width .3s var(--ease),background-color .3s}
+.dots i.on{width:22px;background:var(--y)}
+.free{text-align:start;margin:8px 0 18px;font-size:15px;font-weight:700;color:#FFC72C}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;margin:22px 0 30px;text-decoration:none;font-weight:900;font-size:19px;min-height:58px;border-radius:999px;background:var(--y);color:var(--ink);transition:transform .16s var(--ease)}
+.cta:active{transform:scale(.97)}
+.persp{perspective:1100px}
+.card{transform-origin:50% 0;will-change:transform;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.dots i{transition:none}}
+.soc{display:flex;gap:10px}.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);color:#F7F5F0;transition:background-color .2s,transform .16s}.soc a:active{transform:scale(.95)}.soc svg{width:22px;height:22px}@media (hover:hover){.soc a:hover{background:#FFC72C;color:#10131A}}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.card :focus-visible{outline-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+.tgx{margin:34px auto 0;max-width:620px;background:#10131A;color:#fff;border-radius:28px;padding:24px 18px}
+.tgx h2{margin:0 0 14px;font-size:27px;line-height:1.15;font-weight:900}.tgx h2 span{color:#FFC72C}
+.tgx .wq{background:#1B1F29;border-radius:18px;padding:14px;margin-top:10px}.tgx .wq>b{display:block;font-size:17px;line-height:1.3;margin-bottom:10px}
+.tgx .wa{display:flex;gap:8px}.tgx .wa p{flex:1;margin:0;border-radius:12px;padding:10px;font-size:14px;line-height:1.35;font-weight:700}
+.tgx .wa small{display:block;font-size:12px;font-weight:800;margin-bottom:3px}.tgx .n{background:#2A2E38;color:#C9CCD4}.tgx .y{background:#FFC72C;color:#10131A}
+.tgx .leak{margin-top:18px;background:#fff;color:#10131A;border-radius:20px;padding:18px 16px}.tgx .leak h3{margin:0;font-size:21px;font-weight:900;line-height:1.2}
+.tgx .lsub{margin:4px 0 10px;color:#6B7080;font-size:14px}.tgx .leak label{display:block;font-weight:800;font-size:15px;margin-top:12px}
+.tgx .leak input[type=number]{display:block;width:100%;box-sizing:border-box;min-height:48px;margin-top:6px;border:1.5px solid #D8D5CC;border-radius:12px;padding:0 12px;font:inherit;font-size:18px;direction:ltr;text-align:right}
+.tgx .leak input[type=range]{display:block;width:100%;margin-top:8px;accent-color:#10131A;min-height:32px}.tgx output{color:#B45309}
+.tgx .lres{margin-top:14px;background:#FFF6DC;border-radius:14px;padding:14px;font-weight:700;font-size:15px;line-height:1.45}.tgx .lres b{font-size:22px;font-weight:900}
+.tgx .lcta{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:12px;border-radius:16px;background:#FFC72C;color:#10131A;font-weight:900;font-size:18px;text-decoration:none}
+.tgx .lcta:active{transform:scale(.97)}
+.eve{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:#10131A;color:#fff;border-radius:16px;padding:12px 16px;font-weight:800;font-size:16px}.eve b{color:#FFC72C;font-size:30px;font-weight:900}.jfaq{margin:26px auto 0;max-width:620px}.jfaq details{background:rgba(255,255,255,.06);border-radius:16px;margin-top:8px;padding:0 16px}.jfaq summary{min-height:52px;display:flex;align-items:center;font-weight:800;font-size:16px;cursor:pointer;list-style:none}.jfaq summary::-webkit-details-marker{display:none}.jfaq p{margin:0 0 14px;color:#C9CCD4;font-size:15px;line-height:1.5}.trades{color:#C9CCD4;font-size:15px;margin:6px 0 12px}.ba{display:flex;align-items:stretch;gap:8px;margin:0 0 14px}.ba p{flex:1;margin:0;border-radius:14px;padding:10px 12px;font-weight:800;font-size:15px;line-height:1.3}.ba small{display:block;font-size:12px;font-weight:700;margin-bottom:2px}.ba .n{background:#2A2F3A;color:#C9CCD4}.ba .y{background:#FFC72C;color:#10131A}.ba b{align-self:center;font-size:13px;color:#FFC72C}</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zj8k70pmv6");</script><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","2567203183757163");fbq("track","PageView");</script><style>/* דף נקי: כותרת, תיבה, כפתור אחד */
+main.clean>*:not(.brand):not(section:first-of-type),main.clean #hApp,main.clean .hero>.lead,main.clean .hero>.free~*{display:none!important}
+.pill0{display:inline-block;background:rgba(255,199,44,.14);color:#FFC72C;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<main class="clean">
+  <div class="brand"><img src="mark.svg" alt=""><b>תגיד<i>.</i></b></div>
+
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
+    <p class="pill0">מהשטח. במשפט אחד.</p>
+    <h1>הצעת מחיר בקול.<br><span>נסגר בכתב.</span></h1>
+    <p class="promise" style="margin:10px 0 2px;font-size:21px;font-weight:900;line-height:1.25;color:#fff">העסק שלך מסודר.<br><span style="color:#FFC72C">בלי לשבת על ניירת.</span></p>
+    <p style="margin:0 0 6px;font-size:15.5px;line-height:1.4;color:#C9CCD3">אומרים את העבודה במשפט אחד, וכל השאר מסתדר לבד: ההצעה, המחירון, המע״מ והתזכורות. אין מה ללמוד.</p>
+    <p class="trades">לאינסטלטורים: ברז, ניאגרה, סתימה, דוד. אומרים וזה נכתב.</p>
+    <ul class="kzn" style="list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px;text-align:right;font-size:15px;line-height:1.35">
+      <li><b style="color:#FFC72C">כסף:</b> כתוב וחתום, בלי ויכוחים</li>
+      <li><b style="color:#FFC72C">זמן:</b> יוצא מהאוטו, לא בערב</li>
+      <li><b style="color:#FFC72C">נוחות:</b> משפט אחד, בלי להקליד</li>
+      <li><b style="color:#FFC72C">סדר:</b> רואים מי אישר ומי עוד לא ענה</li>
+    </ul>
+    <form class="tryq" id="tryq" style="margin:14px 0 14px;background:#fff;border-radius:24px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.35);direction:rtl">
+      <label for="tq" style="display:block;color:#10131A;font-weight:900;font-size:19px;margin:0 2px 8px">נסו עכשיו: כתבו מה העבודה 👇</label>
+      <textarea id="tq" rows="2" style="width:100%;font:inherit;font-size:17px;border:2px solid #FFC72C;border-radius:14px;padding:12px;resize:none;color:#10131A" placeholder="למשל: הצעה ליוסי, החלפת ברז מטבח 350 שקל"></textarea>
+      <button type="submit" style="margin-top:8px;width:100%;min-height:58px;border:0;border-radius:999px;background:#10131A;color:#FFC72C;font:inherit;font-weight:900;font-size:21px">תבנו לי הצעה ←</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0;align-items:center"><span style="font-size:13px;color:#6b7080;font-weight:700">או דוגמה בלחיצה:</span>
+        <button type="button" class="tqx" style="border:0;background:#FFF3CF;color:#10131A;border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;font-weight:700">ברז מטבח ושתי ניאגרות סמויות</button>
+        <button type="button" class="tqx" style="border:0;background:#FFF3CF;color:#10131A;border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;font-weight:700">פתיחת סתימה והחלפת סיפון</button>
+      </div>
+      <p style="text-align:center;color:#6b7080;font-size:13px;margin:8px 0 0">בלי הרשמה ובלי התקנה · מחירון לדוגמה</p>
+    </form>
+    <p class="free"><b>5 הצעות ראשונות חינם, בלי הרשמה.</b> רואים את כל ההצעה, בלי מנעול.<br><small>בקרוב ב-App Store וב-Google Play</small></p>
+    <a class="cta" id="hApp" href="app/" style="margin:16px 0 10px">או ישר לאפליקציה ←</a>
+    <p class="lead">תוספת באמצע עבודה? אומרים אותה, הלקוח מאשר, ואין ויכוח בחשבון. רואים מי אישר ומי עוד לא ענה. בקרוב ב-App Store וב-Google Play.</p>
+    <script>(function(){var a=document.getElementById("hApp"),sr="";try{sr=new URLSearchParams(location.search).get("src")||"";}catch(_){} if(sr)a.href="app/?src="+encodeURIComponent(sr.replace(/[^\w-]/g,"").slice(0,30)); a.addEventListener("click",function(){window.tgEv&&tgEv("toapp"); window.fbq&&fbq("track","StartTrial");});})();</script>
+    <script>(function(){var f=document.getElementById("tryq"),t=document.getElementById("tq");
+      f.querySelectorAll(".tqx").forEach(function(b){b.addEventListener("click",function(){t.value=b.textContent; if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit",{cancelable:true}));});});
+      t.addEventListener("keydown",function(e){ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit",{cancelable:true})); } }); t.setAttribute("enterkeyhint","go");
+      t.addEventListener("focus",function(){window.tgEv&&tgEv("open");});
+      f.addEventListener("submit",function(e){e.preventDefault();var v=t.value.trim()||t.placeholder.replace(/^למשל:\s*/,"");var sr="";try{sr=new URLSearchParams(location.search).get("src")||"";}catch(_){}
+        window.tgEv&&tgEv("open");location.href="demo/?pl=plumb&t="+encodeURIComponent(v.slice(0,200))+(sr?"&src="+encodeURIComponent(sr):"");});})();</script>
+      </section>
+
+
+  <section class="ordr" aria-labelledby="ordH" style="display:block!important;margin:18px 0 0;background:#171B24;border:1px solid #2A3040;border-radius:24px;padding:18px 0 14px;direction:rtl">
+    <h2 id="ordH" style="margin:0 16px 4px;font-size:22px;font-weight:900;color:#fff;line-height:1.2">ואחרי ששלחתם? <span style="color:#FFC72C">הכול במקום אחד.</span></h2>
+    <p style="margin:0 16px 12px;font-size:15px;color:#C9CCD3;line-height:1.4">לא רק הצעה. כל העסק מסודר, ואין מה ללמוד.</p>
+    <div id="ordC" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none"><div class="os" style="flex:0 0 86%;scroll-snap-align:center;background:#F7F5F0;border-radius:18px;padding:12px 14px;color:#10131A;min-height:236px;display:flex;flex-direction:column">
+        <small style="font-size:12px;font-weight:800;color:#8A6A00">ההצעות</small><b style="font-size:18px;font-weight:900;margin:0 0 6px">מי אישר, ומי עוד לא ענה</b><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #E2DED4"><span><b style="font-size:15px">משה כהן</b><small style="display:block;color:#5b6070;font-size:12.5px">החלפת ברז מטבח · 708 ₪</small></span><b style="font-size:12.5px;color:#1a9b55;background:#E3F5EA;border-radius:999px;padding:4px 9px;white-space:nowrap">אושרה ✓</b></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #E2DED4"><span><b style="font-size:15px">רונית לוי</b><small style="display:block;color:#5b6070;font-size:12.5px">לוח חשמל · 3,304 ₪</small></span><b style="font-size:12.5px;color:#8A6A00;background:#FFF1BF;border-radius:999px;padding:4px 9px;white-space:nowrap">לא ענתה</b></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;"><span><b style="font-size:15px">יוסי מזרחי</b><small style="display:block;color:#5b6070;font-size:12.5px">דלת פנים · 566 ₪</small></span><b style="font-size:12.5px;color:#4A5060;background:#ECEAE4;border-radius:999px;padding:4px 9px;white-space:nowrap">נשלחה היום</b></div></div><div class="os" style="flex:0 0 86%;scroll-snap-align:center;background:#F7F5F0;border-radius:18px;padding:12px 14px;color:#10131A;min-height:236px;display:flex;flex-direction:column">
+        <small style="font-size:12px;font-weight:800;color:#8A6A00">היום</small><b style="font-size:18px;font-weight:900;margin:0 0 6px">מה לעשות עכשיו</b><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #E2DED4"><span><b style="font-size:15px">להזכיר לרונית</b><small style="display:block;color:#5b6070;font-size:12.5px">התזכורת כבר כתובה</small></span><b style="font-size:12.5px;color:#10131A;background:#FFC72C;border-radius:999px;padding:4px 9px;white-space:nowrap">שליחה ←</b></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #E2DED4"><span><b style="font-size:15px">לגבות ממשה</b><small style="display:block;color:#5b6070;font-size:12.5px">נשאר לתשלום 495 ₪</small></span><b style="font-size:12.5px;color:#10131A;background:#FFC72C;border-radius:999px;padding:4px 9px;white-space:nowrap">בקשת תשלום</b></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;"><span><b style="font-size:15px">לבקש המלצה מדני</b><small style="display:block;color:#5b6070;font-size:12.5px">עבר יום מסיום העבודה</small></span><b style="font-size:12.5px;color:#10131A;background:#FFC72C;border-radius:999px;padding:4px 9px;white-space:nowrap">לבקש ←</b></div></div><div class="os" style="flex:0 0 86%;scroll-snap-align:center;background:#F7F5F0;border-radius:18px;padding:12px 14px;color:#10131A;min-height:236px;display:flex;flex-direction:column">
+        <small style="font-size:12px;font-weight:800;color:#8A6A00">הלקוחות</small><b style="font-size:18px;font-weight:900;margin:0 0 6px">כל לקוח, וכל מה שעשיתם אצלו</b><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #E2DED4"><span><b style="font-size:15px">משה כהן · רעננה</b><small style="display:block;color:#5b6070;font-size:12.5px">2 הצעות · האחרונה אושרה</small></span><b style="font-size:12.5px;color:#4A5060;background:#ECEAE4;border-radius:999px;padding:4px 9px;white-space:nowrap">708 ₪</b></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #E2DED4"><span><b style="font-size:15px">רונית לוי · חיפה</b><small style="display:block;color:#5b6070;font-size:12.5px">הצעה אחת · ממתינה</small></span><b style="font-size:12.5px;color:#4A5060;background:#ECEAE4;border-radius:999px;padding:4px 9px;white-space:nowrap">3,304 ₪</b></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;"><span><b style="font-size:15px">דני לוי · חיפה</b><small style="display:block;color:#5b6070;font-size:12.5px">עבודה שהסתיימה</small></span><b style="font-size:12.5px;color:#1a9b55;background:#E3F5EA;border-radius:999px;padding:4px 9px;white-space:nowrap">שולם ✓</b></div></div><div class="os" style="flex:0 0 86%;scroll-snap-align:center;background:#F7F5F0;border-radius:18px;padding:12px 14px;color:#10131A;min-height:236px;display:flex;flex-direction:column">
+        <small style="font-size:12px;font-weight:800;color:#8A6A00">העסק שלי</small><b style="font-size:18px;font-weight:900;margin:0 0 6px">הלוגו, המחירון והתנאים שלכם</b><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #E2DED4"><span><b style="font-size:15px">המחירון</b><small style="display:block;color:#5b6070;font-size:12.5px">נבנה לבד מכל מחיר שאמרתם</small></span><b style="font-size:12.5px;color:#4A5060;background:#ECEAE4;border-radius:999px;padding:4px 9px;white-space:nowrap">11 פריטים</b></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #E2DED4"><span><b style="font-size:15px">מקדמה</b><small style="display:block;color:#5b6070;font-size:12.5px">נסגרת עם החתימה</small></span><b style="font-size:12.5px;color:#4A5060;background:#ECEAE4;border-radius:999px;padding:4px 9px;white-space:nowrap">30%</b></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;"><span><b style="font-size:15px">מה לא כלול</b><small style="display:block;color:#5b6070;font-size:12.5px">מופיע בכל הצעה</small></span><b style="font-size:12.5px;color:#1a9b55;background:#E3F5EA;border-radius:999px;padding:4px 9px;white-space:nowrap">מוגדר ✓</b></div></div></div>
+    <div id="ordD" aria-hidden="true" style="display:flex;justify-content:center;gap:6px;margin:10px 0 0"><i style="width:7px;height:7px;border-radius:50%;background:#FFC72C"></i><i style="width:7px;height:7px;border-radius:50%;background:#3A4154"></i><i style="width:7px;height:7px;border-radius:50%;background:#3A4154"></i><i style="width:7px;height:7px;border-radius:50%;background:#3A4154"></i></div>
+    <p style="margin:6px 16px 0;font-size:12px;color:#8A8F9C;text-align:center">מחליקים לצד · המחשה</p>
+    <script>(function(){var c=document.getElementById("ordC"),d=document.getElementById("ordD").children;if(!c)return;c.addEventListener("scroll",function(){var w=c.firstElementChild.offsetWidth+10,i=Math.round(Math.abs(c.scrollLeft)/w);for(var k=0;k<d.length;k++)d[k].style.background=k===i?"#FFC72C":"#3A4154";},{passive:true});})();</script>
+  </section>
+  <section class="hero" style="margin-top:8px">
+    <div class="stage" id="stage" aria-label="מסכים אמיתיים מתוך תגיד. אפשר לסובב באצבע.">
+      <div class="shadow" id="shd"></div>
+      <div class="rig" id="rig">
+        <div class="ph" id="ph"><div class="face a"><img id="fa" alt=""></div><div class="face b"><img id="fb" alt=""></div><div class="edge l"></div><div class="edge r"></div></div>
+      </div>
+      <div class="chip3 y" data-o="0">₪ 2,537 · הצעה מוכנה</div>
+      <div class="chip3 g" data-o="1">נחתם ✓</div>
+      <div class="chip3" data-o="2">🎙️ "צילום אירוע ואלבום"</div>
+      <div class="chip3" data-o="3">לקוח חדש · 23:40</div>
+    </div>
+    <small class="ill" style="display:block;text-align:center;margin-top:6px">המחשה</small>
+    <div class="step" aria-live="polite"><b id="stT"></b><span id="stS"></span></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <a class="cta" href="app/" id="midApp">לנסות בחינם עכשיו ←</a>
+  </section>
+
+  <ul>
+    <li><span>הצעת מחיר במשפט אחד<small>מדברים בעברית רגילה, והמחירים נלקחים מהמחירון שלך.</small></span></li>
+    <li><span>הלקוח מאשר וחותם מהנייד<small>שולחים בוואטסאפ, בלי להדפיס ובלי להיפגש.</small></span></li>
+    <li><span>בקרוב: המשרד. איש מכירות ועוזר אישי<small>הלקוח מקבל הערכת מחיר לבד ואתם רק מאשרים. העוזר אומר מה יש היום, את מי לחזור אליו ומה יעזור לסגור יותר עבודות.</small><button type="button" id="offBtn" style="margin-top:8px;align-self:flex-start;background:none;border:1.5px solid #FFC72C;color:#FFC72C;border-radius:999px;padding:8px 16px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:44px">רוצים להיות הראשונים? ←</button></span></li>
+  </ul>
+
+
+  <section class="money" aria-labelledby="monH">
+    <h2 id="monH">כמה שווה הצעה<br><span>שיוצאת ראשונה?</span></h2>
+    <div class="mrow"><div><small>עבודה אחת שנסגרה</small><b>2,537 ₪</b></div><div class="vs">מול</div><div><small>המסלול המקצועי</small><b>89 ₪<i>לחודש</i></b></div></div>
+    <div class="eve"><span>והערב שאתם מבלים על ניירת?</span><b>?</b></div>
+    <p>עבודה אחת כזו מכסה את המנוי ליותר משנתיים. המחירים כוללים מע״מ, בלי תוספות ובלי התחייבות.</p>
+    <small class="ill">המחשה · הסכום לקוח מההצעה לדוגמה</small>
+  </section>
+  <div class="persp"><div class="card" id="box">
+    <h2>בשטח עכשיו? נשלח לכם את הלינק לוואטסאפ</h2>
+    <p class="sub">פותחים כשנוח. 5 הצעות חינם, בלי הרשמה ובלי כרטיס אשראי.</p>
+    <form data-clarity-mask="true" name="leads" method="POST" id="f" data-netlify="true" netlify-honeypot="bot" novalidate>
+      <input type="hidden" name="form-name" value="leads">
+      <input type="hidden" name="src" id="src">
+      <p hidden><label>לא למלא <input name="bot"></label></p>
+      <label>שם (לא חובה)<input name="name" id="n" autocomplete="name"></label>
+      <label>טלפון<input name="phone" id="p" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" required></label>
+      <input type="hidden" name="trade" id="t" value="">
+      <label class="ck"><input type="checkbox" name="consent" value="כן" id="c"> מאשר/ת לקבל עדכונים מתגיד בוואטסאפ, ב-SMS או במייל. אפשר להסיר בכל רגע.</label>
+      <p class="err" id="e" role="alert"></p>
+      <button type="submit" id="go">שלחו לי את הלינק ←</button>
+    </form>
+  </div></div>
+<section class="tgx" aria-labelledby="whoH">
+  <h2 id="whoH">ביום עמוס, <span>מי עושה את זה?</span></h2>
+  <div class="who">
+    <div class="wq"><b>לקוח ביקש הצעה ב-21:00. מי שולח אותה?</b><div class="wa"><p class="n"><small>בלי תגיד</small>אתם, מחר בערב. אם תזכרו.</p><p class="y"><small>עם תגיד</small>אתם, עוד מהשטח, במשפט אחד.</p></div></div>
+    <div class="wq"><b>הלקוח פתח את ההצעה ושתק. מי מזכיר לו?</b><div class="wa"><p class="n"><small>בלי תגיד</small>אף אחד. לא יודעים אם ראה.</p><p class="y"><small>עם תגיד</small>רואים שפתח, והתזכורת מוכנה בלחיצה.</p></div></div>
+    <div class="wq"><b>הלקוח אמר כן. מי סוגר את המקדמה?</b><div class="wa"><p class="n"><small>בלי תגיד</small>״נדבר בטלפון״. ומחכים.</p><p class="y"><small>עם תגיד</small>הוא חותם ומשלם מקדמה מהנייד.</p></div></div>
+  </div>
+  <div class="leak" id="leak">
+    <h3>כמה כסף בורח לכם בהצעות שלא נסגרו?</h3>
+    <p class="lsub">3 שאלות, 20 שניות. החישוב רק מהמספרים שלכם.</p>
+    <label>כמה הצעות מחיר אתם נותנים בחודש?<input id="lkN" type="number" inputmode="numeric" min="1" max="500" placeholder="למשל 20"></label>
+    <label>כמה שווה עבודה ממוצעת אצלכם (₪)?<input id="lkV" type="number" inputmode="numeric" min="50" max="200000" placeholder="למשל 1500"></label>
+    <label>מכל 10 הצעות, כמה לקוחות נעלמים בלי תשובה? <output id="lkO">3</output><input id="lkL" type="range" min="0" max="10" value="3"></label>
+    <div class="lres" id="lkR" aria-live="polite">מלאו את שני המספרים ותראו.</div>
+    <a class="lcta" data-app href="app/?src=join-leak">להתחיל בחינם עכשיו ←</a>
+  </div>
+</section>
+
+
+  <section class="jfaq" aria-label="שאלות קצרות">
+    <details><summary>הלקוחות שלי לא טכנולוגיים. זה יעבוד להם?</summary><p>כן. הלקוח מקבל קישור רגיל בוואטסאפ, רואה את ההצעה ומאשר באצבע. בלי להתקין, בלי להירשם ובלי סיסמה.</p></details>
+    <details><summary>כמה זמן לוקח להתחיל?</summary><p>דקה. פותחים את תגיד, אומרים או כותבים את העבודה, וההצעה הראשונה מוכנה. אם חסר מחיר, תגיד שואל ושומר אותו למחירון.</p></details>
+    <details><summary>מאיפה מגיעים המחירים?</summary><p>רק מהמחירון שלכם, או ממחיר שאמרתם. תגיד אף פעם לא מנחש מחיר.</p></details>
+  </section>
+
+  <section class="why" aria-labelledby="whyH">
+    <h2 id="whyH">6 דברים שמפסידים לעצמאים כסף.<br><span>ומה תגיד עושה עם כל אחד.</span></h2>
+    <p class="why-sub">אתם עושים את העבודה בידיים. תגיד עושה את הניירת והמעקב, כדי שתחזרו הביתה נקיים בראש.</p>
+    <ol>
+      <li><b>זורקים מחיר מהמותן ושוכחים פרטים</b><span>תגיד שואל "לא שכחתם?" (חומרים, פינוי, נסיעה), ומתריע כשהצעה יוצאת מתחת למינימום שקבעתם.</span></li>
+      <li><b>"חשבתי שזה כלול"</b><span>שורת "מה לא כלול בהצעה" לפי המקצוע שלכם, והלקוח חותם באצבע לפני שמתחילים.</span></li>
+      <li><b>ההצעה נדחית לערב, והלקוח סוגר עם אחר</b><span>משפט אחד בין עבודה לעבודה, וההצעה כבר אצל הלקוח בוואטסאפ.</span></li>
+      <li><b>לא נעים לרדוף אחרי לקוחות</b><span>רואים מתי הלקוח פתח את ההצעה, ותזכורת מנומסת מוכנה בלחיצה. יש גם תשובה מוכנה ל"יקר לי".</span></li>
+      <li><b>הודעה מבולגנת, והלקוח מתמקח</b><span>הצעה מסודרת עם הלוגו שלכם, פירוט מקצועי ותנאים ברורים. נראים כמו עסק רציני.</span></li>
+      <li><b>רודפים אחרי תשלומים</b><span>מקדמה עם החתימה, מעקב תשלומים, ומספר אחד שמראה כמה סגרתם החודש.</span></li>
+    </ol>
+    <p class="why-plus"><b>ובונוס:</b> תוספות שהלקוח מסמן בעצמו בהצעה, כמו בדיקה כללית או הרחבת אחריות. הסכום מתעדכן לבד.</p>
+    <a class="cta" href="app/" id="whyApp">לנסות בחינם, בלי הרשמה ←</a>
+    <script>(function(){var a=document.getElementById("whyApp"),sr="";try{sr=new URLSearchParams(location.search).get("src")||"";}catch(_){} a.href="app/?src="+encodeURIComponent(((sr||"site").replace(/[^\w-]/g,"").slice(0,24))+"-why"); a.addEventListener("click",function(){ if(window.tgEv) tgEv("toapp"); if(window.fbq) fbq("track","StartTrial"); });})();</script>
+  </section>
+
+  <p style="text-align:center;margin:22px 0 0"><a href="demo/" style="color:#FFC72C;font-weight:800;text-decoration:none">לא בטוחים? נסו את תגיד בעצמכם, בלי התקנה</a></p>
+  <p style="text-align:center;margin:12px 0 0"><a href="t/" style="color:#FFC72C;font-weight:800;text-decoration:none">צריך עכשיו תבנית הצעת מחיר? להורדה בחינם</a></p>
+  <p style="text-align:center;margin:12px 0 0;font-size:14px;color:#aab">לפי מקצוע: <a href="instalator/" style="color:#FFC72C;font-weight:800;text-decoration:none">אינסטלטורים</a> · <a href="hashmalai/" style="color:#FFC72C;font-weight:800;text-decoration:none">חשמלאים</a> · <a href="shiputzim/" style="color:#FFC72C;font-weight:800;text-decoration:none">שיפוצניקים</a></p>
+  <div style="display:flex;justify-content:center;margin:26px 0 0"><nav class="soc" aria-label="הרשתות של תגיד">
+      <a href="https://www.instagram.com/tagid.il" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.tiktok.com/@.tagid.il" target="_blank" rel="noopener" aria-label="טיקטוק"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5.1-2.8-.4-4-1.2v6.3c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.4c0-3.4 2.9-5.9 6.4-5.4v3.3c-1.6-.4-3.1.6-3.1 2.1 0 1.3 1 2.3 2.4 2.3 1.4 0 2.6-1 2.6-2.8V3h3.3z"/></svg></a>
+      <a href="https://www.facebook.com/share/1MS4dMVomk/" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+    </nav></div>
+  <p class="fine">הפרטים משמשים רק כדי לעדכן אותך על תגיד, ולא נמכרים או נמסרים לאחרים לשיווק. למחיקה, פשוט עונים "הסר" על כל הודעה. <a href="https://tagid.co.il/privacy.html" style="color:inherit">מדיניות פרטיות</a> · <a href="https://tagid.co.il/accessibility.html" style="color:inherit">הצהרת נגישות</a></p>
+</main>
+<script>(function(){var m=document.getElementById("midApp"),sr="";try{sr=new URLSearchParams(location.search).get("src")||"";}catch(_){} if(m){ m.href="app/?src="+encodeURIComponent(((sr||"site").replace(/[^\w-]/g,"").slice(0,24))+"-mid"); m.addEventListener("click",function(){ window.tgEv&&tgEv("toapp"); window.fbq&&fbq("track","StartTrial"); }); }})();</script>
+<script>(function(){var b=document.getElementById("offBtn"); if(!b) return; b.addEventListener("click",function(){ var sr=document.getElementById("src"); if(sr && sr.value.indexOf("office")<0) sr.value=(sr.value?sr.value+"/":"")+"office"; if(window.tgEv) tgEv("office"); var bx=document.getElementById("box"); if(bx){ var h=bx.querySelector("h2"); if(h) h.textContent="שמרו לי מקום ב״משרד״"; bx.scrollIntoView({behavior:"smooth",block:"start"}); } });})();</script>
+<script>
+(()=>{
+  const f=document.getElementById("f"), e=document.getElementById("e"), go=document.getElementById("go");
+  const q=new URLSearchParams(location.search);
+  document.getElementById("src").value=(q.get("src")||q.get("utm_source")||"")+(q.get("utm_content")?"/"+q.get("utm_content"):"");
+  const n=document.getElementById("n"), p=document.getElementById("p"), c=document.getElementById("c");
+  const phoneOk=v=>/^0?5\d{8}$/.test(v.replace(/[\s\-+]/g,"").replace(/^972/,"0"));
+  const check=el=>{ const bad = el===n ? false : !phoneOk(p.value); el.setAttribute("aria-invalid",bad?"true":"false"); return !bad; };
+  [n,p].forEach(el=>{ el.addEventListener("blur",()=>{ if(el.value) check(el); }); el.addEventListener("input",()=>{ el.removeAttribute("aria-invalid"); e.textContent=""; }); });
+  f.addEventListener("input",()=>{ if(window.tgEv) tgEv("start"); });
+  f.addEventListener("submit",async ev=>{
+    ev.preventDefault(); e.textContent="";
+    
+    if(!check(p)){ window.tgEv&&tgEv("ferr_phone"); e.textContent="צריך מספר נייד תקין, למשל 050-1234567"; p.focus(); return; }
+    if(!c.checked){ window.tgEv&&tgEv("ferr_consent"); e.textContent="צריך לסמן אישור כדי שנוכל לעדכן אותך"; c.focus(); return; }
+    go.disabled=true; go.textContent="שולח…";
+    try{
+      const fd=new FormData(f);
+      const nf=fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()}).then(r=>r.ok).catch(()=>false);
+      const SHEET="https://script.google.com/macros/s/AKfycbybRtlB2QfESEt8nBV62BpbiZhM3OEQFOKDFpL_9PusEyyuaKX_vLhHPqFWtNkk-j4qbA/exec";  /* כתובת ה-Web App של גוגל שיטס */
+      const ml=SHEET ? fetch(SHEET,{method:"POST",mode:"no-cors",body:new URLSearchParams({name:fd.get("name"),phone:fd.get("phone"),trade:fd.get("trade")||"",src:fd.get("src")||"",consent:"כן",bot:fd.get("bot")||""})}).then(()=>true).catch(()=>false) : Promise.resolve(false);
+      const [a,b]=await Promise.all([nf,ml]);
+      if(!a && !b) throw 0;
+      if(window.tgEv) tgEv("sent"); if(window.fbq) fbq("track","Lead"); document.getElementById("box").innerHTML='<div class="ok" role="status"><b>קיבלנו ✓</b><p>נשלח לכם את הלינק בוואטסאפ בהקדם. לא רוצים לחכות?</p><p style="margin-top:10px"><a href="app/" style="color:#10131A;font-weight:900">לפתוח את תגיד עכשיו ←</a></p></div>';
+    }catch(_){ window.tgEv&&tgEv("ferr_net"); go.disabled=false; go.textContent="שלחו לי את הלינק ←"; e.textContent="לא הצלחנו לשלוח. כדאי לבדוק את החיבור ולנסות שוב."; }
+  });
+})();
+
+/* 3D: טלפון עם מסכים אמיתיים, מסתובב לבד ובאצבע */
+(()=>{
+  const V=[["s_listen","מדברים","אומרים מה העבודה, בעברית רגילה",0],["s_quote","ההצעה מוכנה","המחירים נלקחים מהמחירון שלך",0],["q_quote","נשלח בוואטסאפ","הלקוח רואה הכול מסודר",0],["q_signed","הלקוח חותם","מאשר באצבע, מהנייד",0],["r_disc","איש המכירות","עונה ללקוח לפי המחירון שלך",1],["a_leads","אתה מאשר","הנחות ופגישות מחכות לאישור שלך",1]];
+  const g=id=>document.getElementById(id), rig=g("rig"), ph=g("ph"), fa=g("fa"), fb=g("fb"), stage=g("stage"), shd=g("shd");
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  V.forEach(v=>{ const i=new Image(); i.src="m/"+v[0]+".jpg"; });
+  const dots=g("dots"); V.forEach(()=>dots.appendChild(document.createElement("i")));
+  const setStep=k=>{ const v=V[k]; g("stT").innerHTML=(v[3]?"<em>בקרוב</em>":"")+v[1]; g("stS").textContent=v[2]; [...dots.children].forEach((d,i)=>d.className=i===k?"on":""); };
+  let cur=0, side=0, flip=0, flipTo=0, last=performance.now(), timer=0, drag=null, dx=0, vis=true;
+  fa.src="m/"+V[0][0]+".jpg"; fa.alt=V[0][1]; setStep(0);
+  const next=()=>{ cur=(cur+1)%V.length; const im=side? fa:fb; im.src="m/"+V[cur][0]+".jpg"; im.alt=V[cur][1]; side^=1; flipTo+=180; setStep(cur); };
+  const chips=[...stage.querySelectorAll(".chip3")];
+  stage.addEventListener("pointerdown",e=>{ drag={x:e.clientX,f:flipTo}; stage.setPointerCapture(e.pointerId); stage.style.cursor="grabbing"; });
+  stage.addEventListener("pointermove",e=>{ if(drag) dx=(e.clientX-drag.x)*.5; });
+  const up=()=>{ if(!drag) return; if(Math.abs(dx)>60){ next(); } dx=0; drag=null; timer=0; stage.style.cursor=""; };
+  stage.addEventListener("pointerup",up); stage.addEventListener("pointercancel",up);
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; }).observe(stage);
+  if(RM){ setInterval(()=>{ cur=(cur+1)%V.length; fa.src="m/"+V[cur][0]+".jpg"; setStep(cur); },3200);
+    chips.forEach((c,i)=>{ const a=i*Math.PI/2+.6; c.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*140}px,${Math.sin(a)*190}px)`; }); return; }
+  const loop=now=>{ const dt=Math.min(.05,(now-last)/1000); last=now;
+    if(vis){ if(!drag){ timer+=dt; if(timer>2.9){ timer=0; next(); } }
+      flip+=(flipTo-flip)*Math.min(1,dt*7);
+      const t=now/1000, sway=Math.sin(t*.8)*14, bob=Math.sin(t*1.3)*8;
+      ph.style.transform=`rotateY(${flip+dx}deg)`;
+      rig.style.transform=`translateY(${bob}px) rotateX(${8+Math.sin(t*.6)*3}deg) rotateY(${sway}deg)`;
+      shd.style.transform=`scale(${1-bob/90})`; shd.style.opacity=.8-bob/40;
+      chips.forEach((c,i)=>{ const a=t*.35+i*Math.PI/2, r=118, x=Math.cos(a)*92, z=Math.sin(a)*r, y=-140+i*86+Math.sin(t+i)*10;
+        const s=(z+r)/(2*r); c.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y}px,${z}px) scale(${.82+.22*s})`; c.style.zIndex=z>0?3:0; c.style.opacity=.55+.45*s; c.style.filter=z<0?`blur(${(-z/r)*1.5}px)`:"none"; }); }
+    requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  /* הטופס נכנס בהטיה */
+  const card=g("box"); const tilt=()=>{ const r=card.getBoundingClientRect(), vh=innerHeight; const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.55))); card.style.transform=`rotateX(${(1-p)*24}deg) translateY(${(1-p)*30}px)`; card.style.opacity=.4+.6*p; };
+  addEventListener("scroll",tilt,{passive:true}); tilt();
+})();
+</script>
+<script>
+/* מונה ביקורים אנונימי: שלב + מקור + מזהה אקראי לביקור. בלי שם, טלפון או עוגיות. */
+window.tgEv=(function(){ var U="https://pldnasuwffdztpjlskzv.supabase.co/rest/v1/site_events", K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBsZG5hc3V3ZmZkenRwamxza3p2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMDU2NzksImV4cCI6MjExMDc4MTY3OX0.78FmUvZHsJC9X370ZJgOhetTy9PADWccwczQH0G8mMU", P="join", seen={}, sid="";
+  try{ sid=sessionStorage.getItem("tg_sid")||""; if(!sid){ sid=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4); sessionStorage.setItem("tg_sid",sid); } }catch(e){ sid=Math.random().toString(36).slice(2,12); }
+  var src=""; try{ src=(new URLSearchParams(location.search).get("src")||"").slice(0,40); }catch(e){}
+  if(/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) return function(){};
+  return function(ev){ if(seen[ev]) return; seen[ev]=1;
+    try{ fetch(U,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:K,Authorization:"Bearer "+K,Prefer:"return=minimal"},body:JSON.stringify({ev:ev,page:P,src:src||null,sid:sid})}).catch(function(){}); }catch(e){} }; })();
+tgEv("visit");
+</script>
+<script>(function(){ var g=function(i){return document.getElementById(i)}; if(!g("leak")) return; var f=function(n){return Math.round(n).toLocaleString("he-IL")}, sent=0;
+ function calc(){ var n=+g("lkN").value, v=+g("lkV").value, l=+g("lkL").value; g("lkO").textContent=l;
+  if(!(n>0&&v>0)){ g("lkR").textContent="מלאו את שני המספרים ותראו."; return; }
+  var lost=n*l/10, m=lost*v;
+  if(l===0){ g("lkR").innerHTML="כל הלקוחות עונים לכם? מעולה. תגיד ישאיר את זה ככה, ויחסוך לכם את הערב על הניירת."; }
+  else g("lkR").innerHTML="לפי המספרים שלכם: <b>כ-"+f(m)+" ₪ בחודש</b> בהצעות שלא נסגרו ("+f(lost)+" עבודות).<br>אם תגיד יעזור לסגור רק אחת מהן, היא שווה "+f(v)+" ₪, "+(v>=89?"יותר מ-"+Math.floor(v/89)+" חודשי מנוי מקצועי.":"כמעט חודש מנוי.");
+  if(!sent&&window.tgEv){ sent=1; tgEv("leak"); } }
+ ["lkN","lkV","lkL"].forEach(function(i){ g(i).addEventListener("input",calc); }); })();
+</script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lcta");if(!a)return;if(window.tgEv)tgEv("app");if(window.fbq)fbq("track","StartTrial");});</script>
+</body>
+</html>

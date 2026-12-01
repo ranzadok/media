@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /q/
+Disallow: /r/
+Disallow: /admin/
+Disallow: /demo/
+
+Sitemap: https://tagid.co.il/sitemap.xml

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Heebo;src:url(Heebo.woff) format("woff");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#10131A;font-family:Inter,sans-serif;color:#F7F5F0}
+#st{position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 38%,#1b2130 0%,#10131A 70%)}
+/* safe area: y 230..1440, 230px free on the right */
+.sc{position:absolute;left:60px;width:790px;top:230px;height:1210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+[data-in]{opacity:0;will-change:transform,opacity}
+.y{color:#FFC72C}
+.h1{font-size:104px;font-weight:900;line-height:1.08}
+.h2{font-size:150px;font-weight:900;line-height:1;margin-top:34px}
+.cap{font-size:60px;font-weight:800;margin-bottom:56px}
+.mic{width:230px;height:230px;border-radius:50%;background:#FFC72C;display:flex;align-items:center;justify-content:center;margin-bottom:60px}
+.mic svg{width:120px;height:120px}
+.say{font-size:66px;font-weight:800;line-height:1.3;background:#1b2130;border:3px solid #2a3142;border-radius:36px;padding:44px 40px;width:100%}
+.say span{opacity:0}
+.card{width:100%;background:#F7F5F0;color:#10131A;border-radius:40px;padding:50px 46px;text-align:right;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative}
+.card .t{font-size:54px;font-weight:900}
+.card .to{font-size:40px;color:#5b6070;margin-top:8px;font-weight:600}
+.card .row{display:flex;justify-content:space-between;align-items:center;border-top:3px solid #e4e0d6;margin-top:36px;padding-top:36px;font-size:48px;font-weight:700}
+.card .row b{font-weight:900}
+.card .btn{margin-top:44px;background:#10131A;color:#FFC72C;border-radius:26px;font-size:46px;font-weight:900;text-align:center;padding:26px}
+.stamp{position:absolute;left:36px;top:40px;border:8px solid #1a9b55;color:#1a9b55;border-radius:22px;font-size:54px;font-weight:900;padding:8px 26px;background:#F7F5F0}
+.k{width:100%;text-align:right;background:#1b2130;border-radius:34px;padding:38px 42px;margin:18px 0;border-right:14px solid #FFC72C}
+.k b{display:block;font-size:76px;font-weight:900;color:#FFC72C;line-height:1.05}
+.k i{display:block;font-style:normal;font-size:50px;font-weight:700;margin-top:6px}
+.logo{display:flex;align-items:center;gap:26px;margin-bottom:60px;direction:rtl}
+.logo svg{width:150px;height:150px}
+.logo span{font-size:130px;font-weight:900}
+.tag{font-size:92px;font-weight:900;line-height:1.12}
+.free{font-size:42px;white-space:nowrap;font-weight:800;margin-top:60px;background:rgba(255,199,44,.14);color:#FFC72C;border-radius:999px;padding:18px 34px}
+.cta{font-size:46px;white-space:nowrap;font-weight:800;margin-top:44px}
+.soon{font-size:38px;color:#9CA0AB;margin-top:26px;font-weight:600}
+#demo{position:absolute;top:236px;left:70px;font-size:30px;color:#9CA0AB;font-weight:600;border:2px solid #3a4154;border-radius:999px;padding:6px 20px;opacity:.9}
+.lbl{font-size:44px;font-weight:800;color:#9CA0AB;margin-bottom:30px;letter-spacing:1px}
+.chat{align-self:flex-start;background:#2a3142;border-radius:34px 34px 34px 8px;padding:34px 40px;font-size:60px;font-weight:700;max-width:86%;text-align:right}
+.chat2{align-self:flex-end;background:#3a4154;border-radius:34px 34px 8px 34px;padding:34px 40px;font-size:60px;font-weight:700;max-width:86%;text-align:right;margin-top:34px}
+.sub{font-size:48px;font-weight:700;color:#9CA0AB;margin-top:50px}
+.card .row+.row{margin-top:26px;padding-top:26px}
+.card{text-align:left!important}.stamp{left:auto!important;right:24px;top:-34px!important}.k,.say{text-align:left}.chat{border-radius:34px 34px 34px 8px}.chat2{border-radius:34px 34px 8px 34px}#demo{left:auto!important;right:70px}
+.h1,.h2,.cap,.tag{letter-spacing:-1px}</style>
+</head>
+<style>
+.st{width:100%;display:flex;justify-content:space-between;align-items:center;background:#1b2130;border-radius:30px;padding:30px 38px;margin:12px 0;font-size:54px;font-weight:800}
+.st em{font-style:normal;font-size:42px;font-weight:800;border-radius:999px;padding:10px 26px}
+.ok{background:rgba(26,155,85,.2);color:#3fd184}.wait{background:rgba(255,199,44,.16);color:#FFC72C}.no{background:rgba(156,160,171,.18);color:#c9ccd4}
+.rem{margin-top:34px;background:#FFC72C;color:#10131A;border-radius:26px;font-size:48px;font-weight:900;padding:24px 40px}
+</style>
+<body>
+<div id="st"></div>
+<div id="demo">Иллюстрация</div>
+<!-- 1 hook -->
+<div class="sc">
+  <div class="h1" data-in="-1" data-out="2.9" style="font-size:100px">«Я вам<br>перезвоню»</div>
+  <div class="h2 y" data-in="0.9" data-out="2.9" data-pop="1" style="font-size:160px;margin-top:50px">и пропал.</div>
+</div>
+<!-- 2 pain -->
+<div class="sc" style="align-items:stretch">
+  <div class="chat2" data-in="3.0" data-out="6.6">Итак, 480 за дверь, подходит?</div>
+  <div class="chat" data-in="3.7" data-out="6.6" style="margin-top:34px">Я перезвоню</div>
+  <div class="sub" data-in="4.7" data-out="6.6" style="text-align:center;font-size:62px;color:#F7F5F0;font-weight:900;margin-top:80px">А потом — тишина.</div>
+  <div class="sub" data-in="5.3" data-out="6.6" style="text-align:center">Сколько заказов ушло так?</div>
+</div>
+<!-- 3 card -->
+<div class="sc">
+  <div class="cap" data-in="6.8" data-out="10.3">Говорите по-русски. Предложение готово</div>
+  <div class="card" data-in="6.95" data-out="10.3">
+    <div class="stamp" data-in="8.9" data-out="10.3" data-stamp="1" style="font-size:40px;top:34px;left:30px;border-width:6px">Подтвердил ✓</div>
+    <div class="t">Предложение</div>
+    <div class="to">Кому: Иван</div>
+    <div class="row"><span>Замена двери</span><b>480 ₪</b></div>
+    <div class="btn">Подписать →</div>
+  </div>
+</div>
+<!-- 4 order -->
+<div class="sc">
+  <div class="cap" data-in="10.5" data-out="13.8">Видно, кто подтвердил</div>
+  <div class="st" data-in="10.7" data-out="13.8"><span>Иван</span><em class="ok">подтвердил ✓</em></div>
+  <div class="st" data-in="11.0" data-out="13.8"><span>Анна</span><em class="wait">открыла</em></div>
+  <div class="st" data-in="11.3" data-out="13.8"><span>Михаил</span><em class="no">не ответил</em></div>
+  <div class="rem" data-in="12.0" data-out="13.8" data-pop="1">Напомнить Михаилу в одно касание</div>
+</div>
+<!-- 5 easy -->
+<div class="sc">
+  <div class="cap" data-in="14.0" data-out="16.8">По-русски. Одна фраза</div>
+  <div class="mic" id="mic" data-in="14.1" data-out="16.8"><svg viewBox="0 0 24 24" fill="none" stroke="#10131A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#10131A"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+  <div class="say" id="say" data-in="14.3" data-out="16.8" style="font-size:58px"></div>
+</div>
+<!-- 6 end -->
+<div class="sc">
+  <div class="h1" data-in="17.0" data-out="99" style="font-size:96px;white-space:nowrap">Клиент не уходит.</div>
+  <div class="h1 y" data-in="17.5" data-out="99" style="font-size:112px;margin-top:20px">Без беготни.</div>
+  <div class="logo" data-in="18.1" data-out="99" style="margin:70px 0 0;direction:ltr"><svg style="width:96px;height:96px" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#FFC72C"/><path d="M120 128h272a44 44 0 0 1 44 44v136a44 44 0 0 1-44 44H216l-70 56a8 8 0 0 1-13-6v-50h-13a44 44 0 0 1-44-44V172a44 44 0 0 1 44-44z" fill="#10131A"/><g fill="#FFC72C"><rect x="356" y="214" width="22" height="52" rx="11"/><rect x="318" y="186" width="22" height="108" rx="11"/><rect x="280" y="208" width="22" height="64" rx="11"/></g><path d="M168 242l34 34 64-70" fill="none" stroke="#FFC72C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:84px">Tagid<span class="y">.</span></span></div>
+  <div class="cta" data-in="18.5" data-out="99">Попробуйте сами · ссылка в био</div>
+  <div class="soon" data-in="18.8" data-out="99">Скоро в App Store и Google Play</div>
+</div>
+<script>
+const WORDS="Иван, замена двери, 480 шекелей".split(" ");
+const say=document.getElementById("say");
+WORDS.forEach((w,i)=>{const s=document.createElement("span");s.textContent=w+" ";s.dataset.w=(14.6+i*0.3).toFixed(2);say.appendChild(s);});
+const cl=x=>Math.max(0,Math.min(1,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+window.DUR=21.0;
+window.render=function(t){
+  document.querySelectorAll("[data-in]").forEach(el=>{
+    const a=+el.dataset.in,b=el.dataset.out?+el.dataset.out:1e9;
+    const i=ease((t-a)/0.38),o=ease((t-b)/0.24);
+    el.style.opacity=(a<0?1:cl((t-a)/0.22))*(1-o);
+    let tr="translateY("+((1-i)*(a<0?0:46)-o*30)+"px)";
+    if(el.dataset.pop){const s=0.6+0.4*back((t-a)/0.45);tr+=" scale("+s+")";}
+    if(el.dataset.stamp){const s=2.1-1.1*ease((t-a)/0.3);tr="rotate(-9deg) scale("+s+")";}
+    if(el.id==="mic"){tr+=" scale("+(1+0.05*Math.sin(t*9))+")";}
+    el.style.transform=tr;
+  });
+  say.querySelectorAll("span").forEach(s=>{s.style.opacity=cl((t-(+s.dataset.w))/0.14);});
+};
+render(0);
+</script>
+</body>
+</html>

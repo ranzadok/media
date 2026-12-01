@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10131A">
+<meta name="robots" content="noindex">
+<title>הצעת מחיר מהירה</title>
+<meta property="og:title" content="הצעת מחיר מהירה">
+<meta property="og:description" content="כותבים מה צריך ומקבלים הערכת מחיר תוך דקה">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<script src="../config.js"></script>
+<style>
+@font-face{font-family:Heebo;src:url(../Heebo.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--ink:#10131A;--y:#FFC72C;--paper:#F7F5F0;--line:#E6E2DA;--muted:#5D6270;--green:#1FA055;--red:#B3261E;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:10px}
+.top{background:var(--ink);color:#fff;padding:22px 20px 26px;border-radius:0 0 28px 28px}
+.top .in,.wrap{max-width:560px;margin:0 auto}
+.wrap{padding:0 16px 48px}
+.biz{font-weight:900;font-size:24px;letter-spacing:-.02em;margin:0}
+.top h1{margin:14px 0 0;font-size:30px;font-weight:900;line-height:1.15}
+.top p{margin:8px 0 0;color:#C9CCD4;font-size:15.5px}
+.demo{background:var(--y);color:var(--ink);font-weight:800;font-size:14px;text-align:center;padding:8px 12px}
+.card{background:#fff;border-radius:24px;margin-top:16px;padding:18px;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(16,19,26,.06)}
+.card h2{margin:0 0 4px;font-size:20px;font-weight:900}
+.field{display:grid;gap:6px;margin-top:12px}
+.field label{font-weight:700;font-size:15px}
+.field input,.field textarea{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;font-size:17px}
+.field textarea{min-height:120px;resize:vertical;line-height:1.45}
+.field .bad{border-color:var(--red)}
+.hint{color:var(--muted);font-size:13.5px;margin:6px 2px 0}
+.err{color:var(--red);font-weight:700;font-size:14.5px;min-height:22px;margin:10px 2px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:18px;font-weight:800;font-size:18px;cursor:pointer;text-decoration:none;transition:transform .16s var(--ease),opacity .2s;background:var(--ink);color:#fff;margin-top:8px}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.it{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.it b{font-size:17px}.it small{display:block;color:var(--muted);font-size:13.5px}
+.it .n{white-space:nowrap;font-weight:800}
+.sum .l{display:flex;justify-content:space-between;color:var(--muted);padding:3px 0;font-size:15px}
+.sum{padding-top:10px}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--y);border-radius:18px;padding:14px 18px;margin-top:10px;font-weight:700}
+.tot b{font-size:28px;font-weight:900;letter-spacing:-.02em}
+.note{background:#FFF3D6;border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14.5px}
+.note b{display:block}
+.chat{display:grid;gap:8px;margin-top:12px}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.c{background:var(--ink);color:#fff;justify-self:start;border-start-start-radius:6px}
+.msg.a{background:#F1EEE7;justify-self:end;border-start-end-radius:6px}
+.msg.wait{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14.5px;cursor:pointer}
+.send{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.send input{min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:17px;min-width:0}
+.send button{min-height:52px;min-width:72px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;cursor:pointer}
+.foot{text-align:center;color:#8A8E98;font-size:13px;margin-top:26px}
+.foot a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion: reduce){ .btn{transition:none} }
+.bc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.bc .av{width:76px;height:76px;border-radius:22px;background:var(--y);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;margin-bottom:6px}
+.bc h1{margin:0;font-size:26px}
+.bc .tr{color:#C9CCD4;font-size:16px;margin:0}
+.bact{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:14px}
+.bact a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:800;text-decoration:none}
+.bsoc{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.bsoc a{color:#fff;font-size:14px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px}
+.viral{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:20px;padding:16px;margin:22px 0 6px;text-decoration:none}
+.viral svg{width:40px;height:40px;flex:none}
+.viral b{display:block;font-size:17px}
+.viral small{display:block;color:#C9CCD4;font-size:14px}
+.viral em{font-style:normal;margin-inline-start:auto;background:var(--y);color:var(--ink);font-weight:900;font-size:14px;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.shr{display:block;width:100%;margin-top:10px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>הדגמה בלבד. העסק והמחירים כאן לדוגמה, ושום דבר לא נשלח.</div>
+<header class="top"><div class="in">
+  <p class="biz" id="biz">&nbsp;</p>
+  <h1>הצעת מחיר מהירה</h1>
+  <p>כותבים מה צריך, ומקבלים הערכת מחיר תוך דקה.</p>
+</div></header>
+<main class="wrap">
+  <section class="card" id="off" hidden><h2>הקישור לא פעיל</h2><p class="hint">אפשר לפנות לבעל העסק ישירות.</p></section>
+
+  <form class="card" id="form" novalidate hidden>
+    <h2>מה צריך?</h2>
+    <div class="field"><label for="fText">תיאור העבודה</label><textarea id="fText" maxlength="800" placeholder="למשל: להחליף ברז במטבח ושני ברזים באמבטיה"></textarea></div>
+    <div class="field"><label for="fName">שם</label><input id="fName" autocomplete="name" maxlength="60"></div>
+    <div class="field"><label for="fPhone">טלפון</label><input id="fPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="12"></div>
+    <p class="hint" id="consent"></p>
+    <p class="err" id="fErr" role="alert"></p>
+    <button class="btn" id="fGo" type="submit">קבלת הערכת מחיר</button>
+  </form>
+
+  <section class="card" id="est" hidden aria-live="polite">
+    <h2 id="estT">הערכת מחיר</h2>
+    <div id="lines"></div>
+    <div class="sum" id="sum"></div>
+    <div class="note" id="unk" hidden></div>
+    <p class="hint" id="estHint"></p>
+  </section>
+
+  <section class="card" id="waBox" hidden>
+    <h2 id="waT">שליחה לבעל העסק</h2>
+    <p class="hint" id="waHint" style="margin-top:0"></p>
+    <a class="btn" id="waGo" style="background:#1FA055" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+    <button class="btn" id="waEdit" type="button" style="background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--line)">לשנות את הבקשה</button>
+  </section>
+  <section class="card" id="talk" hidden>
+    <h2>שאלות? רוצים לקבוע?</h2>
+    <p class="hint" id="aiNote" style="margin-top:0"></p>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips">
+      <button class="chip" type="button">אפשר לקבוע פגישה?</button>
+      <button class="chip" type="button">אפשר הנחה?</button>
+      <button class="chip" type="button">מתי אתם זמינים?</button>
+    </div>
+    <form class="send" id="send"><label class="sr" for="mIn">הודעה</label><input id="mIn" maxlength="500" placeholder="כתבו כאן" autocomplete="off"><button type="submit" id="mGo">שליחה</button></form>
+  </section>
+
+  <button class="shr" id="shr" type="button" hidden>שלחו את הכרטיס לחבר</button>
+  <a class="viral" id="viral" href="https://tagid-join.netlify.app/?src=card" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#FFC72C"/><path d="M120 128h272a44 44 0 0 1 44 44v136a44 44 0 0 1-44 44H216l-70 56a8 8 0 0 1-13-6v-50h-13a44 44 0 0 1-44-44V172a44 44 0 0 1 44-44z" fill="#10131A"/><g fill="#FFC72C"><rect x="356" y="214" width="22" height="52" rx="11"/><rect x="318" y="186" width="22" height="108" rx="11"/><rect x="280" y="208" width="22" height="64" rx="11"/></g><path d="M168 242l34 34 64-70" fill="none" stroke="#FFC72C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>תגיד<span style="color:var(--y)">.</span></b><small>בעל מקצוע? ככה לא בורח לך לקוח.</small></span><em>גם לי ←</em></a>
+  <p class="foot">נוצר עם <a href="../" rel="noopener">תגיד</a> · <a href="../privacy.html">פרטיות</a></p>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const r2 = n => Math.round(n*100)/100;
+const money = n => r2(Number(n)).toLocaleString("he-IL",{maximumFractionDigits:2}) + " ₪";
+const P = new URLSearchParams(location.search);
+const DEMO = P.get("demo") === "1";
+const SB = window.TAGID_SB || {};
+let BIZ = "", LEAD = null, EXEMPT = false, busy = false;
+
+/* ---------- server ---------- */
+async function api(body){
+  if(DEMO) return demoApi(body);
+  const res = await fetch(SB.url + "/functions/v1/sales", { method:"POST", headers:{ "content-type":"application/json", apikey:SB.anon, Authorization:"Bearer "+SB.anon }, body:JSON.stringify(body) });
+  return res.json().catch(()=>({ ok:false, reason:"error" }));
+}
+
+/* ---------- הדגמה: עסק לדוגמה, בלי שרת. המחירים לדוגמה בלבד. ---------- */
+const DEMO_PL = [{id:"d1",name:"החלפת ברז מטבח",price:350,k:["מטבח"]},{id:"d2",name:"החלפת ברז אמבטיה",price:300,k:["אמבטיה","מקלחת"]},{id:"d3",name:"ניאגרה סמויה",price:900,k:["ניאגר"]},{id:"d4",name:"פתיחת סתימה",price:400,k:["סתימה","סתום"]}];
+const DEMO_MAX = 10; let demoLead = null;
+const NUM = {שני:2,שתי:2,שניים:2,שתיים:2,שלושה:3,שלוש:3,ארבעה:4,ארבע:4,חמישה:5,חמש:5};
+function demoTotals(lines, d){ const sum=r2(lines.reduce((s,l)=>s+l.unit*l.qty,0)*(1-d/100)); const vat=r2(sum*.18); return {sum,vat,total:r2(sum+vat)}; }
+async function demoApi(b){
+  await new Promise(r=>setTimeout(r,700));
+  if(b.action==="info") return { ok:true, biz:"אינסטלציה לדוגמה", vatExempt:false };
+  if(b.action==="quote"){
+    const lines=[]; const parts=b.text.split(/[,.\n]| ו(?=[א-ת])/);
+    for(const part of parts){ const p=DEMO_PL.find(x=>x.k.some(k=>part.includes(k))); if(!p) continue; let qty=1; const m=part.match(/\d+/); if(m) qty=Number(m[0]); else for(const w of part.split(/\s+/)) if(NUM[w]) qty=NUM[w];
+      const ex=lines.find(l=>l.id===p.id); if(ex) ex.qty+=qty; else lines.push({id:p.id,name:p.name,qty,unit:p.price}); }
+    const unknown = lines.length ? [] : [b.text.slice(0,60)];
+    demoLead={ lines, discount:0 }; return { ok:true, lead:"demo", token:"demo", biz:"אינסטלציה לדוגמה", lines, unknown, ...demoTotals(lines,0), vatExempt:false };
+  }
+  if(b.action==="chat"){ const m=b.message; let reply="העברתי את זה לאינסטלציה לדוגמה. יחזרו אליך בהקדם.";
+    const pct=(m.match(/(\d+)\s*(%|אחוז)/)||[])[1];
+    if(/הנחה/.test(m) && !pct) reply="על כמה אחוז הנחה חשבת?";
+    else if(pct && Number(pct)<=DEMO_MAX && demoLead.lines.length){ demoLead.discount=Number(pct); const t=demoTotals(demoLead.lines,demoLead.discount); return { ok:true, reply:`אישרתי לך ${pct}% הנחה. הסכום המעודכן: ${money(t.total)} כולל מע״מ.`, lead:{ lines:demoLead.lines, unknown:[], discount:demoLead.discount, ...t } }; }
+    else if(pct) reply="הנחה כזאת צריכה אישור של אינסטלציה לדוגמה. העברתי את הבקשה, ויחזרו אליך.";
+    else if(/פגישה|לקבוע|מועד/.test(m)) reply = /\d/.test(m) ? "רשמתי בקשה לפגישה במועד שכתבת. אינסטלציה לדוגמה יאשרו לך את המועד." : "באיזה יום ושעה נוח לך?";
+    else if(/זמינ|שעות|מתי/.test(m)) reply="אנחנו עובדים בימים א׳ עד ה׳, 8:00 עד 17:00.";
+    return { ok:true, reply }; }
+  return { ok:false };
+}
+
+/* ---------- קישור בלי שרת: העסק, הטלפון והמחירון בתוך הקישור (#t=...) ---------- */
+const LINK = (()=>{ const m=location.hash.match(/^#t=([A-Za-z0-9_-]+)/); if(!m) return null;
+  try{ const bin=atob(m[1].replace(/-/g,"+").replace(/_/g,"/")); const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
+    if(!o || !Array.isArray(o.l)) return null;
+    o.l=o.l.filter(x=>Array.isArray(x) && typeof x[0]==="string" && Number(x[1])>0).slice(0,300);
+    o.ph=String(o.ph||"").replace(/\D/g,""); return o; }catch(e){ return null; } })();
+const loadNlu = () => new Promise(res=>{ if(window.tagidParse) return res(true); const sc=document.createElement("script"); sc.src="nlu.js"; sc.onload=()=>res(true); sc.onerror=()=>res(false); document.head.appendChild(sc); });
+function linkQuote(text){
+  const div=(LINK.i && !EXEMPT) ? 1.18 : 1;   /* מחירון שהוזן כולל מע״מ */
+  const pl=LINK.l.map((x,i)=>({id:String(i),name:x[0],price:Number(x[1])/div}));
+  const q=(window.tagidParse && window.tagidParse(pl,text)) || { items:[] };
+  const lines=[], unknown=[];
+  for(const it of q.items||[]){ const p=it.id!=null && pl.find(x=>x.id===it.id); if(p) lines.push({ name:p.name, qty:Number(it.qty)>0?Number(it.qty):1, unit:p.price }); else if(it.name) unknown.push(it.name); }
+  const sum=r2(lines.reduce((s,l)=>s+l.unit*l.qty,0)), vat=EXEMPT?0:r2(sum*.18);
+  return { lines, unknown, discount:0, sum, vat, total:r2(sum+vat) };
+}
+const waPhone = p => p.startsWith("0") ? "972"+p.slice(1) : p;
+function linkSend(name, text, d){
+  const L=[`שלום, כאן ${name}. מילאתי את ההצעה המהירה ואשמח לתאם.`, `מה צריך: ${text}`];
+  if(d.lines.length){ L.push("", "הערכה לפי המחירון:"); d.lines.forEach(l=>L.push(`• ${l.name}${l.qty>1?" ×"+l.qty:""}: ${money(l.unit*l.qty)}`)); L.push(`סה״כ משוער: ${money(d.total)}${EXEMPT?"":" כולל מע״מ"}`); }
+  if(d.unknown.length) L.push(`${d.lines.length?"לא נכלל בהערכה":"אין מחיר במחירון ל"}: ${d.unknown.join(", ")}`);
+  $("waGo").href=`https://wa.me/${waPhone(LINK.ph)}?text=${encodeURIComponent(L.join("\n"))}`;
+  $("waT").textContent=`שליחה ל${BIZ}`;
+  $("waHint").textContent=`ההודעה נפתחת בוואטסאפ עם כל הפרטים. רק לוחצים "שלח", ו${BIZ} יחזרו אליך.`;
+  $("waBox").hidden=false;
+}
+
+
+/* ---------- כרטיס ביקור (v2): תחום, אזור, אינסטגרם, פייסבוק ---------- */
+function renderCard(){
+  const tr=String(LINK.tr||"").slice(0,40), ar=String(LINK.ar||"").slice(0,40);
+  const ig=String(LINK.ig||"").replace(/[^A-Za-z0-9._]/g,"").slice(0,30);
+  const fb=/^https:\/\/(www\.|m\.)?facebook\.com\/[^\s"<>]{1,100}$/.test(String(LINK.fb||""))?String(LINK.fb):"";
+  const ini=BIZ.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("");
+  const loc=LINK.ph.startsWith("972")?"0"+LINK.ph.slice(3):LINK.ph;
+  document.title = BIZ + (tr?" · "+tr:"");
+  document.querySelector(".top .in").innerHTML = `<div class="bc"><div class="av" aria-hidden="true">${esc(ini)}</div><h1>${esc(BIZ)}</h1>${tr||ar?`<p class="tr">${esc([tr,ar].filter(Boolean).join(" · "))}</p>`:""}
+    <div class="bact"><a href="tel:${esc(loc)}">להתקשר</a><a href="#form">הצעת מחיר</a></div>
+    ${ig||fb?`<div class="bsoc">${ig?`<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">אינסטגרם</a>`:""}${fb?`<a href="${esc(fb)}" target="_blank" rel="noopener">פייסבוק</a>`:""}<a href="https://wa.me/${esc(waPhone(LINK.ph))}" target="_blank" rel="noopener">וואטסאפ</a></div>`:""}</div>`;
+  const sh=$("shr"); sh.hidden=false; sh.onclick=async()=>{ const u=location.href; try{ if(navigator.share){ await navigator.share({title:BIZ,text:`${BIZ}${tr?" · "+tr:""}. ממליץ בחום:`,url:u}); return; } await navigator.clipboard.writeText(u); sh.textContent="הקישור הועתק ✓"; }catch(e){} };
+}
+/* ---------- הערכה ---------- */
+function renderEst(d){
+  const lines = d.lines || [];
+  $("est").hidden = false;
+  if(!lines.length){
+    $("estT").textContent = "קיבלנו את הפנייה";
+    $("lines").innerHTML = ""; $("sum").innerHTML = "";
+    $("estHint").textContent = `למה שביקשת אין מחיר קבוע במחירון. ${BIZ} יחזרו אליך עם הצעה.`;
+  } else {
+    $("estT").textContent = "הערכת מחיר";
+    $("lines").innerHTML = lines.map(l=>`<div class="it"><div><b>${esc(l.name)}${l.qty>1?" ×"+l.qty:""}</b>${l.qty>1?`<small>${money(l.unit)} ליחידה</small>`:""}</div><div class="n">${money(l.unit*l.qty)}</div></div>`).join("");
+    const gross = lines.reduce((s,l)=>s+l.unit*l.qty,0);
+    $("sum").innerHTML = (d.discount>0?`<div class="l"><span>הנחה ${Number(d.discount)}%</span><span>-${money(gross-d.sum)}</span></div>`:"")
+      + (EXEMPT?"":`<div class="l"><span>לפני מע״מ</span><span>${money(d.sum)}</span></div><div class="l"><span>מע״מ 18%</span><span>${money(d.vat)}</span></div>`)
+      + `<div class="tot"><span>${EXEMPT?"סה״כ":"סה״כ כולל מע״מ"}</span><b>${money(d.total)}</b></div>`;
+    $("estHint").textContent = `זו הערכה לפי המחירון של ${BIZ}. המחיר הסופי נקבע בהצעה ש${BIZ} ישלחו לך.`;
+  }
+  const u = d.unknown || [];
+  $("unk").hidden = !(u.length && lines.length);
+  if(u.length && lines.length) $("unk").innerHTML = `<b>לא נכלל בהערכה:</b>${u.map(esc).join(", ")}. על זה ${esc(BIZ)} יחזרו אליך.`;
+}
+
+/* ---------- טופס ---------- */
+const bad = (el,msg) => { el.classList.add("bad"); $("fErr").textContent = msg; el.focus(); };
+$("form").addEventListener("input", e => { e.target.classList.remove("bad"); $("fErr").textContent = ""; });
+$("form").addEventListener("submit", async e => {
+  e.preventDefault(); if(busy) return;
+  const text=$("fText").value.trim(), name=$("fName").value.trim(), phone=$("fPhone").value.replace(/\D/g,"");
+  if(text.length<4) return bad($("fText"),"כתבו בכמה מילים מה צריך.");
+  if(name.length<2) return bad($("fName"),"חסר שם.");
+  if(LINK){ const d=linkQuote(text); $("form").hidden=true; renderEst(d);
+    if(!d.lines.length){ $("estT").textContent="אין לזה מחיר קבוע במחירון"; $("estHint").textContent=`שלחו את הבקשה ל${BIZ} בוואטסאפ, והם יחזרו אליך עם הצעה.`; }
+    else if(d.unknown.length) $("unk").innerHTML=`<b>לא נכלל בהערכה:</b>${d.unknown.map(esc).join(", ")}. על זה ${esc(BIZ)} יחזרו אליך.`;
+    linkSend(name,text,d); $("est").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start" }); return; }
+  if(!/^0\d{8,9}$/.test(phone)) return bad($("fPhone"),"הטלפון צריך להיות 9 או 10 ספרות, למשל 0521234567.");
+  busy=true; $("fGo").disabled=true; $("fGo").textContent="מכין הערכה…";
+  const d = await api({ action:"quote", b:P.get("b"), name, phone, text }).catch(()=>({ ok:false }));
+  busy=false; $("fGo").disabled=false; $("fGo").textContent="קבלת הערכת מחיר";
+  if(!d.ok){ $("fErr").textContent = d.reason==="busy" ? "יש עומס כרגע. נסו שוב מאוחר יותר, או פנו לעסק ישירות." : d.reason==="off" ? "הקישור לא פעיל כרגע." : "לא הצלחתי לשלוח. בדקו את החיבור ונסו שוב."; return; }
+  LEAD = { id:d.lead, token:d.token }; EXEMPT = !!d.vatExempt;
+  $("form").hidden = true; renderEst(d); $("talk").hidden = false;
+  $("est").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start" });
+});
+
+$("waEdit").addEventListener("click",()=>{ $("waBox").hidden=true; $("est").hidden=true; $("form").hidden=false; $("fText").focus(); });
+
+/* ---------- שיחה ---------- */
+function bubble(r,t){ const el=document.createElement("div"); el.className="msg "+r; el.textContent=t; $("chat").appendChild(el); el.scrollIntoView({ block:"nearest" }); return el; }
+async function say(text){
+  if(busy || !text || !LEAD) return; busy=true; $("mGo").disabled=true; $("chips").hidden=true;
+  bubble("c",text); const w=bubble("a wait","כותב…");
+  const d = await api({ action:"chat", lead:LEAD.id, token:LEAD.token, message:text }).catch(()=>({ ok:false }));
+  w.classList.remove("wait");
+  w.textContent = d.ok ? d.reply : (d.reason==="busy" ? "יש עומס כרגע. נסו שוב בעוד כמה דקות." : "ההודעה לא נשלחה. בדקו את החיבור ונסו שוב.");
+  if(d.ok && d.lead) renderEst(d.lead);
+  busy=false; $("mGo").disabled=false; $("mIn").focus();
+}
+$("send").addEventListener("submit", e => { e.preventDefault(); const t=$("mIn").value.trim(); $("mIn").value=""; say(t); });
+$("chips").addEventListener("click", e => { const b=e.target.closest(".chip"); if(b) say(b.textContent); });
+
+/* ---------- פתיחה ---------- */
+(async()=>{
+  if(DEMO) $("demoBar").hidden=false;
+  if(LINK && !DEMO){
+    if(!/^(05\d{8}|9725\d{8})$/.test(LINK.ph)){ $("off").hidden=false; return; }
+    BIZ = String(LINK.n||"").trim().slice(0,60) || "העסק"; EXEMPT = !!LINK.x;
+    $("biz").textContent = BIZ; document.title = "הצעת מחיר מהירה · " + BIZ;
+    if(LINK.v>=2) renderCard();
+    $("fPhone").closest(".field").hidden = true;
+    $("consent").textContent = `שום דבר לא נשמר באתר. הפרטים יוצאים רק כשתלחצו לשלוח ל${BIZ} בוואטסאפ.`;
+    $("form").hidden = false; loadNlu(); return;
+  }
+  if(!DEMO && !(SB.url && SB.anon && P.get("b"))){ $("off").hidden=false; return; }
+  const d = await api({ action:"info", b:P.get("b") }).catch(()=>({ ok:false }));
+  if(!d.ok){ $("off").hidden=false; return; }
+  BIZ = d.biz || "העסק"; EXEMPT = !!d.vatExempt;
+  $("biz").textContent = BIZ; document.title = "הצעת מחיר מהירה · " + BIZ;
+  $("consent").textContent = `הפרטים נשלחים ל${BIZ} כדי לחזור אליך, ונשמרים בתגיד.`;
+  $("aiNote").textContent = `עונה כאן עוזר AI של ${BIZ}. הוא עונה רק לפי המחירון והמידע שהעסק הזין, ומעביר לעסק כל דבר אחר.`;
+  $("form").hidden = false;
+})();
+</script>
+</body>
+</html>

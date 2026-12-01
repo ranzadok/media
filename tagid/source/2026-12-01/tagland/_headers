@@ -1,0 +1,15 @@
+# דף הבית, נגישות ופרטיות מוצגים בגוגל. דפים פרטיים לא.
+/app/*
+  X-Robots-Tag: noindex
+/q/*
+  X-Robots-Tag: noindex
+/r/*
+  X-Robots-Tag: noindex
+/admin/*
+  X-Robots-Tag: noindex
+/demo/*
+  X-Robots-Tag: noindex
+/app/sw.js
+  Cache-Control: no-cache
+/app/manifest.webmanifest
+  Content-Type: application/manifest+json

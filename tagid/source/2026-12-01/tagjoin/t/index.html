@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>תבנית הצעת מחיר מקצועית בחינם · תגיד</title>
+<meta name="description" content="תבנית הצעת מחיר בוורד, מוכנה למילוי, עם השירותים של המקצוע שלך. חינם.">
+<meta property="og:title" content="תבנית הצעת מחיר מקצועית. חינם.">
+<meta property="og:description" content="בוורד, מוכנה למילוי, למקצוע שלך. ובקרוב: תגיד, אומרים מה העבודה וההצעה מוכנה.">
+<meta property="og:image" content="p/photo.jpg">
+<meta name="theme-color" content="#10131A">
+<link rel="icon" href="../mark.svg">
+<style>
+@font-face{font-family:Heebo;src:url(../Heebo.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--ink:#10131A;--y:#FFC72C;--paper:#F7F5F0;--muted:#9CA0AB;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{font-family:Heebo,system-ui,sans-serif;background:var(--ink);color:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100dvh}
+main{max-width:480px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:inherit;text-decoration:none}
+.brand img{width:40px;height:40px}
+.brand i{color:var(--y);font-style:normal}
+h1{font-size:40px;line-height:1.06;letter-spacing:-1px;font-weight:900;margin:22px 0 8px;text-wrap:balance}
+h1 span{color:var(--y)}
+.lead{font-size:18px;color:#D5D7DD;margin:0 0 20px}
+.q{font-weight:800;font-size:17px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.18);background:transparent;color:var(--paper);cursor:pointer;transition:background-color .15s,color .15s,transform .16s var(--ease)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--ink)}
+.doc{position:relative;margin:0 auto 22px;width:62%;aspect-ratio:210/297;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-2deg)}
+.doc img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+.doc .tag{position:absolute;top:10px;left:10px;background:var(--y);color:var(--ink);font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px}
+.app{margin:4px 0 22px;padding:20px 16px;border-radius:24px;background:#1B1F29;border:1px solid rgba(255,255,255,.07)}
+.app h2{margin:0 0 4px;font-size:22px;line-height:1.2;font-weight:900}
+.app h2 span{color:var(--y)}
+.app>p{margin:0 0 14px;color:#C9CCD3;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;gap:6px;text-align:center;font-size:13px;font-weight:700;color:#E6E7EA;line-height:1.3}
+.steps img{width:100%;aspect-ratio:585/1266;object-fit:cover;object-position:top;border-radius:14px;border:3px solid #0b0d12;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.soon{display:inline-block;margin-top:14px;font-size:14px;font-weight:800;color:var(--ink);background:var(--y);border-radius:999px;padding:5px 12px}
+.card{background:var(--y);color:var(--ink);border-radius:26px;padding:22px 18px}
+.card h2{margin:0 0 4px;font-size:24px;line-height:1.15;font-weight:900}
+.card .sub{margin:0 0 14px;color:#3b3420;font-size:16px}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;font-weight:700;font-size:16px}
+input{font:inherit;font-size:17px;min-height:54px;border-radius:16px;border:2px solid transparent;background:#fff;padding:0 16px;color:var(--ink);width:100%}
+input:focus{outline:none;border-color:var(--ink)}
+input[aria-invalid=true]{border-color:#9b1c1c}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;line-height:1.4}
+.ck input{min-height:24px;width:24px;flex:none;margin:1px 0 0;accent-color:var(--ink)}
+.err{color:#8a1414;font-weight:700;margin:0;min-height:1em}
+.btn{font:inherit;font-size:18px;font-weight:900;min-height:58px;border:0;border-radius:18px;background:var(--ink);color:#fff;cursor:pointer;width:100%;transition:transform .16s var(--ease);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6}
+.btn.line{background:transparent;border:2px solid var(--ink);color:var(--ink);margin-top:10px}
+.ok b{font-size:24px;font-weight:900;display:block}
+.ok p{margin:6px 0 0;font-size:16px}
+.ok .pitch{background:var(--ink);color:var(--paper);border-radius:18px;padding:16px;margin-top:14px}
+.ok .pitch strong{color:var(--y)}
+.fine{font-size:13px;color:var(--muted);text-align:center;margin:18px 0 0}
+.soc{display:flex;gap:10px}.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);color:#F7F5F0}.soc svg{width:22px;height:22px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.chip,.btn,.doc img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="../"><img src="../mark.svg" alt="">תגיד<i>.</i></a>
+  <h1>תבנית הצעת מחיר מקצועית. <span>חינם.</span></h1>
+  <p class="lead">בוורד, מוכנה למילוי, עם השירותים של המקצוע שלך ונוסח שנראה כמו של חברה מסודרת.</p>
+  <p class="q" id="ql">במה אתה עובד?</p>
+  <div class="chips" role="group" aria-labelledby="ql"><button type="button" class="chip" data-k="reno" aria-pressed="false">שיפוצים</button><button type="button" class="chip" data-k="plumb" aria-pressed="false">אינסטלציה</button><button type="button" class="chip" data-k="elec" aria-pressed="false">חשמל</button><button type="button" class="chip" data-k="ac" aria-pressed="false">מיזוג אוויר</button><button type="button" class="chip" data-k="paint" aria-pressed="false">צבע</button><button type="button" class="chip" data-k="garden" aria-pressed="false">גינון</button><button type="button" class="chip" data-k="wood" aria-pressed="false">נגרות ומטבחים</button><button type="button" class="chip" data-k="move" aria-pressed="false">הובלות</button><button type="button" class="chip" data-k="clean" aria-pressed="false">ניקיון ופוליש</button><button type="button" class="chip" data-k="pest" aria-pressed="false">הדברה</button><button type="button" class="chip" data-k="photo" aria-pressed="false">צילום</button><button type="button" class="chip" data-k="party" aria-pressed="false">ימי הולדת והפעלות</button><button type="button" class="chip" data-k="dj" aria-pressed="false">די.ג׳יי והגברה</button><button type="button" class="chip" data-k="food" aria-pressed="false">קייטרינג ושף פרטי</button><button type="button" class="chip" data-k="beauty" aria-pressed="false">איפור ושיער</button><button type="button" class="chip" data-k="general" aria-pressed="false">מקצוע אחר</button></div>
+  <div class="doc"><span class="tag">דוגמה</span><img id="pv" src="p/photo.jpg" alt="תצוגה של התבנית"></div>
+  <section class="app" aria-labelledby="appT">
+    <h2 id="appT">ואם בא לך לדלג על המילוי: <span>תגיד</span>.</h2>
+    <p>אומרים בקול מה העבודה, ותגיד בונה הצעת מחיר כזאת מהמחירון שלך. שולחים בוואטסאפ, והלקוח מאשר וחותם מהטלפון.</p>
+    <ol class="steps">
+      <li><img src="../m/s_listen.jpg" alt="מסך הקלטה באפליקציה" loading="lazy">אומרים מה העבודה</li>
+      <li><img src="../m/s_quote.jpg" alt="הצעת מחיר מוכנה באפליקציה" loading="lazy">ההצעה מוכנה</li>
+      <li><img src="../m/q_signed.jpg" alt="הלקוח חותם על ההצעה" loading="lazy">הלקוח חותם</li>
+    </ol>
+    <span class="soon">בקרוב ב-App Store וב-Google Play</span>
+  </section>
+  <div class="card" id="box">
+    <h2>לאן לשלוח את התבנית?</h2>
+    <p class="sub">משאירים שם וטלפון, והקובץ יורד מיד. וכשתגיד תצא, נעדכן אותך ראשון.</p>
+    <form id="f" novalidate>
+      <p hidden><label>לא למלא <input name="bot" id="bot"></label></p>
+      <label>שם<input id="n" autocomplete="name" required></label>
+      <label>טלפון<input id="p" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" required></label>
+      <label>אימייל <span style="font-weight:500">(לא חובה, נשלח אליו עותק. אם לא הגיע, כדאי לבדוק בספאם)</span><input id="m" type="email" inputmode="email" dir="ltr" autocomplete="email"></label>
+      <label class="ck"><input type="checkbox" id="c"> מאשר/ת לקבל עדכונים מתגיד בוואטסאפ, ב-SMS או במייל. אפשר להסיר בכל רגע.</label>
+      <p class="err" id="e" role="alert"></p>
+      <button class="btn" type="submit" id="go">להורדת התבנית</button>
+    </form>
+  </div>
+  <div style="display:flex;justify-content:center;margin:24px 0 0"><nav class="soc" aria-label="הרשתות של תגיד">
+      <a href="https://www.instagram.com/tagid.il" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.tiktok.com/@.tagid.il" target="_blank" rel="noopener" aria-label="טיקטוק"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5.1-2.8-.4-4-1.2v6.3c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.4c0-3.4 2.9-5.9 6.4-5.4v3.3c-1.6-.4-3.1.6-3.1 2.1 0 1.3 1 2.3 2.4 2.3 1.4 0 2.6-1 2.6-2.8V3h3.3z"/></svg></a>
+      <a href="https://www.facebook.com/share/1MS4dMVomk/" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+    </nav></div>
+  <p class="fine">הפרטים משמשים רק כדי לעדכן אותך על תגיד, ולא נמכרים או נמסרים לאחרים לשיווק. למחיקה, עונים "הסר" על כל הודעה.</p>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const MAILER="https://script.google.com/macros/s/AKfycbzq-58SO_qDBaaiFlz7IdiuCD4je-ZBaI85Zt8nQLyAHRF-zpmvd6Fic7KKy27nn7v3_w/exec";
+  const SHEET="https://script.google.com/macros/s/AKfycbybRtlB2QfESEt8nBV62BpbiZhM3OEQFOKDFpL_9PusEyyuaKX_vLhHPqFWtNkk-j4qbA/exec";
+  const q=new URLSearchParams(location.search);
+  const chips=[...document.querySelectorAll(".chip")];
+  let key=null;
+  const pick=k=>{ key=k; chips.forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===k?"true":"false")); $("pv").src="p/"+k+".jpg"; $("e").textContent=""; };
+  chips.forEach(c=>c.addEventListener("click",()=>pick(c.dataset.k)));
+  if(q.get("m") && chips.some(c=>c.dataset.k===q.get("m"))) pick(q.get("m"));
+  const label=k=>chips.find(c=>c.dataset.k===k).textContent;
+  const fileName=k=>"הצעת מחיר - "+label(k)+".docx";
+  const download=k=>{ const a=document.createElement("a"); a.href="f/"+k+".docx"; a.download=fileName(k); document.body.appendChild(a); a.click(); a.remove(); };
+  const done=k=>{
+    $("box").innerHTML=`<div class="ok" role="status"><b>התבנית בדרך ✓</b><p>הקובץ <bdi>${fileName(k)}</bdi> יורד עכשיו.${sentMail?" ושלחנו עותק גם למייל.":""}</p>${sentMail?`<p style="font-size:14px;margin-top:4px">לא רואים את המייל תוך כמה דקות? כדאי לבדוק ב<b>ספאם</b> או ב<b>קידומי מכירות</b>.</p>`:""}
+      <a class="btn line" href="f/${k}.docx" download="${fileName(k)}">לא ירד? להורדה ידנית</a>
+      <button class="btn line" type="button" id="other">תבנית למקצוע אחר</button>
+      <div class="pitch">רוצה לדלג על המילוי? עם <strong>תגיד</strong> אומרים מה העבודה, וההצעה מוכנה ונשלחת בוואטסאפ. בקרוב ב-App Store וב-Google Play, ונעדכן אותך ראשון.</div></div>`;
+    $("other").addEventListener("click",()=>location.reload());
+  };
+  let sentMail=false; let unlocked=false; try{ unlocked=localStorage.getItem("tagid-tpl")==="1"; }catch(_){}
+  let saved={}; try{ saved=JSON.parse(localStorage.getItem("tagid-tpl-me")||"{}"); }catch(_){}
+  const n=$("n"), p=$("p"), m=$("m"), c=$("c"), e=$("e"), go=$("go");
+  if(saved.name) n.value=saved.name; if(saved.phone) p.value=saved.phone; if(saved.email) m.value=saved.email; if(saved.name) c.checked=true;
+  const phoneOk=v=>/^0?5\d{8}$/.test(v.replace(/[\s\-+]/g,"").replace(/^972/,"0"));
+  [n,p].forEach(el=>el.addEventListener("input",()=>{ el.removeAttribute("aria-invalid"); e.textContent=""; }));
+  $("f") && $("f").addEventListener("submit",async ev=>{
+    ev.preventDefault(); e.textContent="";
+    if(!key){ e.textContent="קודם בוחרים מקצוע למעלה"; document.querySelector(".chip").focus(); return; }
+    if(n.value.trim().length<2){ n.setAttribute("aria-invalid","true"); e.textContent="מה השם?"; n.focus(); return; }
+    if(!phoneOk(p.value)){ p.setAttribute("aria-invalid","true"); e.textContent="צריך מספר נייד תקין, למשל 050-1234567"; p.focus(); return; }
+    const mail=m.value.trim();
+    if(mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ m.setAttribute("aria-invalid","true"); e.textContent="כתובת המייל לא נראית תקינה. אפשר גם להשאיר ריק."; m.focus(); return; }
+    if(!c.checked){ e.textContent="צריך לסמן אישור כדי שנוכל לשלוח עדכונים"; c.focus(); return; }
+    go.disabled=true; go.textContent="רגע…";
+    const src="template/"+key+(q.get("src")?"/"+q.get("src"):"");
+    const post=(url,data)=>fetch(url,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams(data)}).catch(()=>{});
+    const jobs=[post(SHEET,{name:n.value.trim(),phone:p.value.trim(),trade:label(key),src,consent:mail?"כן · "+mail:"כן",bot:$("bot").value})];
+    if(mail) jobs.push(post(MAILER,{email:mail,k:key,name:n.value.trim(),bot:$("bot").value}));
+    await Promise.race([Promise.all(jobs), new Promise(r=>setTimeout(r,6000))]);
+    try{ localStorage.setItem("tagid-tpl","1"); localStorage.setItem("tagid-tpl-me",JSON.stringify({email:mail,name:n.value.trim(),phone:p.value.trim()})); }catch(_){}
+    sentMail=!!mail; unlocked=true; download(key); done(key);
+  });
+})();
+</script>
+</body>
+</html>

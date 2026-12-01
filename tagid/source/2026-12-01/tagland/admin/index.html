@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>תגיד · ניהול</title>
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<script src="../config.js"></script>
+<style>
+@font-face{font-family:Heebo;src:url(../Heebo.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--ink:#10131A;--y:#FFC72C;--paper:#F7F5F0;--line:#E6E2DA;--muted:#5D6270;--ok:#1FA055;--bad:#C0392B;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+header{background:var(--ink);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
+header b{font-weight:900;font-size:22px}header b i{font-style:normal;color:var(--y)}
+header span{color:#B9BDC7;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:#fff;border-radius:20px;padding:16px;box-shadow:0 0 0 1px var(--line)}
+.kpi b{display:block;font-size:30px;font-weight:900}.kpi span{color:var(--muted);font-size:14px}
+.kpi.y{background:var(--y);box-shadow:none}
+h2{font-size:22px;margin:28px 0 10px}
+.card{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line);overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--muted);font-weight:700;background:#FBFAF7;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+.pill{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px}
+.p-free{background:#EEECE7;color:var(--muted)}.p-paid{background:#DCF3E6;color:var(--ok)}.p-due{background:#FDE3E1;color:var(--bad)}
+.btn{border:0;border-radius:12px;min-height:38px;padding:0 12px;font-weight:700;cursor:pointer;background:var(--ink);color:#fff}
+.btn.y{background:var(--y);color:var(--ink)}
+select{min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;padding:0 8px}
+.search{width:100%;min-height:44px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;margin-bottom:10px;background:#fff}
+.login{max-width:380px;margin:12vh auto;text-align:center;padding:0 20px}
+.login input{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;margin-top:10px;font-size:17px}
+.login .btn{width:100%;min-height:50px;margin-top:12px;font-size:17px}
+.err{color:var(--bad);font-weight:700;min-height:1.3em}
+.muted{color:var(--muted)}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><b>תגיד<i>.</i> · ניהול</b><span id="who"></span></header>
+<div class="login" id="login" hidden>
+  <h1>כניסת מנהל</h1>
+  <p class="muted" id="lgS">מקלידים את המייל של חשבון המנהל ומקבלים קוד.</p>
+  <input id="mail" type="email" dir="ltr" placeholder="you@example.com" autocomplete="email" aria-label="אימייל">
+  <input id="code" inputmode="numeric" dir="ltr" placeholder="קוד מהמייל" aria-label="קוד" hidden>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn" id="go" type="button">שלחו לי קוד</button>
+</div>
+<main id="app" hidden>
+  <div class="kpis" id="kpis"></div>
+  <h2>דף הלידים · 14 ימים אחרונים</h2>
+  <div class="card"><table><thead><tr><th>יום</th><th>מקור</th><th>נכנסו לדף</th><th>פתחו טופס</th><th>התחילו למלא</th><th>שלחו פרטים</th><th>נכנסו לדמו</th><th>בנו הצעה בדמו</th></tr></thead><tbody id="site"><tr><td colspan="8" class="muted">טוען…</td></tr></tbody></table></div>
+  <p class="muted" style="margin-top:8px">ספירה אנונימית של ביקורים, לפי המקור שבקישור (‎?src=). "ישיר" = בלי מקור.</p>
+  <h2>עסקים</h2>
+  <input class="search" id="q" type="search" placeholder="חיפוש לפי מייל, שם עסק או טלפון" aria-label="חיפוש עסק">
+  <div class="card"><table><thead><tr><th>עסק</th><th>מייל</th><th>טלפון</th><th>מסלול</th><th>בתוקף עד</th><th>הצעות החודש</th><th>הצטרף</th><th>הפעלה ידנית</th></tr></thead><tbody id="biz"></tbody></table></div>
+  <h2>תשלומים אחרונים</h2>
+  <div class="card"><table><thead><tr><th>תאריך</th><th>עסק</th><th>סוג</th><th>מסלול</th><th>סכום</th></tr></thead><tbody id="pay"></tbody></table></div>
+  <p class="muted" style="margin-top:14px">תשלום שלא זוהה לעסק מסומן "לא זוהה". אפשר להפעיל לו את המסלול ידנית מהטבלה למעלה.</p>
+</main>
+<script src="../app/sb.js"></script>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const C=window.TAGID_SB||{};
+if(!C.url||!C.anon){ document.body.insertAdjacentHTML("beforeend",`<p style="text-align:center;padding:40px">השרת עוד לא מחובר. ממלאים את config.js.</p>`); return; }
+const sb=window.supabase.createClient(C.url,C.anon);
+const NAMES={free:"התנסות",basic:"בסיסי",pro:"מקצועי",biz:"עסק"}, KIND={first:"מנוי חדש",renewal:"חידוש",failed:"חיוב נכשל",extra:"תוספת הצעות",manual:"ידני",cancel:"ביטול"};
+let { data:{ session } } = await sb.auth.getSession();
+if(!session){
+  $("login").hidden=false; let email="";
+  $("go").addEventListener("click",async()=>{ $("err").textContent="";
+    if($("code").hidden){ email=$("mail").value.trim(); const { error }=await sb.auth.signInWithOtp({ email, options:{ shouldCreateUser:false } });
+      if(error){ $("err").textContent="לא הצלחתי לשלוח קוד."; return; } $("code").hidden=false; $("go").textContent="כניסה"; $("lgS").textContent=`שלחנו קוד ל-${email}`; $("code").focus(); }
+    else { const { data, error }=await sb.auth.verifyOtp({ email, token:$("code").value.trim(), type:"email" }); if(error){ $("err").textContent="הקוד לא נכון."; return; } location.reload(); } });
+  return;
+}
+$("who").textContent=session.user.email;
+async function load(){
+  const { data, error } = await sb.rpc("admin_overview");
+  if(error){ document.body.insertAdjacentHTML("beforeend",`<p style="text-align:center;padding:40px">החשבון הזה לא מוגדר כמנהל.</p>`); return; }
+  $("app").hidden=false;
+  const B=data.businesses, paying=B.filter(b=>b.effective!=="free");
+  const month=new Date(); month.setDate(1); month.setHours(0,0,0,0);
+  const income=data.payments.filter(p=>new Date(p.created_at)>=month && ["first","renewal","extra"].includes(p.kind)).reduce((a,p)=>a+Number(p.amount||0),0);
+  $("kpis").innerHTML=`<div class="kpi y"><b>${Math.round(data.mrr).toLocaleString("he-IL")} ₪</b><span>הכנסה חודשית קבועה</span></div>
+    <div class="kpi"><b>${paying.length}</b><span>מנויים משלמים</span></div>
+    <div class="kpi"><b>${B.length}</b><span>עסקים רשומים</span></div>
+    <div class="kpi"><b>${Math.round(income).toLocaleString("he-IL")} ₪</b><span>נכנס החודש</span></div>`;
+  const byId=Object.fromEntries(B.map(b=>[b.id,b]));
+  const draw=()=>{ const t=$("q").value.trim().toLowerCase();
+    $("biz").innerHTML=B.filter(b=>!t||[b.email,b.name,b.phone].join(" ").toLowerCase().includes(t)).map(b=>{
+      const cls=b.status==="past_due"?"p-due":b.effective==="free"?"p-free":"p-paid";
+      return `<tr><td><b>${esc(b.name||"—")}</b></td><td dir="ltr">${esc(b.email)}</td><td dir="ltr">${esc(b.phone||"")}</td>
+        <td><span class="pill ${cls}">${NAMES[b.effective]}${b.status==="past_due"?" · חיוב נכשל":""}</span></td>
+        <td>${b.current_period_end&&b.effective!=="free"?new Date(b.current_period_end).toLocaleDateString("he-IL"):"—"}</td>
+        <td>${b.used_month||0}</td><td>${new Date(b.created_at).toLocaleDateString("he-IL")}</td>
+        <td><select data-id="${b.id}" aria-label="מסלול ל${esc(b.email)}"><option value="">בחירה…</option><option value="basic">בסיסי חודש</option><option value="pro">מקצועי חודש</option><option value="biz">עסק חודש</option><option value="free">החזרה להתנסות</option></select></td></tr>`; }).join("") || `<tr><td colspan="8" class="muted">אין עסקים עדיין.</td></tr>`;
+    $("biz").querySelectorAll("select").forEach(sel=>sel.addEventListener("change",async()=>{ if(!sel.value) return;
+      const b=byId[sel.dataset.id]; if(!confirm(`להפעיל ל-${b.email} את המסלול ${NAMES[sel.value]}?`)){ sel.value=""; return; }
+      const { error }=await sb.rpc("admin_set_plan",{ p_business:sel.dataset.id, p_plan:sel.value, p_months:1 }); if(error) alert("לא הצלחתי לעדכן."); load(); })); };
+  $("q").oninput=draw; draw();
+  $("pay").innerHTML=data.payments.map(p=>`<tr><td>${new Date(p.created_at).toLocaleString("he-IL")}</td><td dir="ltr">${esc(byId[p.business_id]?.email||"לא זוהה")}</td><td>${KIND[p.kind]||p.kind}</td><td>${NAMES[p.plan]||""}</td><td>${p.amount?Number(p.amount).toLocaleString("he-IL")+" ₪":""}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">אין תשלומים עדיין.</td></tr>`;
+}
+load();
+(async()=>{ const { data, error } = await sb.rpc("admin_site_stats",{ p_days:14 }); const t=$("site"); if(!t) return;
+  if(error){ t.innerHTML=`<tr><td colspan="8" class="muted">המונה עוד לא הופעל בשרת (צריך להריץ את 0003_site_events.sql).</td></tr>`; return; }
+  const rows=data||[]; const sum=k=>rows.reduce((x,r)=>x+Number(r[k]||0),0);
+  t.innerHTML = rows.length ? `<tr><td><b>סה״כ</b></td><td></td><td><b>${sum("visits")}</b></td><td><b>${sum("opens")}</b></td><td><b>${sum("starts")}</b></td><td><b>${sum("sent")}</b></td><td><b>${sum("demo")}</b></td><td><b>${sum("quotes")}</b></td></tr>`+rows.map(r=>`<tr><td>${new Date(r.day).toLocaleDateString("he-IL")}</td><td dir="ltr">${esc(r.src)}</td><td>${r.visits}</td><td>${r.opens}</td><td>${r.starts}</td><td>${r.sent}</td><td>${r.demo}</td><td>${r.quotes}</td></tr>`).join("") : `<tr><td colspan="8" class="muted">עוד אין ביקורים שנספרו.</td></tr>`; })();
+})();
+</script>
+</body>
+</html>
