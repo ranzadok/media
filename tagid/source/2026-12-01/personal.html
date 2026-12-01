@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Heebo;src:url(Heebo.woff) format("woff");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#10131A;font-family:Heebo,sans-serif;color:#F7F5F0}
+#st{position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 38%,#1b2130 0%,#10131A 70%)}
+/* safe area: y 230..1440, 230px free on the right */
+.sc{position:absolute;left:110px;width:860px;top:230px;height:1210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+[data-in]{opacity:0;will-change:transform,opacity}
+.y{color:#FFC72C}
+.h1{font-size:104px;font-weight:900;line-height:1.08}
+.h2{font-size:150px;font-weight:900;line-height:1;margin-top:34px}
+.cap{font-size:60px;font-weight:800;margin-bottom:56px}
+.mic{width:230px;height:230px;border-radius:50%;background:#FFC72C;display:flex;align-items:center;justify-content:center;margin-bottom:60px}
+.mic svg{width:120px;height:120px}
+.say{font-size:66px;font-weight:800;line-height:1.3;background:#1b2130;border:3px solid #2a3142;border-radius:36px;padding:44px 40px;width:100%}
+.say span{opacity:0}
+.card{width:100%;background:#F7F5F0;color:#10131A;border-radius:40px;padding:50px 46px;text-align:right;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative}
+.card .t{font-size:54px;font-weight:900}
+.card .to{font-size:40px;color:#5b6070;margin-top:8px;font-weight:600}
+.card .row{display:flex;justify-content:space-between;align-items:center;border-top:3px solid #e4e0d6;margin-top:36px;padding-top:36px;font-size:48px;font-weight:700}
+.card .row b{font-weight:900}
+.card .btn{margin-top:44px;background:#10131A;color:#FFC72C;border-radius:26px;font-size:46px;font-weight:900;text-align:center;padding:26px}
+.stamp{position:absolute;left:36px;top:40px;border:8px solid #1a9b55;color:#1a9b55;border-radius:22px;font-size:54px;font-weight:900;padding:8px 26px;background:#F7F5F0}
+.k{width:100%;text-align:right;background:#1b2130;border-radius:34px;padding:38px 42px;margin:18px 0;border-right:14px solid #FFC72C}
+.k b{display:block;font-size:76px;font-weight:900;color:#FFC72C;line-height:1.05}
+.k i{display:block;font-style:normal;font-size:50px;font-weight:700;margin-top:6px}
+.logo{display:flex;align-items:center;gap:26px;margin-bottom:60px;direction:rtl}
+.logo svg{width:150px;height:150px}
+.logo span{font-size:130px;font-weight:900}
+.tag{font-size:92px;font-weight:900;line-height:1.12}
+.free{font-size:42px;white-space:nowrap;font-weight:800;margin-top:60px;background:rgba(255,199,44,.14);color:#FFC72C;border-radius:999px;padding:18px 34px}
+.cta{font-size:46px;white-space:nowrap;font-weight:800;margin-top:44px}
+.soon{font-size:38px;color:#9CA0AB;margin-top:26px;font-weight:600}
+#demo{position:absolute;top:236px;left:70px;font-size:30px;color:#9CA0AB;font-weight:600;border:2px solid #3a4154;border-radius:999px;padding:6px 20px;opacity:.9}
+.lbl{font-size:44px;font-weight:800;color:#9CA0AB;margin-bottom:30px;letter-spacing:1px}
+.chat{align-self:flex-start;background:#2a3142;border-radius:34px 34px 34px 8px;padding:34px 40px;font-size:60px;font-weight:700;max-width:86%;text-align:right}
+.chat2{align-self:flex-end;background:#3a4154;border-radius:34px 34px 8px 34px;padding:34px 40px;font-size:60px;font-weight:700;max-width:86%;text-align:right;margin-top:34px}
+.sub{font-size:48px;font-weight:700;color:#9CA0AB;margin-top:50px}
+.card .row+.row{margin-top:26px;padding-top:26px}
+
+html,body{background:#F4F1EA;color:#10131A}
+#st{background:#F4F1EA}
+.sc{left:120px;width:840px}
+.chatcol{justify-content:flex-start;align-items:flex-start;padding-top:120px;gap:30px}
+.bub{background:#FFFFFF;border-radius:44px 44px 12px 44px;padding:38px 46px;font-size:64px;font-weight:700;line-height:1.25;text-align:right;box-shadow:0 6px 0 rgba(16,19,26,.08);max-width:100%}
+.bub.big{background:#FFC72C;font-size:92px;font-weight:900;line-height:1.08}
+.bub.sm{background:transparent;box-shadow:none;font-size:44px;font-weight:600;color:#5B6070;padding:6px 10px}
+.cap{color:#10131A}
+.say{background:#FFFFFF;border-color:#E4E0D6;color:#10131A}
+.card{background:#FFFFFF;border:3px solid #E4E0D6;box-shadow:0 14px 0 rgba(16,19,26,.08)}
+.stamp{background:#FFFFFF}
+.hl{background:#FFC72C;border-radius:14px;padding:0 16px}
+.tag{color:#10131A}
+.cta{color:#10131A}
+.soon{color:#5B6070}
+#demo{color:#5B6070;border-color:#C9C4B8;left:130px}
+</style>
+</head>
+<body>
+<div id="st"></div>
+<div id="demo" data-in="6.4" data-out="13.6">המחשה</div>
+
+<!-- 1 -->
+<div class="sc chatcol">
+  <div class="bub" data-in="-1" data-out="6.3">חברים, אני צריך מכם<br>טובה קטנה.</div>
+  <div class="bub" data-in="1.7" data-out="6.3">אני עצמאי,<br>כל החיים במכירות.</div>
+  <div class="bub" data-in="3.3" data-out="6.3">בניתי כלי לבעלי מקצוע.</div>
+  <div class="bub" data-in="4.7" data-out="6.3">תראו רגע:</div>
+</div>
+<!-- 3 -->
+<div class="sc">
+  <div class="cap" data-in="6.4" data-out="10.2">אומרים משפט אחד</div>
+  <div class="mic" id="mic" data-in="6.5" data-out="10.2"><svg viewBox="0 0 24 24" fill="none" stroke="#10131A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#10131A"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+  <div class="say" id="say" data-in="6.7" data-out="10.2" style="font-size:58px"></div>
+</div>
+<!-- 4 -->
+<div class="sc">
+  <div class="cap" data-in="10.3" data-out="13.6">ויוצאת הצעת מחיר כתובה</div>
+  <div class="card" data-in="10.45" data-out="13.6">
+    <div class="stamp" data-in="12.2" data-out="13.6" data-stamp="1" style="font-size:40px;top:34px;left:30px;border-width:6px">הלקוחה אישרה ✓</div>
+    <div class="t">הצעת מחיר</div>
+    <div class="to">לכבוד: דנה</div>
+    <div class="row"><span>צביעת דירה</span><b>4,800 ₪</b></div>
+    <div class="row"><span>תיקוני שפכטל</span><b>600 ₪</b></div>
+    <div class="btn">שליחה ללקוח ←</div>
+  </div>
+</div>
+<!-- 5 -->
+<div class="sc chatcol">
+  <div class="bub big" data-in="13.7" data-out="18.6">מכירים<br>בעל מקצוע?</div>
+  <div class="bub" data-in="14.7" data-out="18.6">שלחו לו את הסרטון,<br>או תייגו אותו בתגובות.</div>
+  <div class="bub sm" data-in="16.1" data-out="18.6">לא מכירים? גם שיתוף ומעקב<br>אחרי העמוד עוזרים.</div>
+</div>
+<!-- 6 -->
+<div class="sc">
+  <div class="bub" data-in="18.7" data-out="22.2" style="align-self:flex-start;font-size:84px;font-weight:900;margin-bottom:70px">תודה מראש.</div>
+  <div class="logo" data-in="19.1" data-out="22.2" style="margin-bottom:40px"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#FFC72C"/><path d="M120 128h272a44 44 0 0 1 44 44v136a44 44 0 0 1-44 44H216l-70 56a8 8 0 0 1-13-6v-50h-13a44 44 0 0 1-44-44V172a44 44 0 0 1 44-44z" fill="#10131A"/><g fill="#FFC72C"><rect x="356" y="214" width="22" height="52" rx="11"/><rect x="318" y="186" width="22" height="108" rx="11"/><rect x="280" y="208" width="22" height="64" rx="11"/></g><path d="M168 242l34 34 64-70" fill="none" stroke="#FFC72C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>תגיד<span>.</span></span></div>
+  <div class="tag" data-in="19.4" data-out="22.2" style="font-size:72px">חינם לנסות. <span class="hl">בלי הרשמה.</span></div>
+  <div class="cta" data-in="19.9" data-out="22.2">הקישור בתגובה הראשונה</div>
+  <div class="soon" data-in="20.2" data-out="22.2">בקרוב ב-App Store וב-Google Play</div>
+</div>
+
+<script>
+const WORDS="הצעה לדנה, צביעת דירה 4,800 שקל ותיקוני שפכטל 600 שקל".split(" ");
+const say=document.getElementById("say");
+WORDS.forEach((w,i)=>{const s=document.createElement("span");s.textContent=w+" ";s.dataset.w=(6.95+i*0.31).toFixed(2);say.appendChild(s);});
+const cl=x=>Math.max(0,Math.min(1,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+window.DUR=22.4;
+window.render=function(t){
+  document.querySelectorAll("[data-in]").forEach(el=>{
+    const a=+el.dataset.in,b=el.dataset.out?+el.dataset.out:1e9;
+    const i=ease((t-a)/0.38),o=ease((t-b)/0.24);
+    el.style.opacity=(a<0?1:cl((t-a)/0.22))*(1-o);
+    let tr="translateY("+((1-i)*(a<0?0:46)-o*30)+"px)";
+    if(el.dataset.pop){const s=0.6+0.4*back((t-a)/0.45);tr+=" scale("+s+")";}
+    if(el.dataset.stamp){const s=2.1-1.1*ease((t-a)/0.3);tr="rotate(-9deg) scale("+s+")";}
+    if(el.id==="mic"){tr+=" scale("+(1+0.05*Math.sin(t*9))+")";}
+    el.style.transform=tr;
+  });
+  say.querySelectorAll("span").forEach(s=>{s.style.opacity=cl((t-(+s.dataset.w))/0.14);});
+};
+render(0);
+</script>
+</body>
+</html>
