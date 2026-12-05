@@ -1,0 +1,213 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:H;src:url(Heebo.woff);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d1018;font-family:H}
+.sc{position:absolute;inset:0;opacity:0;overflow:hidden}
+.cap{position:absolute;left:90px;right:230px;text-align:center;font-weight:900;color:#fff;line-height:1.08;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.cap .w{display:inline-block;opacity:0;transform:translateY(40px) scale(.9)}
+.y{color:#FFC72C}
+.cap.light{color:#10131A;text-shadow:none}.cap.light .w.y{background:#FFC72C;color:#10131A;padding:0 14px;border-radius:16px;margin:4px 0}
+.ill{position:absolute;top:250px;left:70px;font-size:30px;font-weight:700;color:rgba(255,255,255,.55);background:rgba(0,0,0,.25);padding:6px 16px;border-radius:99px}
+svg{position:absolute}
+.card{position:absolute;width:640px;left:150px;background:#fff;border-radius:44px;box-shadow:0 40px 90px rgba(0,0,0,.45);padding:44px 46px;color:#10131A;direction:rtl}
+.card h4{font-size:30px;font-weight:800;color:#8A6A00}
+.card h3{font-size:46px;font-weight:900;margin:4px 0 22px}
+.row{display:flex;justify-content:space-between;font-size:36px;font-weight:700;padding:16px 0;border-bottom:2px solid #EEE9DE}
+.tot{margin-top:24px;background:#FFC72C;border-radius:28px;padding:24px 30px;display:flex;justify-content:space-between;align-items:center;font-weight:900}
+.tot b{font-size:64px}
+.stamp{position:absolute;font-weight:900;color:#1FA055;border:10px solid #1FA055;border-radius:34px;padding:16px 40px;font-size:84px;background:rgba(255,255,255,.92);transform:rotate(-8deg)}
+.bubble{position:absolute;background:#fff;color:#10131A;border-radius:44px;padding:30px 40px;font-size:40px;font-weight:800;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.msg{position:absolute;background:#E9FBE5;color:#10131A;border-radius:34px 34px 8px 34px;padding:28px 34px;font-size:40px;font-weight:700;line-height:1.3;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+</style></head><body>
+
+<!-- S1: day, at the client's door -->
+<div class="sc" id="s1">
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset=".7" stop-color="#DDF2FF"/></linearGradient></defs>
+    <rect width="1080" height="1920" fill="url(#sky1)"/>
+    <g id="clouds1" fill="#fff" opacity=".9"><ellipse cx="200" cy="420" rx="120" ry="44"/><ellipse cx="280" cy="400" rx="90" ry="50"/><ellipse cx="820" cy="560" rx="140" ry="46"/><ellipse cx="900" cy="540" rx="80" ry="44"/></g>
+    <rect x="0" y="1380" width="1080" height="540" fill="#C9B9A0"/><rect x="0" y="1380" width="1080" height="24" fill="#B3A285"/>
+    <rect x="80" y="700" width="560" height="690" rx="10" fill="#F3E6D3"/><rect x="80" y="660" width="560" height="60" rx="8" fill="#D7653F"/>
+    <rect x="300" y="1020" width="170" height="360" rx="14" fill="#7A4B2E"/><circle cx="440" cy="1210" r="10" fill="#FFC72C"/>
+    <rect x="130" y="800" width="130" height="130" rx="10" fill="#9FD6F2" stroke="#fff" stroke-width="10"/><rect x="480" y="800" width="130" height="130" rx="10" fill="#9FD6F2" stroke="#fff" stroke-width="10"/>
+  </svg>
+  <div id="c1pro" style="position:absolute;left:540px;top:900px;width:460px;height:690px"></div>
+  <div id="c1cli" style="position:absolute;left:250px;top:1010px;width:330px;height:500px"></div>
+  <div class="bubble" id="b1" style="left:520px;top:760px;font-size:44px">״אשלח לך הצעה בערב״</div>
+  <div class="cap light" id="cap1" style="top:300px;font-size:104px"></div>
+</div>
+
+<!-- S2: night, still typing -->
+<div class="sc" id="s2">
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs><radialGradient id="lamp" cx=".75" cy=".55" r=".6"><stop offset="0" stop-color="#3B3A55"/><stop offset="1" stop-color="#121524"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9CC8FF" stop-opacity=".55"/><stop offset="1" stop-color="#9CC8FF" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1080" height="1920" fill="url(#lamp)"/>
+    <rect x="110" y="560" width="330" height="420" rx="18" fill="#1C2440" stroke="#2E3A63" stroke-width="12"/><circle cx="350" cy="660" r="44" fill="#F5E9B8"/><circle cx="332" cy="648" r="44" fill="#1C2440"/>
+    <circle cx="220" cy="800" r="3" fill="#fff"/><circle cx="160" cy="700" r="3" fill="#fff"/><circle cx="280" cy="900" r="3" fill="#fff"/>
+    <rect x="150" y="1290" width="800" height="230" rx="60" fill="#3A3150"/><rect x="120" y="1200" width="860" height="140" rx="60" fill="#4A3F66"/>
+    <rect x="0" y="1560" width="1080" height="360" fill="#191B2B"/>
+    <circle id="glow2" cx="620" cy="1150" r="260" fill="url(#glow)"/>
+  </svg>
+  <div class="bubble" id="clock2" style="left:640px;top:520px;font-size:86px;background:#10131A;color:#FFC72C;padding:18px 40px">21:40</div>
+  <div id="c2pro" style="position:absolute;left:340px;top:900px;width:420px;height:630px"></div>
+  <div class="cap" id="cap2" style="top:300px;font-size:92px"></div>
+</div>
+
+<!-- S3: the message -->
+<div class="sc" id="s3">
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#121524"/></svg>
+  <div id="phone3" style="position:absolute;left:240px;top:520px;width:600px;height:1060px;border-radius:80px;background:#0B0D14;border:16px solid #2A2F45;box-shadow:0 50px 100px rgba(0,0,0,.6);overflow:hidden">
+    <div style="height:150px;background:#1B2033;display:flex;align-items:center;gap:22px;padding:0 40px;color:#fff;font-size:40px;font-weight:800"><div style="width:84px;height:84px;border-radius:50%;background:#7FB2E5"></div>יוסי</div>
+    <div class="msg" id="m3" style="left:40px;right:110px;top:240px">היי, תודה רבה 🙏<br>סגרנו כבר עם מישהו אחר.</div>
+  </div>
+  <div class="cap" id="cap3" style="top:300px;font-size:96px"></div>
+</div>
+
+<!-- S4: same day, with Tagid -->
+<div class="sc" id="s4">
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs><linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".75" stop-color="#FFF6DD"/></linearGradient></defs>
+    <rect width="1080" height="1920" fill="url(#sky4)"/>
+    <rect x="0" y="1420" width="1080" height="500" fill="#C9B9A0"/>
+    <g id="van4"><rect x="40" y="1080" width="620" height="330" rx="50" fill="#fff"/><rect x="460" y="1110" width="180" height="150" rx="24" fill="#9FD6F2"/><rect x="40" y="1300" width="620" height="40" fill="#FFC72C"/>
+    <circle cx="180" cy="1420" r="62" fill="#222"/><circle cx="180" cy="1420" r="26" fill="#bbb"/><circle cx="540" cy="1420" r="62" fill="#222"/><circle cx="540" cy="1420" r="26" fill="#bbb"/></g>
+  </svg>
+  <div id="c4pro" style="position:absolute;left:600px;top:930px;width:460px;height:690px"></div>
+  <div class="bubble" id="b4" style="left:90px;top:640px;width:760px;display:flex;align-items:center;gap:22px"><svg id="wave4" width="150" height="70" viewBox="0 0 150 70" style="position:static;flex:none"></svg><span>ברז מטבח ושתי ניאגרות ליוסי</span></div>
+  <div class="card" id="q4" style="top:600px">
+    <h4>הצעת מחיר · ליוסי</h4><h3>אינסטלציה לדוגמה</h3>
+    <div class="row"><span>החלפת ברז מטבח</span><span>350 ₪</span></div>
+    <div class="row"><span>ניאגרה סמויה ×2</span><span>1,800 ₪</span></div>
+    <div class="tot"><span style="font-size:36px">סה״כ כולל מע״מ</span><b>2,537 ₪</b></div>
+  </div>
+  <div class="stamp" id="st4" style="left:300px;top:1180px">יוסי אישר ✓</div>
+  <div class="cap light" id="cap4" style="top:300px;font-size:92px"></div>
+</div>
+
+<!-- S5: evening at home -->
+<div class="sc" id="s5">
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs><radialGradient id="warm" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#FFD9A0"/><stop offset="1" stop-color="#E9955B"/></radialGradient></defs>
+    <rect width="1080" height="1920" fill="url(#warm)"/>
+    </svg>
+  <div id="c5kid" style="position:absolute;left:150px;top:1150px;width:250px;height:375px"></div>
+  <div id="c5pro" style="position:absolute;left:380px;top:960px;width:380px;height:570px"></div>
+  <div id="c5sp" style="position:absolute;left:720px;top:1030px;width:320px;height:480px"></div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="pointer-events:none"><rect x="80" y="1400" width="920" height="70" rx="20" fill="#8B5A35"/><rect x="140" y="1470" width="40" height="300" fill="#6E4428"/><rect x="900" y="1470" width="40" height="300" fill="#6E4428"/>
+    <ellipse cx="540" cy="1392" rx="120" ry="26" fill="#fff"/><ellipse cx="300" cy="1395" rx="70" ry="16" fill="#fff" opacity=".9"/><ellipse cx="780" cy="1395" rx="70" ry="16" fill="#fff" opacity=".9"/>
+  </svg>
+  <div class="cap light" id="cap5" style="top:300px;font-size:96px"></div>
+</div>
+
+<!-- S6: end card -->
+<div class="sc" id="s6" style="background:#0d1018">
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#2a2410 0,#0d1018 60%)"></div>
+  <img src="icon.png" id="ic6" style="position:absolute;left:400px;top:520px;width:280px;height:280px;border-radius:66px">
+  <div id="t6a" style="position:absolute;left:90px;right:90px;top:860px;text-align:center;color:#fff;font-weight:900;font-size:150px;line-height:1">תגיד<span class="y">.</span></div>
+  <div id="t6b" style="position:absolute;left:90px;right:90px;top:1040px;text-align:center;color:#fff;font-weight:900;font-size:64px;line-height:1.2">כסף בכיס. <span class="y">בלי בלגן.</span></div>
+  <div id="t6c" style="position:absolute;left:150px;right:150px;top:1220px;text-align:center;background:#FFC72C;color:#10131A;font-weight:900;font-size:52px;border-radius:999px;padding:26px 20px">תגיבו ״השקה״ ←</div>
+  <div id="t6d" style="position:absolute;left:90px;right:90px;top:1370px;text-align:center;color:#C9CCD3;font-weight:700;font-size:40px">בקרוב ב-App Store וב-Google Play</div>
+</div>
+
+<div class="ill">המחשה</div>
+
+<script>
+// ---------- original character (SVG), drawn fresh each frame ----------
+function person(o){
+  const s=o.skin||'#E8B08A', hair=o.hair||'#3A2A22', shirt=o.shirt||'#3D5A8A', pants=o.pants||'#26324F';
+  const bl=o.blink?0.12:1, mood=o.mood||0, aL=o.armL||0, aR=o.armR||0, bob=o.bob||0, tilt=o.tilt||0;
+  const brow = mood<0 ? `<path d="M150 205 l40 ${-mood*14}" stroke="${hair}" stroke-width="9" stroke-linecap="round"/><path d="M250 205 l-40 ${-mood*14}" stroke="${hair}" stroke-width="9" stroke-linecap="round"/>`
+                       : `<path d="M148 200 q22 -14 44 0" stroke="${hair}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M208 200 q22 -14 44 0" stroke="${hair}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  const mouth = mood<0 ? `<path d="M175 300 q25 -${18*(-mood)} 50 0" stroke="#7A3B2A" stroke-width="9" fill="none" stroke-linecap="round"/>`
+                       : `<path d="M170 288 q30 ${16+mood*18} 60 0" stroke="#7A3B2A" stroke-width="9" fill="${mood>0.5?'#fff':'none'}" stroke-linecap="round"/>`;
+  const cap = o.cap ? `<path d="M118 175 q82 -110 164 0 z" fill="#FFC72C"/><rect x="112" y="168" width="176" height="22" rx="11" fill="#E6B020"/><path d="M270 178 q50 4 70 22 l-70 0 z" fill="#E6B020"/>`
+                    : (o.longhair ? `<path d="M108 230 q-6 -140 92 -140 q98 0 92 140 l0 120 q-20 20 -36 0 l0 -120 q-56 -40 -112 0 l0 120 q-16 20 -36 0 z" fill="${hair}"/>` : `<path d="M120 190 q80 -100 160 0 q-10 -40 -80 -46 q-70 6 -80 46z" fill="${hair}"/>`);
+  const must = o.must ? `<path d="M160 270 q40 -22 80 0 q-40 14 -80 0z" fill="${hair}"/>` : '';
+  const phone = o.phone ? `<g transform="translate(${o.phoneX||250} ${o.phoneY||440})"><rect x="0" y="0" width="56" height="96" rx="12" fill="#10131A"/><rect x="6" y="8" width="44" height="72" rx="6" fill="${o.phoneGlow||'#9CC8FF'}"/></g>` : '';
+  return `<svg viewBox="0 0 400 600" width="100%" height="100%" style="position:static;overflow:visible">
+   <ellipse cx="200" cy="590" rx="130" ry="18" fill="rgba(0,0,0,.18)"/>
+   <g transform="translate(0 ${bob}) rotate(${tilt} 200 560)">
+    <rect x="140" y="440" width="52" height="150" rx="24" fill="${pants}"/><rect x="208" y="440" width="52" height="150" rx="24" fill="${pants}"/>
+    <rect x="128" y="575" width="74" height="26" rx="13" fill="#1C1C22"/><rect x="198" y="575" width="74" height="26" rx="13" fill="#1C1C22"/>
+    <g transform="rotate(${aR} 128 350)"><rect x="96" y="340" width="44" height="160" rx="22" fill="${shirt}"/><circle cx="118" cy="505" r="24" fill="${s}"/></g>
+    <rect x="120" y="320" width="160" height="170" rx="56" fill="${shirt}"/><rect x="230" y="330" width="44" height="150" rx="22" fill="#000" opacity=".08"/>
+    ${o.overalls?`<rect x="148" y="380" width="104" height="110" rx="20" fill="${pants}"/><rect x="152" y="330" width="16" height="70" fill="${pants}"/><rect x="232" y="330" width="16" height="70" fill="${pants}"/>`:''}
+    <g transform="rotate(${-aL} 272 350)"><rect x="260" y="340" width="44" height="160" rx="22" fill="${shirt}"/><circle cx="282" cy="505" r="24" fill="${s}"/></g>
+    ${phone}
+    <rect x="182" y="290" width="36" height="40" rx="12" fill="${s}"/>
+    <circle cx="118" cy="240" r="22" fill="${s}"/><circle cx="282" cy="240" r="22" fill="${s}"/>
+    <ellipse cx="200" cy="235" rx="84" ry="92" fill="${s}"/><ellipse cx="172" cy="196" rx="34" ry="22" fill="#fff" opacity=".18"/><path d="M262 200 q20 60 -20 120 q40 -50 20 -120z" fill="#000" opacity=".06"/>
+    ${cap}
+    <ellipse cx="170" cy="232" rx="11" ry="${15*bl}" fill="#1C1C22"/><ellipse cx="230" cy="232" rx="11" ry="${15*bl}" fill="#1C1C22"/>
+    <circle cx="174" cy="226" r="${3.5*bl}" fill="#fff"/><circle cx="234" cy="226" r="${3.5*bl}" fill="#fff"/>
+    ${brow}
+    <ellipse cx="200" cy="258" rx="12" ry="9" fill="#D08E68"/>
+    ${must}${mouth}
+    ${mood>0.4?`<ellipse cx="150" cy="275" rx="16" ry="9" fill="#F08A7A" opacity=".45"/><ellipse cx="250" cy="275" rx="16" ry="9" fill="#F08A7A" opacity=".45"/>`:''}
+   </g></svg>`;
+}
+const PRO={cap:true,must:true,overalls:true,shirt:'#4F6FA5',pants:'#22304D'};
+// ---------- helpers ----------
+const E=(x)=>x<0?0:x>1?1:x, ease=(x)=>1-Math.pow(1-E(x),3), back=(x)=>{x=E(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function words(el,src){ if(el.dataset.h===src) return; el.dataset.h=src; let y=false; el.innerHTML=src.split('|').map(line=>line.split(' ').filter(Boolean).map(w=>{let a=w.startsWith('*'); if(a){y=true;w=w.slice(1);} let z=w.endsWith('*'); if(z) w=w.slice(0,-1); const h=`<span class="w${y?' y':''}">${w}</span>`; if(z) y=false; return h;}).join(' ')).join('<br>'); }
+function reveal(el,t,t0,step=0.12){ el.querySelectorAll('.w').forEach((w,i)=>{const k=back((t-t0-i*step)/0.35); w.style.opacity=E((t-t0-i*step)/0.2); w.style.transform=`translateY(${(1-k)*40}px) scale(${0.9+0.1*k})`;}); }
+const SC=[['s1',0,3.6],['s2',3.6,6.6],['s3',6.6,9.4],['s4',9.4,15.4],['s5',15.4,18.4],['s6',18.4,22.5]];
+function blinkAt(t,seed){ const p=(t*0.45+seed)%1; return p>0.94; }
+
+window.frame=function(t){
+  for(const [id,a,b] of SC){ const fi=E((t-a)/0.25), fo=b>=22.5?1:E((b-t)/0.25); $(id).style.opacity=Math.min(fi,fo); }
+  // S1
+  if(t<3.9){ const l=t;
+    $('clouds1').setAttribute('transform',`translate(${l*14} 0)`);
+    $('c1pro').innerHTML=person({...PRO,mood:0.6,blink:blinkAt(l,.2),armL:20+Math.sin(l*6)*12,bob:Math.sin(l*4)*4});
+    $('c1cli').innerHTML=person({longhair:true,hair:'#5B3A2A',shirt:'#D86A8A',pants:'#3B3B55',skin:'#F0C29E',mood:0.4,blink:blinkAt(l,.6),armR:-8});
+    const b=$('b1'); const k=back((l-0.5)/0.4); b.style.opacity=E((l-0.5)/0.2); b.style.transform=`scale(${0.6+0.4*k})`; b.style.transformOrigin='70% 100%';
+    words($('cap1'),'אמרת *״אשלח בערב״?*'); reveal($('cap1'),l,0.1,0.16);
+    $('cap1').style.transform=`scale(${1+l*0.01})`;
+  }
+  // S2
+  if(t>3.3&&t<6.9){ const l=t-3.6;
+    $('c2pro').innerHTML=person({...PRO,mood:-0.6,blink:blinkAt(l,.1)||(l%1.6>1.4),armL:70,armR:-62,phone:true,phoneX:170,phoneY:380,tilt:Math.sin(l*1.5)*1.2});
+    $('glow2').setAttribute('opacity',0.7+Math.sin(l*9)*0.15);
+    const c=$('clock2'); c.style.transform=`scale(${0.96+0.04*Math.sin(l*6)})`;
+    words($('cap2'),'הילדים ישנים.|*ואתה עדיין מקליד.*'); reveal($('cap2'),l,0.15,0.14);
+  }
+  // S3
+  if(t>6.3&&t<9.7){ const l=t-6.6;
+    const p=$('phone3'); const k=ease(l/0.5); p.style.transform=`translateY(${(1-k)*300}px) rotate(${(1-k)*-6}deg)`;
+    const m=$('m3'); const k2=back((l-0.6)/0.4); m.style.opacity=E((l-0.6)/0.15); m.style.transform=`scale(${0.5+0.5*k2})`; m.style.transformOrigin='100% 100%';
+    words($('cap3'),'מישהו אחר|*כבר שלח.*'); reveal($('cap3'),l,1.0,0.18);
+    p.style.filter = l>1.6 ? `grayscale(${E((l-1.6)/0.6)})` : 'none';
+  }
+  // S4
+  if(t>9.1&&t<15.7){ const l=t-9.4;
+    $('van4').setAttribute('transform',`translate(${Math.sin(l*3)*2} 0)`);
+    const talking=l>0.6&&l<2.4;
+    $('c4pro').innerHTML=person({...PRO,mood:talking?0.3:(l>3.4?1:0.4),blink:blinkAt(l,.3),armL:58,phone:true,phoneX:258,phoneY:300,phoneGlow:'#FFC72C',bob:talking?Math.sin(l*14)*3:0});
+    const b=$('b4'); const kb=back((l-0.5)/0.35); b.style.opacity=l<2.6?E((l-0.5)/0.15):E((2.9-l)/0.3); b.style.transform=`scale(${0.7+0.3*kb})`;
+    let bars=''; for(let i=0;i<9;i++){const h=talking?14+Math.abs(Math.sin(l*11+i*1.3))*46:10; bars+=`<rect x="${i*16+2}" y="${35-h/2}" width="10" height="${h}" rx="5" fill="#FFC72C"/>`;} $('wave4').innerHTML=bars;
+    const q=$('q4'); const kq=back((l-2.6)/0.5); q.style.opacity=E((l-2.6)/0.2); q.style.transform=`translateY(${(1-kq)*140}px) scale(${0.85+0.15*kq})`;
+    const st=$('st4'); const ks=back((l-3.8)/0.35); st.style.opacity=E((l-3.8)/0.1); st.style.transform=`rotate(-8deg) scale(${2.2-1.2*ks})`;
+    words($('cap4'),l<2.6?'אותו יום.|*משפט אחד מהאוטו.*':'הלקוח אמר כן|*לפני שהגעת לרכב.*');
+    reveal($('cap4'),l,l<2.6?0.1:3.9,0.13);
+    $('cap4').style.top = l<2.6?'300px':'260px';
+  }
+  // S5
+  if(t>15.1&&t<18.7){ const l=t-15.4;
+    $('c5pro').innerHTML=person({...PRO,cap:false,mood:1,blink:blinkAt(l,.5),armL:30+Math.sin(l*5)*14,bob:Math.sin(l*3)*3});
+    $('c5sp').innerHTML=person({longhair:true,hair:'#2E2018',shirt:'#5FA37A',pants:'#2E3A4F',skin:'#E9B88F',mood:1,blink:blinkAt(l,.8),armR:-20});
+    $('c5kid').innerHTML=person({hair:'#6B4426',shirt:'#F2A33A',pants:'#3A4A6A',skin:'#F2C6A0',mood:1,blink:blinkAt(l,.05),armL:60+Math.sin(l*8)*20,bob:Math.abs(Math.sin(l*6))*-10});
+    words($('cap5'),'העבודה נסגרת אצלך.|*והערב נשאר שלך.*'); reveal($('cap5'),l,0.15,0.14);
+  }
+  // S6
+  if(t>18.1){ const l=t-18.4;
+    const ki=back(l/0.5); $('ic6').style.transform=`scale(${ki}) rotate(${(1-ki)*-20}deg)`;
+    [['t6a',0.3],['t6b',0.6],['t6c',1.0],['t6d',1.3]].forEach(([id,d])=>{const k=ease((l-d)/0.4); const e=$(id); e.style.opacity=E((l-d)/0.3); e.style.transform=`translateY(${(1-k)*40}px)`;});
+    const p=$('t6c'); if(l>1.6) p.style.transform=`scale(${1+0.03*Math.sin((l-1.6)*6)})`;
+  }
+};
+frame(0);
+</script></body></html>
