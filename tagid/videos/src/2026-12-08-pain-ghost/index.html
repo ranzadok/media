@@ -1,0 +1,98 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../common/common.css">
+<style>
+.ph{position:absolute;border-radius:80px;background:#0B0D14;border:16px solid #2A2F45;box-shadow:0 50px 100px rgba(0,0,0,.5);overflow:hidden}
+.phh{height:140px;background:#1B2033;display:flex;align-items:center;gap:22px;padding:0 40px;color:#fff;font-size:40px;font-weight:800}
+.out{position:absolute;right:40px;left:120px;background:#DCF7D2;color:#10131A;border-radius:34px 34px 34px 8px;padding:26px 30px;font-size:36px;font-weight:700;line-height:1.3}
+.day{position:absolute;left:0;right:0;text-align:center;color:#8C93AD;font-size:34px;font-weight:800}
+.lrow{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:30px;padding:26px 30px;margin:0 30px 22px;font-size:36px;font-weight:800;color:#10131A}
+.tag{font-size:30px;font-weight:900;border-radius:999px;padding:8px 20px}
+</style></head><body>
+
+<!-- S1: sent, silence -->
+<div class="sc" id="s1">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#0F3B3F"/><circle cx="540" cy="1150" r="520" fill="#14494E"/></svg>
+  <div class="ph" id="p1" style="left:220px;top:640px;width:640px;height:1040px">
+    <div class="phh"><div style="width:80px;height:80px;border-radius:50%;background:#E8A27C"></div>יוסי</div>
+    <div class="out" style="top:200px">הצעת מחיר: ברז מטבח וניאגרות<br><b>2,537 ₪</b> · המחשה</div>
+    <div style="position:absolute;top:410px;left:130px;color:#8C93AD;font-size:30px">נשלח ✓</div>
+    <div class="day" id="d1" style="top:560px;font-size:96px;color:#FFC72C"></div>
+    <div class="day" style="top:700px">אין תשובה</div>
+  </div>
+  <div class="cap" id="cap1" style="top:280px;font-size:108px"></div>
+</div>
+
+<!-- S2: hesitate -->
+<div class="sc" id="s2">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#E9604A"/><rect y="1500" width="1080" height="420" fill="#C94A37"/>
+   <g fill="#F4826E" opacity=".6"><circle cx="160" cy="760" r="90"/><circle cx="940" cy="980" r="130"/></g></svg>
+  <div id="c2" style="position:absolute;left:300px;top:860px;width:480px;height:720px"></div>
+  <div class="bubble" id="q2a" style="left:120px;top:690px;font-size:44px">להתקשר שוב?</div>
+  <div class="bubble" id="q2b" style="left:560px;top:600px;font-size:44px">לחכות?</div>
+  <div class="cap" id="cap2" style="top:280px;font-size:96px"></div>
+</div>
+
+<!-- S3: with Tagid -->
+<div class="sc" id="s3">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#DFF6EC"/><circle cx="900" cy="1600" r="380" fill="#C6EEDC"/></svg>
+  <div class="ph" id="p3" style="left:220px;top:620px;width:640px;height:1060px;background:#F4F1EA;border-color:#10131A">
+    <div class="phh" style="background:#10131A">ההצעות שלי</div>
+    <div style="height:30px"></div>
+    <div class="lrow"><span>משה</span><span class="tag" style="background:#E6F6EC;color:#1FA055">אישר ✓</span></div>
+    <div class="lrow" id="r3"><span>יוסי</span><span class="tag" id="tg3" style="background:#FFF3CC;color:#8A6A00">ממתין</span></div>
+    <div class="lrow"><span>דנה</span><span class="tag" style="background:#EEF1F7;color:#55607A">נשלחה היום</span></div>
+    <div class="btn" id="bt3" style="position:absolute;left:40px;right:40px;top:640px">שליחת תזכורת ליוסי</div>
+  </div>
+  <div id="fing" style="position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(16,19,26,.25);border:6px solid #10131A;left:640px;top:1400px;opacity:0"></div>
+  <div class="toast" id="to3" style="left:270px;top:1520px;opacity:0">התזכורת נשלחה ✓</div>
+  <div class="stamp" id="st3" style="left:250px;top:1200px;opacity:0">יוסי אישר ✓</div>
+  <div class="cap light" id="cap3" style="top:270px;font-size:88px"></div>
+</div>
+
+<!-- S4: promise -->
+<div class="sc" id="s4">
+  <svg width="1080" height="1920"><defs><radialGradient id="w4" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#FFE3B0"/><stop offset="1" stop-color="#F2A65A"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#w4)"/>
+   </svg>
+  <div id="c4" style="position:absolute;left:300px;top:820px;width:480px;height:720px"></div>
+  <div class="cap light" id="cap4" style="top:290px;font-size:78px"></div>
+</div>
+
+<div class="sc end" id="s5"></div>
+<div class="ill">המחשה</div>
+
+<script src="../common/common.js"></script>
+<script>
+const SC=[['s1',0,3.2],['s2',3.2,6.2],['s3',6.2,11.6],['s4',11.6,13.4],['s5',13.4,15.6]];
+const ELEC={skin:'#8D5A3B',hair:'#1E1612',shirt:'#2F8F83',pants:'#24323A'};
+endCard($('s5'));
+window.frame=function(t){
+  scenes(SC,t);
+  if(t<3.5){ const l=t;
+    hook($('cap1'),'שלחת הצעה.|*ומאז? שקט.*',l);
+    $('d1').textContent = l<1.1?'יום 1':l<2.0?'יום 2':'יום 3';
+    const k=back(((l<1.1?l:l<2.0?l-1.1:l-2.0))/0.25); $('d1').style.transform=`scale(${0.7+0.3*k})`;
+    $('p1').style.transform=`rotate(${Math.sin(l*2)*1.2}deg) translateY(${Math.sin(l*3)*6}px)`;
+  }
+  if(t>2.9&&t<6.5){ const l=t-3.2;
+    $('c2').innerHTML=person({...ELEC,mood:-0.7,blink:blinkAt(l,.3),armL:70,phone:true,phoneX:180,phoneY:370,tilt:Math.sin(l*2.2)*2});
+    ['q2a','q2b'].forEach((id,i)=>{const k=back((l-0.4-i*0.5)/0.35); const e=$(id); e.style.opacity=E((l-0.4-i*0.5)/0.15); e.style.transform=`scale(${0.5+0.5*k}) translateY(${Math.sin(l*3+i)*8}px)`;});
+    words($('cap2'),'להתקשר שוב?|*לא נעים להציק.*'); reveal($('cap2'),l,0.1,0.14);
+  }
+  if(t>5.9&&t<11.9){ const l=t-6.2;
+    const kp=ease(l/0.5); $('p3').style.transform=`translateY(${(1-kp)*260}px)`;
+    words($('cap3'),l<3.0?'עם תגיד:|*התזכורת מוכנה בלחיצה.*':'והלקוח|*חוזר אליך.*'); reveal($('cap3'),l,l<3.0?0.1:3.0,0.13);
+    const f=$('fing'); f.style.opacity = l>1.3&&l<2.3?1:0; const press=l>1.7&&l<1.95; f.style.transform=`scale(${press?0.8:1})`;
+    $('bt3').style.transform=`scale(${press?0.96:1})`; $('bt3').style.background= l>1.9?'#E7E3D8':'#FFC72C'; $('bt3').textContent= l>1.9?'התזכורת נשלחה':'שליחת תזכורת ליוסי';
+    const kt=back((l-2.0)/0.3); const to=$('to3'); to.style.opacity= l<3.6?E((l-2.0)/0.15):E((3.9-l)/0.3); to.style.transform=`translateY(${(1-kt)*60}px)`;
+    if(l>3.5){ $('tg3').textContent='אישר ✓'; $('tg3').style.background='#E6F6EC'; $('tg3').style.color='#1FA055'; } else { $('tg3').textContent='ממתין'; $('tg3').style.background='#FFF3CC'; $('tg3').style.color='#8A6A00'; }
+    $('r3').style.boxShadow = l>3.5&&l<4.3 ? '0 0 0 8px #1FA055' : 'none';
+    const ks=back((l-3.9)/0.35); const st=$('st3'); st.style.opacity=E((l-3.9)/0.1); st.style.transform=`rotate(-8deg) scale(${2.2-1.2*ks})`;
+  }
+  if(t>11.3&&t<13.7){ const l=t-11.6;
+    $('c4').innerHTML=person({...ELEC,mood:1,blink:blinkAt(l,.6),armL:40+Math.sin(l*5)*14,bob:Math.sin(l*3)*3});
+    words($('cap4'),'העבודה נסגרת אצלך.|*והערב נשאר שלך.*'); reveal($('cap4'),l,0.05,0.12);
+  }
+  if(t>13.1) endAnim(t-13.4);
+};
+frame(0);
+</script></body></html>
