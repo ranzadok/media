@@ -1,0 +1,31 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../videos/src/common/common.css">
+<style>
+html,body{width:1080px;height:1350px}
+.cap .w{opacity:1;transform:none}
+.sol{position:absolute;left:70px;right:70px;top:930px;background:#fff;border-radius:40px;padding:34px 40px;color:#10131A;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.sol b{display:block;font-size:46px;font-weight:900;line-height:1.2}
+.sol span{display:block;font-size:34px;font-weight:700;color:#55607A;margin-top:10px}
+</style></head><body>
+<svg width="1080" height="1350">
+  <defs><radialGradient id="g" cx=".7" cy=".55" r=".7"><stop offset="0" stop-color="#3B3A63"/><stop offset="1" stop-color="#111428"/></radialGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9CC8FF" stop-opacity=".6"/><stop offset="1" stop-color="#9CC8FF" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1350" fill="url(#g)"/>
+  <rect x="80" y="330" width="260" height="300" rx="16" fill="#1C2440" stroke="#2E3A63" stroke-width="10"/><circle cx="270" cy="410" r="36" fill="#F5E9B8"/><circle cx="256" cy="400" r="36" fill="#1C2440"/>
+  <rect x="380" y="560" width="640" height="200" rx="60" fill="#4B3D6B"/>
+  <circle cx="620" cy="640" r="230" fill="url(#glow)"/>
+</svg>
+<div id="pro" style="position:absolute;left:520px;top:300px;width:340px;height:510px"></div>
+<svg width="1080" height="1350" style="position:absolute;left:0;top:0"><rect x="380" y="720" width="640" height="200" rx="50" fill="#5A4A7A"/><rect x="360" y="690" width="680" height="90" rx="45" fill="#6B5A8E"/></svg>
+<div class="bubble" style="left:790px;top:330px;font-size:64px;background:#10131A;color:#FFC72C;padding:12px 30px">22:40</div>
+<div class="cap" id="cap" style="top:70px;left:70px;right:70px;font-size:84px"></div>
+<div class="sol"><b>עם תגיד: משפט אחד מהאוטו,<br><span style="display:inline;color:#10131A;background:#FFC72C;padding:0 10px;border-radius:12px;font-size:46px;font-weight:900;margin:0">וההצעה כבר יצאה.</span></b><span>העבודה נסגרת אצלך, והערב נשאר שלך.</span>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px"><div class="btn" style="font-size:36px;padding:16px 30px">תגיבו ״השקה״ ←</div><div style="font-size:26px;font-weight:700;color:#55607A;text-align:left">בקרוב ב-App Store<br>וב-Google Play</div></div></div>
+<div class="ill" style="top:auto;bottom:30px;left:70px">המחשה</div>
+<div style="position:absolute;bottom:28px;right:70px;color:#fff;font-weight:900;font-size:40px">תגיד<span class="y">.</span></div>
+<script src="../../../videos/src/common/common.js"></script>
+<script>
+const PRO2={cap:true,must:true,overalls:true,shirt:'#4F6FA5',pants:'#22304D'};
+$('pro').innerHTML=person({...PRO2,mood:-0.12,armL:70,armR:-62,phone:true,phoneX:170,phoneY:380});
+words($('cap'),'הילדים ישנים.|*ואתה עדיין מקליד הצעות.*');
+</script></body></html>
