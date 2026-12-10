@@ -1,0 +1,89 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../common/common.css">
+<style>
+.note{position:absolute;background:#FFE45C;color:#10131A;font-weight:900;font-size:44px;padding:20px 28px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);white-space:nowrap}
+.ph{position:absolute;border-radius:80px;background:#F4F1EA;border:16px solid #10131A;box-shadow:0 50px 100px rgba(0,0,0,.4);overflow:hidden}
+.phh{height:140px;background:#10131A;display:flex;align-items:center;padding:0 40px;color:#fff;font-size:40px;font-weight:800}
+.lrow{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:30px;padding:26px 30px;margin:0 30px 22px;font-size:36px;font-weight:800;color:#10131A}
+.tag{font-size:30px;font-weight:900;border-radius:999px;padding:8px 20px}
+</style></head><body>
+
+<!-- S1: everything is in your head -->
+<div class="sc" id="s1">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#3B1F6B"/><circle cx="540" cy="1180" r="560" fill="#4A2A82"/><circle cx="540" cy="1180" r="380" fill="#57339A"/></svg>
+  <div id="c1" style="position:absolute;left:290px;top:880px;width:500px;height:750px"></div>
+  <div id="notes1"></div>
+  <div class="cap" id="cap1" style="top:345px;font-size:76px"></div>
+</div>
+
+<!-- S2: even at night -->
+<div class="sc" id="s2">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#0E1230"/>
+   <g fill="#fff"><circle cx="160" cy="620" r="4"/><circle cx="880" cy="700" r="3"/><circle cx="700" cy="560" r="4"/><circle cx="300" cy="820" r="3"/></g>
+   <rect x="120" y="1240" width="840" height="280" rx="40" fill="#2B3270"/><rect x="140" y="1060" width="360" height="150" rx="60" fill="#E8EAF6"/></svg>
+  <div id="c2" style="position:absolute;left:170px;top:900px;width:300px;height:450px"></div>
+  <svg width="1080" height="1920" style="pointer-events:none"><rect x="120" y="1170" width="840" height="300" rx="70" fill="#5C6BC0"/><rect x="120" y="1170" width="840" height="40" rx="20" fill="#7986CB"/></svg>
+  <div class="bubble" id="clock2" style="left:640px;top:740px;font-size:90px;background:#10131A;color:#FFC72C;padding:18px 40px">02:13</div>
+  <div class="cap" id="cap2" style="top:345px;font-size:100px"></div>
+</div>
+
+<!-- S3: all in one place -->
+<div class="sc" id="s3">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#FFE45C"/><circle cx="900" cy="1700" r="360" fill="#FFD52E"/></svg>
+  <div class="ph" id="p3" style="left:220px;top:620px;width:640px;height:1000px">
+    <div class="phh">ההצעות שלי</div><div style="height:30px"></div>
+    <div class="lrow" id="l1"><span>יוסי</span><span class="tag" style="background:#E6F6EC;color:#1FA055">אישר ✓</span></div>
+    <div class="lrow" id="l2"><span>דנה</span><span class="tag" style="background:#FFF3CC;color:#8A6A00">ממתינה · תזכורת מוכנה</span></div>
+    <div class="lrow" id="l3"><span>משה</span><span class="tag" style="background:#EEF1F7;color:#55607A">נשלחה היום</span></div>
+    <div class="lrow" id="l4"><span>רונית</span><span class="tag" style="background:#E6F6EC;color:#1FA055">אישרה ✓</span></div>
+  </div>
+  <div id="notes3"></div>
+  <div class="cap light" id="cap3" style="top:345px;font-size:80px"></div>
+</div>
+
+<!-- S4: promise -->
+<div class="sc" id="s4">
+  <svg width="1080" height="1920"><defs><radialGradient id="w4" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#E9E2FF"/><stop offset="1" stop-color="#B9A8F2"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#w4)"/></svg>
+  <div id="c4" style="position:absolute;left:290px;top:860px;width:500px;height:750px"></div>
+  <div class="cap light" id="cap4" style="top:345px;font-size:78px"></div>
+</div>
+
+<div class="sc end" id="s5"></div>
+<div class="ill">המחשה</div>
+
+<script src="../common/common.js"></script>
+<script>
+const SC=[['s1',0,3.4],['s2',3.4,6.0],['s3',6.0,11.2],['s4',11.2,13.2],['s5',13.2,15.4]];
+const ELE={hair:'#E7C07A',skin:'#F2D2B6',shirt:'#1E88E5',pants:'#263238',longhair:true};
+const N=['מי אישר?','מי לא ענה?','מקדמה?','לשלוח תזכורת?','איפה רשמתי?','כמה סגרנו?'];
+const P=[[90,760],[640,700],[70,1060],[640,1000],[110,1360],[620,1320]];
+function mkNotes(root){ root.innerHTML=N.map((n,i)=>`<div class="note" id="${root.id}_${i}">${n}</div>`).join(''); }
+mkNotes($('notes1')); mkNotes($('notes3'));
+endCard($('s5'));
+window.frame=function(t){
+  scenes(SC,t);
+  if(t<3.7){ const l=t;
+    hook($('cap1'),'*מי אישר? מי לא ענה?*|הכול בראש שלך.',l);
+    $('c1').innerHTML=person({...ELE,mood:-0.6,blink:blinkAt(l,.2),armL:150,armR:-150,tilt:Math.sin(l*4)*2});
+    N.forEach((n,i)=>{const e=$('notes1_'+i); const sp=1+l*0.6; const a=l*sp+i; e.style.left=(P[i][0]+Math.sin(a*1.7)*30)+'px'; e.style.top=(P[i][1]+Math.cos(a*1.3)*24)+'px'; e.style.transform=`rotate(${Math.sin(a)*9}deg)`; e.style.opacity=1;});
+  }
+  if(t>3.1&&t<6.3){ const l=t-3.4;
+    $('c2').innerHTML=person({...ELE,mood:-0.4,blink:false,armL:0});
+    const c=$('clock2'); c.style.transform=`scale(${0.97+0.03*Math.sin(l*6)})`;
+    words($('cap2'),'גם בשתיים|*בלילה.*'); reveal($('cap2'),l,0.1,0.16);
+  }
+  if(t>5.7&&t<11.5){ const l=t-6.0;
+    const kp=ease((l-0.2)/0.5); $('p3').style.transform=`translateY(${(1-kp)*300}px)`;
+    // notes fly into the phone and vanish
+    N.forEach((n,i)=>{const e=$('notes3_'+i); const p=ease((l-0.6-i*0.12)/0.6); e.style.left=(P[i][0]+(380-P[i][0])*p)+'px'; e.style.top=(P[i][1]+(1100-P[i][1])*p)+'px'; e.style.transform=`scale(${1-0.8*p}) rotate(${(1-p)*8}deg)`; e.style.opacity=l<0.6?1:1-p;});
+    ['l1','l2','l3','l4'].forEach((id,i)=>{const k=back((l-1.6-i*0.25)/0.35); const e=$(id); e.style.opacity=E((l-1.6-i*0.25)/0.15); e.style.transform=`translateX(${(1-k)*-120}px)`;});
+    words($('cap3'),l<3.4?'עם תגיד:|*הכול במקום אחד.*':'ולא|*בראש שלך.*'); reveal($('cap3'),l,l<3.4?0.05:3.4,0.13);
+  }
+  if(t>10.9&&t<13.5){ const l=t-11.2;
+    $('c4').innerHTML=person({...ELE,mood:1,blink:blinkAt(l,.6),armL:30+Math.sin(l*4)*10,armR:-30,bob:Math.sin(l*3)*3});
+    words($('cap4'),'העבודה נסגרת אצלך.|*והראש נח.*'); reveal($('cap4'),l,0.05,0.12);
+  }
+  if(t>12.9) endAnim(t-13.2);
+};
+frame(0);
+</script></body></html>
