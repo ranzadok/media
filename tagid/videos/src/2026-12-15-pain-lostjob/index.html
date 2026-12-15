@@ -1,0 +1,107 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../common/common.css">
+<style>
+.ph{position:absolute;border-radius:80px;background:#EAF0FF;border:16px solid #0B1533;box-shadow:0 50px 100px rgba(0,0,0,.45);overflow:hidden}
+.phh{height:140px;background:#0B1533;display:flex;align-items:center;padding:0 44px;color:#fff;font-size:42px;font-weight:800}
+.off{position:absolute;left:34px;right:34px;background:#fff;border-radius:34px;padding:30px 34px;color:#10131A;box-shadow:0 12px 30px rgba(11,21,51,.18)}
+.off small{display:block;font-size:32px;font-weight:800;color:#5A6685}.off b{display:block;font-size:46px;font-weight:900;margin-top:4px}
+</style></head><body>
+
+<!-- S1: the customer's phone, two quotes -->
+<div class="sc" id="s1">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#1F4BD8"/><circle cx="500" cy="1180" r="600" fill="#2A5AF0"/><circle cx="500" cy="1180" r="420" fill="#3A69FF"/></svg>
+  <div class="ph" id="p1" style="left:170px;top:620px;width:640px;height:1020px">
+    <div class="phh">הטלפון של הלקוח</div>
+    <div class="off" id="o1" style="top:190px"><small>הצעה ראשונה · 16:10</small><b>הצעת מחיר</b></div>
+    <div class="off" id="o2" style="top:560px"><small>הצעה שנייה · 21:40</small><b>הצעת מחיר</b></div>
+  </div>
+  <div class="stamp" id="st1" style="left:300px;top:985px;font-size:72px">סגרנו ✓</div>
+  <div class="cap" id="cap1" style="top:365px;font-size:76px"></div>
+</div>
+
+<!-- S2: evening, next to the van -->
+<div class="sc" id="s2">
+  <svg width="1080" height="1920"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1440"/><stop offset=".55" stop-color="#7A3560"/><stop offset=".82" stop-color="#F0825A"/></linearGradient></defs>
+   <rect width="1080" height="1920" fill="url(#g2)"/>
+   <g fill="#2A1B45"><rect x="0" y="1010" width="210" height="560"/><rect x="230" y="1120" width="190" height="450"/><rect x="860" y="1060" width="220" height="510"/></g>
+   <g fill="#FFD98A"><rect x="40" y="1070" width="44" height="54"/><rect x="120" y="1180" width="44" height="54"/><rect x="900" y="1120" width="44" height="54"/><rect x="990" y="1230" width="44" height="54"/></g>
+   <rect y="1560" width="1080" height="360" fill="#1D1430"/><rect y="1560" width="1080" height="14" fill="#3A2750"/>
+   <!-- van -->
+   <path d="M90 1570 V1260 q0 -50 50 -50 h300 q36 0 56 34 l70 116 q50 8 50 60 v150 z" fill="#F4F1EA"/><path d="M400 1250 h44 q20 0 32 20 l52 90 h-128 z" fill="#8FB6E8"/>
+   <rect x="90" y="1430" width="526" height="26" fill="#1F4BD8"/><rect x="588" y="1480" width="30" height="36" rx="8" fill="#FFE08A"/>
+   <g><circle cx="210" cy="1575" r="62" fill="#10131A"/><circle cx="210" cy="1575" r="26" fill="#A9B0BE"/><circle cx="490" cy="1575" r="62" fill="#10131A"/><circle cx="490" cy="1575" r="26" fill="#A9B0BE"/></g></svg>
+  <div id="c2" style="position:absolute;left:560px;top:1010px;width:420px;height:630px"></div>
+  <div class="bubble" id="m2" style="left:110px;top:680px;font-size:50px;line-height:1.25"><span style="display:block;font-size:32px;color:#6A5A85">הלקוח · 21:42</span>תודה, כבר סגרנו.</div>
+  <div class="cap" id="cap2" style="top:345px;font-size:92px"></div>
+</div>
+
+<!-- S3: at the customer's kitchen -->
+<div class="sc" id="s3">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#FFE6CF"/>
+   <rect y="1570" width="1080" height="350" fill="#E2B48E"/><rect y="1570" width="1080" height="12" fill="#C99669"/>
+   <!-- counter, sink, tap -->
+   <rect x="360" y="1330" width="290" height="240" fill="#2F6F8F"/><rect x="345" y="1306" width="320" height="30" rx="10" fill="#F8F5EF"/><path d="M504 1336 v234" stroke="#24586F" stroke-width="6"/><circle cx="484" cy="1440" r="8" fill="#F8F5EF"/><circle cx="524" cy="1440" r="8" fill="#F8F5EF"/>
+   <path d="M505 1306 v-70 q0 -40 40 -40 q36 0 36 40 v14" stroke="#8A97A5" stroke-width="16" fill="none" stroke-linecap="round"/></svg>
+  <div id="c3a" style="position:absolute;left:60px;top:1130px;width:320px;height:480px"></div>
+  <div id="c3b" style="position:absolute;left:640px;top:1130px;width:320px;height:480px"></div>
+  <div class="bubble" id="say3" style="left:120px;top:800px;font-size:48px;line-height:1.3;width:660px;text-align:center">״ברז מטבח, ושתי ניאגרות.״<div id="wv" style="display:flex;gap:10px;justify-content:center;align-items:center;height:70px;margin-top:10px"></div></div>
+  <div class="card" id="card3" style="top:560px;padding:32px 42px">
+    <h4>הצעת מחיר</h4>
+    <div class="row"><span>ברז מטבח</span><span>350 ₪</span></div>
+    <div class="row"><span>ניאגרה × 2</span><span>1,800 ₪</span></div>
+    <div class="row"><span>מע״מ</span><span>387 ₪</span></div>
+    <div class="tot" style="padding:16px 28px"><span style="font-size:38px">סה״כ</span><b dir="rtl">2,537 ₪</b></div>
+  </div>
+  <div class="stamp" id="st3" style="left:270px;top:1062px;font-size:76px;opacity:0">יוסי אישר ✓</div>
+  <div class="cap light" id="cap3" style="top:340px;font-size:80px"></div>
+</div>
+
+<!-- S4: promise -->
+<div class="sc" id="s4">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#BFE3FF"/><circle cx="800" cy="820" r="120" fill="#FFC72C"/><path d="M0 1480 q280 -150 560 -30 t520 -30 v500 h-1080 z" fill="#5DB48A"/><path d="M0 1600 q400 -90 1080 10 v310 h-1080 z" fill="#3F9A72"/></svg>
+  <div id="c4" style="position:absolute;left:250px;top:880px;width:500px;height:750px"></div>
+  <div class="cap light" id="cap4" style="top:345px;font-size:78px"></div>
+</div>
+
+<div class="sc end" id="s5"></div>
+<div class="ill">המחשה</div>
+
+<script src="../common/common.js"></script>
+<script>
+const SC=[['s1',0,3.3],['s2',3.3,6.2],['s3',6.2,11.6],['s4',11.6,13.4],['s5',13.4,15.8]];
+const PLUMB={skin:'#B9794F',hair:'#17120F',shirt:'#E9573F',pants:'#26365E',overalls:true,must:true};
+const CUST={skin:'#F3CDAE',hair:'#B98A4A',shirt:'#6C5BB5',pants:'#3B3550'};
+endCard($('s5'));
+$('t6c').textContent='זמין עכשיו ב-Google Play'; $('t6d').textContent='לאייפון בקרוב ב-App Store';
+$('wv').innerHTML=Array.from({length:17},(_,i)=>`<i id="w_${i}" style="display:block;width:10px;border-radius:5px;background:#FFC72C"></i>`).join('');
+window.frame=function(t){
+  scenes(SC,t);
+  if(t<3.6){ const l=t;
+    hook($('cap1'),'אותו לקוח.|*מי ששלח ראשון, סגר.*',l);
+    $('p1').style.transform=`rotate(${Math.sin(l*2)*1}deg)`;
+    const ks=back((l-0.8)/0.3); $('st1').style.opacity=E((l-0.8)/0.08); $('st1').style.transform=`rotate(-8deg) scale(${2-ks})`;
+    const k=ease((l-1.7)/0.4); $('o2').style.opacity=E((l-1.7)/0.2)*0.75; $('o2').style.transform=`translateY(${(1-k)*120}px)`;
+  }
+  if(t>3.0&&t<6.5){ const l=t-3.3;
+    $('c2').innerHTML=person({...PLUMB,mood:-0.7,blink:blinkAt(l,.3),armL:40,phone:true,phoneX:352,phoneY:396,tilt:Math.sin(l*2)*1});
+    const k=back((l-0.9)/0.35); $('m2').style.opacity=E((l-0.9)/0.12); $('m2').style.transform=`scale(${0.6+0.4*k})`;
+    words($('cap2'),'ההצעה שלך|*הגיעה שנייה.*'); reveal($('cap2'),l,0.05,0.13);
+  }
+  if(t>5.9&&t<11.9){ const l=t-6.2;
+    const ok=l>3.9;
+    $('c3a').innerHTML=person({...CUST,mood:ok?1:0.2,blink:blinkAt(l,.1),armL:l>2.3?40:0,phone:l>2.3,phoneX:352,phoneY:396});
+    $('c3b').innerHTML=person({...PLUMB,mood:ok?1:0.5,blink:blinkAt(l,.5),armR:l<2.2?60+Math.sin(l*6)*8:0,bob:l<2.2?Math.sin(l*8)*2:0});
+    const kb=back((l-0.5)/0.35); $('say3').style.opacity=Math.min(E((l-0.5)/0.15),E((2.35-l)/0.2)); $('say3').style.transform=`scale(${0.7+0.3*kb})`;
+    for(let i=0;i<17;i++) $('w_'+i).style.height=(16+50*Math.abs(Math.sin(l*7+i*0.9)*Math.sin(i*0.37+l*2)))+'px';
+    const kc=back((l-2.4)/0.45); $('card3').style.opacity=E((l-2.4)/0.15); $('card3').style.transform=`translateY(${(1-kc)*220}px)`;
+    const ks=back((l-3.9)/0.35); $('st3').style.opacity=E((l-3.9)/0.1); $('st3').style.transform=`rotate(-8deg) scale(${2.2-1.2*ks})`;
+    words($('cap3'),l<2.35?'עם תגיד:|*משפט אחד ודי.*':'וההצעה|*כבר אצלו.*'); reveal($('cap3'),l,l<2.35?0.05:2.35,0.13);
+  }
+  if(t>11.3&&t<13.7){ const l=t-11.6;
+    $('c4').innerHTML=person({...PLUMB,mood:1,blink:blinkAt(l,.6),armL:30+Math.sin(l*4)*10,armR:30,bob:Math.sin(l*3)*3});
+    words($('cap4'),'העבודה נסגרת אצלך.|*והערב נשאר שלך.*'); reveal($('cap4'),l,0.02,0.1);
+  }
+  if(t>13.1) endAnim(t-13.4);
+};
+frame(0);
+</script></body></html>
