@@ -1,0 +1,35 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../videos/src/common/common.css">
+<style>
+html,body{width:1080px;height:1350px}
+.cap .w{opacity:1;transform:none}
+.sol{position:absolute;left:70px;right:70px;top:862px;background:#fff;border-radius:40px;padding:30px 40px 26px;color:#10131A;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.sol b{display:block;font-size:46px;font-weight:900;line-height:1.25}
+.sol span{display:block;font-size:34px;font-weight:700;color:#55607A;margin-top:10px}
+.msg{position:absolute;left:80px;width:440px;background:#fff;color:#10131A;border-radius:36px 36px 8px 36px;padding:22px 30px;font-size:46px;font-weight:800;line-height:1.2;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.msg small{display:block;font-size:26px;font-weight:700;color:#9A5A3C;margin-bottom:4px}
+</style></head><body>
+<svg width="1080" height="1350">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A1F14"/><stop offset=".6" stop-color="#A5432A"/><stop offset=".605" stop-color="#3A140D"/><stop offset="1" stop-color="#260C08"/></linearGradient>
+  <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD98A" stop-opacity=".6"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1350" fill="url(#g)"/>
+  <circle cx="790" cy="590" r="330" fill="url(#lamp)"/>
+  <!-- electrical panel with open cover and wires -->
+  <rect x="110" y="610" width="250" height="180" rx="12" fill="#E9E2D8"/><rect x="128" y="628" width="214" height="144" rx="6" fill="#C9BFB0"/>
+  <g fill="#2B2F3A"><rect x="142" y="650" width="26" height="58" rx="4"/><rect x="176" y="650" width="26" height="58" rx="4"/><rect x="210" y="650" width="26" height="58" rx="4"/><rect x="244" y="650" width="26" height="58" rx="4"/><rect x="278" y="650" width="26" height="58" rx="4"/></g>
+  <g fill="#FFC72C"><rect x="148" y="656" width="14" height="18" rx="3"/><rect x="182" y="656" width="14" height="18" rx="3"/><rect x="216" y="682" width="14" height="18" rx="3"/><rect x="250" y="656" width="14" height="18" rx="3"/><rect x="284" y="682" width="14" height="18" rx="3"/></g>
+  <path d="M360 670 q70 -10 80 60 t60 60" stroke="#2F8F83" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M360 700 q50 0 60 50 t40 58" stroke="#FFC72C" stroke-width="9" fill="none" stroke-linecap="round"/>
+</svg>
+<div id="pro" style="position:absolute;left:630px;top:330px;width:350px;height:525px"></div>
+<div class="msg" style="top:352px"><small>הלקוח · יום ראשון</small>נראה טוב, נדבר.</div>
+<div style="position:absolute;left:80px;top:512px;background:#FFC72C;color:#10131A;font-weight:900;font-size:34px;border-radius:999px;padding:10px 28px">היום כבר רביעי.</div>
+<div class="cap" id="cap" style="top:52px;left:60px;right:60px;font-size:126px"></div>
+<div class="sol"><b>עם תגיד: ליד כל הצעה כתוב<br><span style="display:inline;color:#10131A;background:#FFC72C;padding:0 10px;border-radius:12px;font-size:46px;font-weight:900;margin:0">אם הלקוח אישר ✓</span></b><span>העבודה נסגרת אצלך, והערב נשאר שלך.</span>
+  <div style="text-align:center;margin-top:18px"><div class="btn" style="font-size:44px;padding:16px 30px">זמין עכשיו ב-Google Play</div><div style="font-size:30px;font-weight:700;color:#55607A;margin-top:10px">לאייפון בקרוב ב-App Store</div></div></div>
+<div class="ill" style="top:auto;bottom:24px;left:70px;color:rgba(255,255,255,.8)">המחשה</div>
+<div style="position:absolute;bottom:22px;right:70px;color:#fff;font-weight:900;font-size:40px">תגיד<span class="y">.</span></div>
+<script src="../../../videos/src/common/common.js"></script>
+<script>
+$('pro').innerHTML=person({skin:'#C08A5E',hair:'#15100E',cap:true,shirt:'#F3C9A0',pants:'#2C5D8A',overalls:true,mood:-0.14,armL:40,phone:true,phoneX:352,phoneY:396});
+words($('cap'),'״נדבר״|*זה לא אישור.*');
+</script></body></html>
