@@ -1,0 +1,118 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../common/common.css">
+<style>
+.pill{border-radius:999px;padding:6px 18px;font-size:28px;font-weight:800;white-space:nowrap}
+.lrow{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:2px solid #EEE9DE;font-size:34px;font-weight:800}
+.lrow small{display:block;font-size:26px;font-weight:600;color:#6B7280}
+</style>
+</head><body>
+
+<!-- S1: painting a living room, quote sent -->
+<div class="sc" id="s1">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#E9DFC9"/>
+   <rect id="paint1" x="0" y="0" width="1080" height="1020" fill="#7B5EA7"/><path d="M0 1020 q60 22 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" fill="#7B5EA7"/>
+   <rect y="1560" width="1080" height="360" fill="#5A4636"/><rect y="1548" width="1080" height="16" fill="#F4F1EA"/>
+   <path d="M0 1610 q300 -30 560 10 t520 -10 v310 h-1080z" fill="#DCD6CB"/>
+   <g transform="translate(860 1500)"><rect x="-70" y="0" width="140" height="120" rx="14" fill="#C9CED6"/><rect x="-70" y="0" width="140" height="34" fill="#7B5EA7"/><path d="M-60 -8 q60 -60 120 0" stroke="#8A97A5" stroke-width="8" fill="none"/></g>
+  </svg>
+  <div id="c1" style="position:absolute;left:300px;top:1000px;width:420px;height:630px"></div>
+  <div class="msg" id="m1" style="left:120px;top:760px;font-size:46px"><span style="display:block;font-size:30px;color:#4E6A55">אל: דנה · ראשון 18:40</span>הצעת מחיר נשלחה.</div>
+  <div class="cap" id="cap1" style="top:350px;font-size:96px"></div>
+</div>
+
+<!-- S2: in the van, rain, days pass -->
+<div class="sc" id="s2">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#1B1530"/>
+   <path d="M90 620 Q540 560 990 620 L1040 1200 Q540 1170 40 1200z" fill="#5C6E86"/>
+   <path d="M90 620 Q540 560 990 620 L1040 1200 Q540 1170 40 1200z" fill="none" stroke="#120E22" stroke-width="30"/>
+   <g id="rain"></g></svg>
+  <div id="c2" style="position:absolute;left:330px;top:930px;width:420px;height:630px"></div>
+  <svg width="1080" height="1920"><path d="M0 1400 Q540 1330 1080 1400 V1920 H0z" fill="#2E2545"/><rect y="1395" width="1080" height="14" fill="#120E22"/>
+   <g transform="translate(250 1460)"><circle r="150" fill="none" stroke="#120E22" stroke-width="34"/><circle r="30" fill="#120E22"/><path d="M-150 0 H150" stroke="#120E22" stroke-width="22"/></g></svg>
+  <div class="msg" id="m2" style="left:120px;top:690px;font-size:44px"><span style="display:block;font-size:30px;color:#4E6A55">אל: דנה · ראשון 18:40</span>הצעת מחיר נשלחה.</div>
+  <div class="chip" id="d2" style="left:300px;top:930px;font-size:40px;background:#2E2545;color:#fff">שני · אין תשובה</div>
+  <div class="cap" id="cap2" style="top:350px;font-size:86px"></div>
+</div>
+
+<!-- S3: with Tagid -->
+<div class="sc" id="s3">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#E3F4EC"/>
+   <circle cx="900" cy="1500" r="300" fill="#CDEBDD"/><circle cx="120" cy="700" r="180" fill="#D8F0E5"/>
+   <rect y="1600" width="1080" height="320" fill="#9FD3BC"/></svg>
+  <div id="c3" style="position:absolute;left:640px;top:1150px;width:320px;height:480px"></div>
+  <div class="card" id="card3" style="top:600px;padding:30px 42px;left:110px">
+    <h4>ההצעות שלי</h4>
+    <div class="lrow"><div>דנה<small>צביעת דירה</small></div><span class="pill" id="p1" style="background:#E7DDF7;color:#5B3E8A">נפתחה היום 08:12</span></div>
+    <div class="lrow"><div>יוסי<small>צביעת חדר</small></div><span class="pill" style="background:#D6F2E1;color:#157A43">אישר ✓</span></div>
+    <div class="lrow" style="border:0"><div>מירב<small>תיקוני טיח</small></div><span class="pill" style="background:#EEF0F3;color:#55607A">נשלחה</span></div>
+    <div class="btn" id="bt3" style="margin-top:22px;font-size:38px;padding:18px 20px">שליחת תזכורת לדנה</div>
+  </div>
+  <div class="toast" id="to3" style="left:250px;top:1300px;opacity:0">התזכורת נשלחה</div>
+  <div class="stamp" id="st3" style="left:120px;top:1320px;font-size:72px;opacity:0">דנה אישרה ✓</div>
+  <div class="cap light" id="cap3" style="top:320px;font-size:70px"></div>
+</div>
+
+<!-- S4: promise, evening at home -->
+<div class="sc" id="s4">
+  <svg width="1080" height="1920"><defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2A5C"/><stop offset="1" stop-color="#7B4E7E"/></linearGradient>
+   <radialGradient id="lamp4" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD98A" stop-opacity=".6"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient></defs>
+   <rect width="1080" height="1920" fill="url(#g4)"/>
+   <circle cx="880" cy="900" r="330" fill="url(#lamp4)"/>
+   <rect x="870" y="880" width="20" height="720" fill="#2A1F40"/><path d="M800 880 h160 l-30 -110 h-100z" fill="#FFD98A"/>
+   <rect x="120" y="1330" width="720" height="260" rx="60" fill="#E7A75A"/><rect x="90" y="1260" width="120" height="330" rx="50" fill="#D48F45"/><rect x="750" y="1260" width="120" height="330" rx="50" fill="#D48F45"/>
+   <rect y="1600" width="1080" height="320" fill="#2A1F40"/></svg>
+  <div id="c4" style="position:absolute;left:260px;top:930px;width:440px;height:660px"></div>
+  <div class="cap" id="cap4" style="top:350px;font-size:80px"></div>
+</div>
+
+<div class="sc end" id="s5"></div>
+<div class="ill">המחשה</div>
+
+<script src="../common/common.js"></script>
+<script>
+const SC=[['s1',0,3.4],['s2',3.4,6.6],['s3',6.6,12.0],['s4',12.0,13.7],['s5',13.7,16.0]];
+const PAINTER={skin:'#9C6B4A',hair:'#2A1A14',shirt:'#8E6CC8',pants:'#F4F1EA',overalls:true,longhair:true};
+const sad=s=>s.replace(/M150 205 l40 [\d.]+/,'M150 212 l40 -12').replace(/M250 205 l-40 [\d.]+/,'M250 212 l-40 -12');
+const roller='<rect x="112" y="520" width="12" height="120" rx="5" fill="#5A4636"/><rect x="60" y="630" width="120" height="44" rx="20" fill="#7B5EA7"/><rect x="104" y="488" width="28" height="44" rx="10" fill="#FFC72C"/><circle cx="118" cy="505" r="24"';
+const mug='<rect x="250" y="470" width="62" height="70" rx="12" fill="#FFC72C"/><path d="M312 485 q26 0 26 22 q0 22 -26 22" stroke="#FFC72C" stroke-width="9" fill="none"/><circle cx="282" cy="505" r="24"';
+const withRoller=s=>s.replace('<circle cx="118" cy="505" r="24"',roller);
+const withMug=s=>s.replace('<circle cx="282" cy="505" r="24"',mug);
+endCard($('s5'));
+$('t6c').innerHTML='זמין עכשיו<br>ב-App Store וב-Google Play'; Object.assign($('t6c').style,{fontSize:'48px',lineHeight:'1.2',borderRadius:'60px',padding:'24px 20px',top:'1180px'});
+$('t6d').innerHTML='<span dir="ltr">ryz-app.netlify.app/tagid</span>';
+const R=Array.from({length:46},(_,i)=>[(i*197)%900+110,(i*331)%560,0.6+((i*7)%10)/10]);
+window.frame=function(t){
+  scenes(SC,t);
+  if(t<3.7){ const l=t;
+    hook($('cap1'),'שלחת הצעה.|*ומאז? שקט.*',l);
+    $('c1').innerHTML=withRoller(person({...PAINTER,mood:0.5,blink:blinkAt(l,.2),armL:40,phone:true,phoneX:352,phoneY:396,armR:6+Math.sin(l*3)*4}));
+    const k=back((l-0.6)/0.35); $('m1').style.opacity=E((l-0.6)/0.12); $('m1').style.transform=`scale(${0.6+0.4*k})`; $('m1').style.transformOrigin='90% 100%';
+  }
+  if(t>3.1&&t<6.9){ const l=t-3.4;
+    $('rain').innerHTML=R.map(([x,y,s])=>{const yy=640+((y+l*700*s)%540); return `<path d="M${x} ${yy} l-8 ${30*s}" stroke="#A9B8CC" stroke-width="4" stroke-linecap="round" opacity=".7"/>`}).join('');
+    $('c2').innerHTML=sad(person({...PAINTER,mood:-0.5,blink:blinkAt(l,.3),armL:40,phone:true,phoneX:352,phoneY:396,tilt:Math.sin(l*1.5)*1}));
+    $('m2').style.opacity=1;
+    const day=l<1.1?'שני · אין תשובה':l<2.1?'שלישי · אין תשובה':'רביעי · אין תשובה';
+    const d=$('d2'); if(d.textContent!==day) d.textContent=day;
+    const ph=(l<1.1?l:l<2.1?l-1.1:l-2.1); const kd=back(ph/0.3); d.style.opacity=E(ph/0.1); d.style.transform=`scale(${0.7+0.3*kd})`;
+    words($('cap2'),'להתקשר שוב?|*לא נעים להציק.*'); reveal($('cap2'),l,0.05,0.13);
+  }
+  if(t>6.3&&t<12.3){ const l=t-6.6;
+    const ok=l>3.6;
+    $('c3').innerHTML=person({...PAINTER,mood:ok?1:0.6,blink:blinkAt(l,.1),armL:40,phone:true,phoneX:352,phoneY:396});
+    const kc=back((l-0.2)/0.45); $('card3').style.opacity=E((l-0.2)/0.15); $('card3').style.transform=`translateY(${(1-kc)*220}px)`;
+    const kp=E((l-1.0)/0.2); $('p1').style.transform=`scale(${1+0.25*Math.sin(Math.PI*kp)})`;
+    const press=l>2.5&&l<2.75?0.92:1; $('bt3').style.transform=`scale(${press})`;
+    const kt=back((l-2.7)/0.3); $('to3').style.opacity=Math.min(E((l-2.7)/0.1),E((3.6-l)/0.15)); $('to3').style.transform=`translateY(${(1-kt)*60}px)`;
+    if(ok){ $('p1').textContent='אישרה ✓'; Object.assign($('p1').style,{background:'#D6F2E1',color:'#157A43'}); } else { $('p1').textContent='נפתחה היום 08:12'; Object.assign($('p1').style,{background:'#E7DDF7',color:'#5B3E8A'}); }
+    const ks=back((l-3.6)/0.35); $('st3').style.opacity=E((l-3.6)/0.1); $('st3').style.transform=`rotate(-8deg) scale(${2.2-1.2*ks})`;
+    words($('cap3'),l<2.4?'עם תגיד:|*רואים מתי ההצעה נפתחה.*':'והתזכורת מוכנה|*בלחיצה אחת.*'); reveal($('cap3'),l,l<2.4?0.05:2.4,0.12);
+  }
+  if(t>11.7&&t<14.0){ const l=t-12.0;
+    $('c4').innerHTML=withMug(person({...PAINTER,shirt:'#F28C5A',pants:'#3A3F55',overalls:false,mood:1,blink:blinkAt(l,.6),armL:20+Math.sin(l*2)*4,armR:8,bob:Math.sin(l*3)*3}));
+    words($('cap4'),'העבודה נסגרת אצלך.|*והערב נשאר שלך.*'); reveal($('cap4'),l,0.02,0.1);
+  }
+  if(t>13.4) endAnim(t-13.7);
+};
+frame(0);
+</script></body></html>

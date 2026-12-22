@@ -1,0 +1,45 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../videos/src/common/common.css">
+<style>
+html,body{width:1080px;height:1350px}
+.cap .w{opacity:1;transform:none}
+.sol{position:absolute;left:70px;right:70px;top:862px;background:#fff;border-radius:40px;padding:30px 40px 30px;color:#10131A;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.sol b{display:block;font-size:46px;font-weight:900;line-height:1.25}
+.sol span{display:block;font-size:34px;font-weight:700;color:#55607A;margin-top:8px}
+</style></head><body>
+<svg width="1080" height="1350">
+  <defs><radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF9FB2" stop-opacity=".45"/><stop offset="1" stop-color="#FF9FB2" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1350" fill="#6B1F3A"/>
+  <circle cx="540" cy="560" r="430" fill="url(#lamp)"/>
+  <!-- kitchen counter with new faucet -->
+  <rect x="380" y="610" width="320" height="196" fill="#4A1428"/><rect x="370" y="596" width="340" height="22" rx="8" fill="#E9DCCB"/>
+  <rect x="420" y="640" width="110" height="150" rx="10" fill="#5A1A32" stroke="#3A0F20" stroke-width="4"/><rect x="550" y="640" width="110" height="150" rx="10" fill="#5A1A32" stroke="#3A0F20" stroke-width="4"/>
+  <path d="M540 596 v-70 q0 -30 30 -30 h24 v24" stroke="#C9D3E6" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <g transform="translate(610 470)"><circle r="22" fill="#1FA055"/><path d="M-10 0 l7 8 13 -15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <rect y="806" width="1080" height="544" fill="#4A1428"/><rect y="792" width="1080" height="16" fill="#E9DCCB"/>
+  <!-- long quote paper, unrolled to the floor -->
+  <g transform="translate(150 470)">
+    <path d="M0 0 h150 v300 q0 40 40 60 l120 40 q20 10 0 20 h-170 q-40 0 -60 -40 z" fill="#FFFDF6" stroke="#D9CFBF" stroke-width="3"/>
+    <g stroke="#B9B2A6" stroke-width="6" stroke-linecap="round"><path d="M22 30h106M22 56h90M22 82h106M22 108h70M22 134h106M22 160h96M22 186h106M22 212h80M22 238h106M22 264h90M22 290h60"/></g>
+    <path d="M78 418 h120 M90 400 h96" stroke="#B9B2A6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="120" cy="290" r="26" fill="none" stroke="#FFC72C" stroke-width="7"/>
+  </g>
+</svg>
+<div id="cust" style="position:absolute;left:250px;top:372px;width:312px;height:468px"></div>
+<div id="pro" style="position:absolute;left:690px;top:372px;width:312px;height:468px"></div>
+<div class="cap" id="cap" style="top:66px;left:40px;right:40px;font-size:97px"></div>
+<div class="sol"><b>עם תגיד: הצעה ברורה ומפורטת,<br><span style="display:inline;color:#10131A;background:#FFC72C;padding:0 10px;border-radius:12px;font-size:46px;font-weight:900;margin:0">שהלקוח מאשר וחותם.</span></b><span>העבודה נסגרת אצלך, והערב נשאר שלך.</span>
+  <div class="btn" style="font-size:42px;padding:18px 20px;margin-top:20px">זמין עכשיו ב-App Store וב-Google Play</div><div style="text-align:center;font-size:30px;font-weight:700;color:#55607A;margin-top:12px" dir="ltr">ryz-app.netlify.app/tagid</div></div>
+<div class="ill" style="top:auto;bottom:20px;left:70px;color:rgba(255,255,255,.8)">המחשה</div>
+<div style="position:absolute;bottom:18px;right:70px;color:#fff;font-weight:900;font-size:40px">תגיד<span class="y">.</span></div>
+<script src="../../../videos/src/common/common.js"></script>
+<script>
+const full=s=>s.replace(/M120 190 q80 -100 160 0 q-10 -40 -80 -46 q-70 6 -80 46z/,'M113 212 q0 -84 87 -84 q87 0 87 84 q-18 -40 -87 -40 q-69 0 -87 40z');
+const sad=s=>s.replace(/M150 205 l40 [\d.]+/,'M150 212 l40 -12').replace(/M250 205 l-40 [\d.]+/,'M250 212 l-40 -12');
+// customer (left) holds the long quote; plumber (right) with a wrench
+$('cust').innerHTML=person({skin:'#F2CBA8',hair:'#C9A15A',shirt:'#2E8C8C',pants:'#2F3346',longhair:true,mood:-0.3,armL:70,armR:0});
+let w=sad(full(person({skin:'#5A3A26',hair:'#141010',shirt:'#F2A23A',pants:'#2D3F66',mood:-0.4,armL:8,armR:20,must:true})));
+w=w.replace('<circle cx="118" cy="505" r="24"','<rect x="110" y="520" width="16" height="80" rx="6" fill="#9AA6B8"/><path d="M100 600 a22 22 0 1 0 36 0 l-8 10 h-20z" fill="#9AA6B8"/><circle cx="118" cy="505" r="24"');
+$('pro').innerHTML=w;
+words($('cap'),'״זה לא היה כלול?״|*אחרי שהעבודה נגמרה.*');
+</script></body></html>
