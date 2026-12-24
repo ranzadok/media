@@ -72,7 +72,8 @@ const SC=[['s1',0,3.3],['s2',3.3,6.2],['s3',6.2,11.6],['s4',11.6,13.4],['s5',13.
 const PLUMB={skin:'#B9794F',hair:'#17120F',shirt:'#E9573F',pants:'#26365E',overalls:true,must:true};
 const CUST={skin:'#F3CDAE',hair:'#B98A4A',shirt:'#6C5BB5',pants:'#3B3550'};
 endCard($('s5'));
-$('t6c').textContent='זמין עכשיו ב-Google Play'; $('t6d').textContent='לאייפון בקרוב ב-App Store';
+$('t6c').innerHTML='זמין עכשיו<br>ב-App Store וב-Google Play'; Object.assign($('t6c').style,{fontSize:'48px',lineHeight:'1.2',borderRadius:'60px',padding:'24px 20px',top:'1180px'});
+$('t6d').innerHTML='<span dir="ltr">ryz-app.netlify.app/tagid</span>';
 $('wv').innerHTML=Array.from({length:17},(_,i)=>`<i id="w_${i}" style="display:block;width:10px;border-radius:5px;background:#FFC72C"></i>`).join('');
 window.frame=function(t){
   scenes(SC,t);
