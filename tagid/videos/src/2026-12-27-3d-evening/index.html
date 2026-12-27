@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="he"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:Heebo;src:url(assets/fonts/Heebo.woff) format("woff");font-weight:100 900}
+:root{--ground:#05070B;--yellow:#FFC72C;--ink:#10131A}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ground)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ground);font-family:Heebo;font-weight:900;color:#fff;direction:rtl}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.t{position:absolute;left:40px;width:1000px;text-align:center;line-height:1.08;letter-spacing:-3px;white-space:nowrap;text-shadow:0 6px 40px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.6)}
+.y{color:var(--yellow)}
+.shade{position:absolute;left:0;top:0;width:1080px;height:760px;background:linear-gradient(rgba(5,7,11,.82),rgba(5,7,11,.5) 60%,rgba(5,7,11,0))}
+#ill{left:120px;top:236px;width:auto;height:auto;font-size:28px;font-weight:600;color:#c9cdd6;z-index:50}
+#flash{background:#fff;opacity:0;z-index:40}
+.pill{position:absolute;left:390px;top:1330px;width:300px;height:96px;border-radius:48px;background:rgba(16,19,26,.86);border:3px solid #3a4050;font-size:52px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:-1px}
+.day{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0}
+#card{position:absolute;left:104px;top:620px;width:800px}
+#card img{width:800px;display:block;border-radius:40px;box-shadow:0 40px 120px #000}
+.ring{position:absolute;border-radius:28px;border:8px solid var(--yellow);box-shadow:0 0 50px rgba(255,199,44,.7);opacity:0}
+#tap{position:absolute;width:110px;height:110px;border-radius:55px;background:rgba(255,255,255,.55);border:6px solid #fff;opacity:0}
+.glow{position:absolute;left:-200px;top:300px;width:1408px;height:1300px;background:radial-gradient(closest-side,rgba(255,199,44,.22),rgba(255,199,44,0))}
+#ph{position:absolute;left:272px;top:632px;width:536px;height:1141px;border-radius:64px;background:#1b1f29;box-shadow:0 0 0 3px #3a4050,0 60px 140px #000}
+#hm{position:absolute;left:280px;top:640px;width:520px;border-radius:56px}
+#mr{position:absolute;left:430px;top:916px;width:220px;height:220px;border-radius:110px;border:8px solid var(--yellow);opacity:0}
+#lc{position:absolute;left:104px;top:1290px;width:800px}
+#lc img{width:800px;display:block;border-radius:30px;box-shadow:0 30px 90px #000}
+.w{display:inline-block}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+ <video id="v-sofa" class="clip" data-start="0" data-duration="5" data-track-index="0" src="assets/sofa.mp4" muted playsinline></video>
+ <img id="bg" class="clip" data-start="5" data-duration="4.5" data-track-index="0" src="assets/bg.jpg" alt="">
+ <video id="v-relax" class="clip" data-start="9.5" data-duration="3" data-track-index="0" src="assets/relax.mp4" muted playsinline></video>
+
+ <div id="s1" class="clip" data-start="0" data-duration="5" data-track-index="1"><div class="shade" style="top:auto;bottom:0;height:900px;background:linear-gradient(rgba(5,7,11,0),rgba(5,7,11,.75) 40%,rgba(5,7,11,.85))"></div>
+  <div class="t" id="a1" style="top:1130px;font-size:140px">10 שעות<br><span class="y">בשטח.</span></div>
+  <div class="t" id="a2" style="top:1130px;font-size:116px;opacity:0">ועכשיו עוד ערב<br><span class="y">של הצעות.</span></div></div>
+
+ <div id="s3" class="clip" data-start="5" data-duration="4.5" data-track-index="1"><div class="glow"></div>
+  <div id="ph"></div><img id="hm" src="assets/home.png" alt=""><div id="mr"></div>
+  <div class="t y" id="c0" style="top:292px;font-size:80px">עם תגיד אומרים:</div>
+  <div class="t" id="c1" style="top:392px;font-size:66px;letter-spacing:-1.5px;line-height:1.15"><span class="w">״יוסי</span> <span class="w">מחולון,</span> <span class="w y">ברז</span> <span class="w y">מטבח</span><br><span class="w y">ושתי</span> <span class="w y">ניאגרות.״</span></div>
+  <div class="t" id="c2" style="top:392px;font-size:104px;opacity:0">וההצעה <span class="y">מוכנה.</span></div>
+  <div id="lc"><img src="assets/last.png" alt=""><div class="ring" id="r1" style="left:-10px;top:-10px;width:820px;height:150px"></div></div></div>
+
+ <div id="s4" class="clip" data-start="9.5" data-duration="3" data-track-index="1"><div class="shade" style="top:auto;bottom:0;height:900px;background:linear-gradient(rgba(5,7,11,0),rgba(5,7,11,.75) 40%,rgba(5,7,11,.85))"></div>
+  <div class="t" id="e1" style="top:1150px;font-size:104px">ההצעה יצאה מהשטח.<br><span class="y">והערב נשאר שלך.</span></div></div>
+
+ <div id="s6" class="clip" data-start="12.5" data-duration="3.5" data-track-index="1"><div class="glow"></div>
+  <div id="g2" style="position:absolute;left:104px;width:800px;top:430px;display:flex;align-items:center;justify-content:center;gap:36px;font-size:230px;letter-spacing:-9px;line-height:1.1"><img src="assets/mark.svg" style="width:215px;border-radius:50px" alt=""><span>תגיד<span class="y">.</span></span></div>
+  <div class="t" id="g3" style="top:770px;font-size:76px;font-weight:800;letter-spacing:-1px">כסף בכיס. <span class="y">בלי בלגן.</span></div>
+  <div class="t" id="g4" style="top:1010px;font-size:50px;font-weight:800;letter-spacing:-.5px">זמין עכשיו ב-App Store וב-Google Play</div>
+  <div class="t" id="g5" style="top:1100px;font-size:44px;font-weight:600;letter-spacing:0;color:#B9BDC7;direction:ltr">ryz-app.netlify.app/tagid</div></div>
+
+ <div id="flash" class="clip" data-start="0" data-duration="16" data-track-index="8"></div>
+ <div id="ill" class="clip" data-start="0" data-duration="16" data-track-index="9">המחשה</div>
+ <audio id="mix" data-start="0" data-duration="16" data-track-index="10" src="assets/mix.wav"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true,defaults:{ease:"power3.out",duration:.4}});
+const slam=(id,at,s=1.8)=>tl.set(id,{opacity:0},0).set(id,{opacity:1},at).fromTo(id,{scale:s},{scale:1,duration:.34,ease:"expo.out",immediateRender:false},at);
+tl.fromTo("#a1",{scale:1},{scale:1.04,duration:2.5,ease:"none"},0).to("#a1",{opacity:0,y:-40,duration:.25,ease:"power2.in"},2.45);
+tl.fromTo("#a2",{opacity:0,y:50},{opacity:1,y:0,duration:.4,immediateRender:false},2.7).to("#a2",{opacity:0,duration:.2},4.8);
+slam("#c0",5.05,1.6);tl.from(["#ph","#hm"],{y:900,duration:.6,ease:"back.out(1.2)"},5.1);
+tl.fromTo("#mr",{opacity:0,scale:.8},{opacity:1,scale:1.15,duration:.5,repeat:3,yoyo:true,immediateRender:false},5.6);
+const W=[0,.22,.5,.72,1.0,1.22];document.querySelectorAll("#c1 .w").forEach((e,i)=>tl.from(e,{y:40,opacity:0,scale:.8,duration:.26,ease:"back.out(2)"},5.75+W[i]));
+tl.to("#mr",{opacity:0,duration:.2},7.6).to("#c1",{opacity:0,y:-40,duration:.2},7.55).fromTo("#c2",{opacity:0,y:50},{opacity:1,y:0,duration:.35,immediateRender:false},7.7)
+ .from("#lc",{y:500,opacity:0,duration:.5,ease:"back.out(1.4)"},7.8).fromTo("#r1",{opacity:0,scale:1.2},{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},8.4)
+ .to(["#ph","#hm","#lc"],{y:-1700,duration:.4,ease:"power3.in"},9.1).to(["#c0","#c2"],{opacity:0,duration:.2},9.2);
+tl.from("#e1",{y:60,opacity:0},9.7).to("#e1",{opacity:0,duration:.15},12.35);
+tl.from("#g2",{scale:.3,opacity:0,duration:.5,ease:"back.out(1.8)"},12.55).from("#g3",{y:50,opacity:0},13.05).from("#g4",{y:50,opacity:0},13.4).from("#g5",{y:40,opacity:0},13.6);
+tl.fromTo("#flash",{opacity:.6},{opacity:0,duration:.28,ease:"expo.out",immediateRender:false},5.0);
+tl.to({p:0},{p:1,duration:16,ease:"none"},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
