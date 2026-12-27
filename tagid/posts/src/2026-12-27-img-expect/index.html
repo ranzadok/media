@@ -1,0 +1,46 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../videos/src/common/common.css">
+<style>
+html,body{width:1080px;height:1350px}
+.cap .w{opacity:1;transform:none}
+.sol{position:absolute;left:70px;right:70px;top:862px;background:#fff;border-radius:40px;padding:30px 40px 30px;color:#10131A;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.sol b{display:block;font-size:46px;font-weight:900;line-height:1.25}
+.sol span{display:block;font-size:34px;font-weight:700;color:#55607A;margin-top:8px}
+</style></head><body>
+<svg width="1080" height="1350">
+  <defs><radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7FD3E0" stop-opacity=".40"/><stop offset="1" stop-color="#7FD3E0" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1350" fill="#123A4A"/>
+  <circle cx="540" cy="540" r="440" fill="url(#lamp)"/>
+  <!-- wall AC unit, just installed -->
+  <g transform="translate(330 330)">
+    <rect x="0" y="0" width="420" height="120" rx="22" fill="#F4F7FA"/><rect x="0" y="86" width="420" height="34" rx="12" fill="#DCE3EA"/>
+    <path d="M40 104 h340" stroke="#B8C4D0" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="380" cy="34" r="8" fill="#1FA055"/>
+        <g transform="translate(450 20)"><circle r="22" fill="#1FA055"/><path d="M-10 0 l7 8 13 -15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <!-- window -->
+  <rect x="70" y="330" width="180" height="250" rx="14" fill="#0C2A36"/><path d="M160 330 v250 M70 455 h180" stroke="#1E4E60" stroke-width="10"/>
+  <rect y="806" width="1080" height="544" fill="#0C2A36"/><rect y="792" width="1080" height="16" fill="#E6D8C3"/>
+  <!-- ladder -->
+  <g transform="translate(860 470)" stroke="#C9D3E6" stroke-width="12" stroke-linecap="round"><path d="M0 0 L-50 330 M90 0 L140 330"/><path d="M-12 80 h112 M-25 165 h138 M-38 250 h164"/></g>
+</svg>
+<div id="cust" style="position:absolute;left:300px;top:372px;width:312px;height:468px"></div>
+<div id="pro" style="position:absolute;left:590px;top:372px;width:312px;height:468px"></div>
+<div class="cap" id="cap" style="top:66px;left:40px;right:40px;font-size:100px"></div>
+<div class="sol"><b>עם תגיד: מה שסיכמתם כתוב בהצעה,<br><span style="display:inline;color:#10131A;background:#FFC72C;padding:0 10px;border-radius:12px;font-size:46px;font-weight:900;margin:0">והלקוח אישר וחתם עליו.</span></b><span>העבודה נסגרת אצלך, והערב נשאר שלך.</span>
+  <div class="btn" style="font-size:42px;padding:18px 20px;margin-top:20px">זמין עכשיו ב-App Store וב-Google Play</div><div style="text-align:center;font-size:30px;font-weight:700;color:#55607A;margin-top:12px" dir="ltr">ryz-app.netlify.app/tagid</div></div>
+<div class="ill" style="top:auto;bottom:20px;left:70px;color:rgba(255,255,255,.8)">המחשה</div>
+<div style="position:absolute;bottom:18px;right:70px;color:#fff;font-weight:900;font-size:40px">תגיד<span class="y">.</span></div>
+<script src="../../../videos/src/common/common.js"></script>
+<script>
+const sad=s=>s.replace(/M150 205 l40 [\d.]+/,'M150 212 l40 -12').replace(/M250 205 l-40 [\d.]+/,'M250 212 l-40 -12');
+const gray=s=>s.replace(/M120 190 q80 -100 160 0 q-10 -40 -80 -46 q-70 6 -80 46z/,'M116 205 q-4 -40 20 -54 l8 40 z M284 205 q4 -40 -20 -54 l-8 40 z');
+// customer (left): older man, gray hair, pointing up at the AC
+let c=gray(person({skin:'#E9BFA0',hair:'#B8BCC4',shirt:'#B5443B',pants:'#3A3F55',mood:-0.2,armL:150,armR:0}));
+$('cust').innerHTML=c;
+// technician (right): woman with cap, holding a screwdriver
+let w=sad(person({skin:'#7A4E34',hair:'#1A1210',shirt:'#3E8FB0',pants:'#24324A',cap:true,overalls:false,mood:-0.4,armL:8,armR:14}));
+w=w.replace('<circle cx="118" cy="505" r="24"','<rect x="112" y="520" width="12" height="70" rx="5" fill="#9AA6B8"/><rect x="106" y="500" width="24" height="34" rx="8" fill="#FFC72C"/><circle cx="118" cy="505" r="24"');
+$('pro').innerHTML=w;
+words($('cap'),'״רגע, זה לא כלול?״|*שבוע אחרי שסיימת.*');
+</script></body></html>

@@ -1,0 +1,125 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../common/common.css">
+<style>
+.dep{display:flex;justify-content:space-between;align-items:center;margin-top:18px;background:#EAF6EF;border:3px dashed #1FA055;border-radius:24px;padding:16px 24px;font-size:34px;font-weight:900;color:#157A43}
+.paybtn{margin-top:16px;background:#10131A;color:#fff;border-radius:999px;padding:16px 20px;text-align:center;font-size:34px;font-weight:900}
+</style>
+</head><body>
+
+<!-- S1: supply store, paying for materials out of pocket -->
+<div class="sc" id="s1">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#E8743B"/>
+   <g transform="translate(0 330)"><g fill="#C95E2B"><rect x="60" y="560" width="300" height="20"/><rect x="60" y="820" width="300" height="20"/><rect x="720" y="560" width="300" height="20"/><rect x="720" y="820" width="300" height="20"/></g>
+   <g fill="#F4D7B5"><rect x="80" y="480" width="70" height="80" rx="8"/><rect x="170" y="500" width="90" height="60" rx="8"/><rect x="280" y="470" width="60" height="90" rx="8"/>
+    <rect x="740" y="490" width="80" height="70" rx="8"/><rect x="840" y="470" width="70" height="90" rx="8"/><rect x="930" y="500" width="70" height="60" rx="8"/>
+    <rect x="90" y="740" width="100" height="80" rx="8"/><rect x="210" y="760" width="120" height="60" rx="8"/><rect x="750" y="750" width="120" height="70" rx="8"/><rect x="890" y="730" width="100" height="90" rx="8"/></g>
+   <g stroke="#9FB2C4" stroke-width="18" stroke-linecap="round"><path d="M760 690 h220"/><path d="M760 650 h220"/></g></g>
+   <rect y="1560" width="1080" height="360" fill="#7A3A1C"/><rect y="1548" width="1080" height="16" fill="#F4D7B5"/>
+   <!-- counter with boxes -->
+   <rect x="80" y="1300" width="420" height="260" rx="16" fill="#9A4A22"/><rect x="70" y="1288" width="440" height="24" rx="10" fill="#F4D7B5"/>
+   <g><rect x="110" y="1170" width="150" height="120" rx="10" fill="#D9A86C"/><path d="M110 1210 h150" stroke="#B8874E" stroke-width="6"/>
+      <rect x="280" y="1120" width="120" height="170" rx="10" fill="#E2B67C"/><path d="M280 1170 h120" stroke="#B8874E" stroke-width="6"/>
+      <rect x="410" y="1200" width="80" height="90" rx="10" fill="#D9A86C"/></g>
+  </svg>
+  <div id="rc1" style="position:absolute;left:110px;top:1010px;width:200px;height:300px"></div>
+  <div id="c1" style="position:absolute;left:520px;top:960px;width:420px;height:630px"></div>
+  <div class="cap" id="cap1" style="top:300px;font-size:76px"></div>
+</div>
+
+<!-- S2: night in the van, deposit feels awkward -->
+<div class="sc" id="s2">
+  <svg width="1080" height="1920"><defs><radialGradient id="ph2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9CC8FF" stop-opacity=".45"/><stop offset="1" stop-color="#9CC8FF" stop-opacity="0"/></radialGradient></defs>
+   <rect width="1080" height="1920" fill="#14213D"/>
+   <g fill="#F4E9C8"><circle cx="160" cy="680" r="5"/><circle cx="420" cy="620" r="4"/><circle cx="760" cy="700" r="5"/><circle cx="930" cy="610" r="4"/><circle cx="600" cy="760" r="3"/></g>
+   <circle cx="880" cy="760" r="60" fill="#F4E9C8"/><circle cx="905" cy="745" r="56" fill="#14213D"/>
+   <circle cx="560" cy="1300" r="300" fill="url(#ph2)"/>
+   <!-- stacked boxes in the van -->
+   <g><rect x="80" y="1260" width="170" height="140" rx="10" fill="#B8874E"/><rect x="100" y="1130" width="140" height="130" rx="10" fill="#C99A5E"/><rect x="820" y="1240" width="190" height="160" rx="10" fill="#B8874E"/></g>
+   <rect y="1400" width="1080" height="520" fill="#0B1428"/><rect y="1392" width="1080" height="14" fill="#2B3A5E"/>
+  </svg>
+  <div id="c2" style="position:absolute;left:330px;top:900px;width:420px;height:630px"></div>
+  <div class="bubble" id="b2" style="left:120px;top:690px;font-size:42px;background:#2B3A5E;color:#fff">לבקש מקדמה מהלקוח?</div>
+  <div class="cap" id="cap2" style="top:330px;font-size:90px"></div>
+</div>
+
+<!-- S3: with Tagid: quote with deposit, approved -->
+<div class="sc" id="s3">
+  <svg width="1080" height="1920"><rect width="1080" height="1920" fill="#FBEBD9"/>
+   <circle cx="930" cy="1540" r="300" fill="#F6DCC0"/><circle cx="110" cy="640" r="170" fill="#F8E2CB"/>
+   <rect y="1640" width="1080" height="280" fill="#E9B98A"/></svg>
+  <div id="c3" style="position:absolute;left:690px;top:1190px;width:300px;height:450px"></div>
+  <div class="card" id="card3" style="top:540px;padding:28px 42px;left:110px">
+    <h4>הצעת מחיר · אינסטלציה</h4>
+    <div class="row"><span>ברז מטבח</span><span>350 ₪</span></div>
+    <div class="row"><span>ניאגרה × 2</span><span>1,800 ₪</span></div>
+    <div class="row"><span>מע״מ</span><span>387 ₪</span></div>
+    <div class="tot" style="padding:14px 28px;margin-top:18px"><span style="font-size:38px">סה״כ</span><b dir="rtl" style="font-size:58px">2,537 ₪</b></div>
+    <div class="dep" id="dep3"><span>מקדמה עם החתימה</span><span>30%</span></div>
+    <div class="paybtn" id="pay3">קישור לתשלום המקדמה</div>
+  </div>
+  <div class="stamp" id="st3" style="left:140px;top:1300px;font-size:72px;opacity:0">מיכל אישרה ✓</div>
+  <div class="cap light" id="cap3" style="top:250px;font-size:60px"></div>
+</div>
+
+<!-- S4: promise, evening at home -->
+<div class="sc" id="s4">
+  <svg width="1080" height="1920"><defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173B3F"/><stop offset="1" stop-color="#2F6A5E"/></linearGradient>
+   <radialGradient id="lamp4" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".55"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient></defs>
+   <rect width="1080" height="1920" fill="url(#g4)"/>
+   <circle cx="200" cy="900" r="320" fill="url(#lamp4)"/>
+   <rect x="190" y="880" width="20" height="720" fill="#0F2A2D"/><path d="M120 880 h160 l-30 -110 h-100z" fill="#FFE3A3"/>
+   <rect x="240" y="1330" width="720" height="260" rx="60" fill="#C7D9C2"/><rect x="210" y="1260" width="120" height="330" rx="50" fill="#AFC6A9"/><rect x="870" y="1260" width="120" height="330" rx="50" fill="#AFC6A9"/>
+   <rect y="1600" width="1080" height="320" fill="#0F2A2D"/></svg>
+  <div id="c4" style="position:absolute;left:380px;top:930px;width:440px;height:660px"></div>
+  <div class="cap" id="cap4" style="top:330px;font-size:80px"></div>
+</div>
+
+<div class="sc end" id="s5"></div>
+<div class="ill">המחשה</div>
+
+<script src="../common/common.js"></script>
+<script>
+const SC=[['s1',0,3.4],['s2',3.4,6.6],['s3',6.6,12.0],['s4',12.0,13.7],['s5',13.7,16.0]];
+const PLUMB={skin:'#C68863',hair:'#4A2E1A',shirt:'#2F8F5B',pants:'#3B2F2A',must:true};
+const full=s=>s.replace(/M120 190 q80 -100 160 0 q-10 -40 -80 -46 q-70 6 -80 46z/,'M113 212 q0 -84 87 -84 q87 0 87 84 q-18 -40 -87 -40 q-69 0 -87 40z');
+const sad=s=>s.replace(/M150 205 l40 [\d.]+/,'M150 212 l40 -12').replace(/M250 205 l-40 [\d.]+/,'M250 212 l-40 -12');
+// wallet in right hand (open, empty)
+const wallet='<rect x="70" y="470" width="96" height="64" rx="10" fill="#5A3A22"/><rect x="78" y="478" width="80" height="20" rx="5" fill="#3E2716"/><circle cx="118" cy="505" r="24"';
+const withWallet=s=>s.replace('<circle cx="118" cy="505" r="24"',wallet);
+const tea='<rect x="250" y="470" width="62" height="70" rx="12" fill="#FFC72C"/><path d="M312 485 q26 0 26 22 q0 22 -26 22" stroke="#FFC72C" stroke-width="9" fill="none"/><circle cx="282" cy="505" r="24"';
+const withTea=s=>s.replace('<circle cx="282" cy="505" r="24"',tea);
+function receipt(len){ // a long receipt with lines only, no numbers
+  let lines=''; for(let i=0;i<Math.floor(len/26);i++) lines+=`<path d="M24 ${30+i*26} h${i%3?120:90}" stroke="#B9B2A6" stroke-width="6" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 200 300" width="100%" height="100%" style="position:static;overflow:visible"><path d="M10 0 h180 v${len} l-15 10 l-15 -10 l-15 10 l-15 -10 l-15 10 l-15 -10 l-15 10 l-15 -10 l-15 10 l-15 -10 l-15 10 l-15 -10 z" fill="#FFFDF6" stroke="#D9CFBF" stroke-width="3"/>${lines}</svg>`; }
+endCard($('s5'));
+$('t6c').innerHTML='זמין עכשיו<br>ב-App Store וב-Google Play'; Object.assign($('t6c').style,{fontSize:'48px',lineHeight:'1.2',borderRadius:'60px',padding:'24px 20px',top:'1180px'});
+$('t6d').innerHTML='<span dir="ltr">ryz-app.netlify.app/tagid</span>';
+window.frame=function(t){
+  scenes(SC,t);
+  if(t<3.7){ const l=t;
+    hook($('cap1'),'קנית חומרים מהכיס.|*ועוד לא קיבלת שקל.*',l);
+    $('c1').innerHTML=full(sad(withWallet(person({...PLUMB,mood:-0.4,blink:blinkAt(l,.2),armR:10+Math.sin(l*2)*3,armL:6}))));
+    const len=Math.min(260,60+l*160); $('rc1').innerHTML=receipt(len);
+  }
+  if(t>3.1&&t<6.9){ const l=t-3.4;
+    $('c2').innerHTML=full(sad(person({...PLUMB,shirt:'#2A6E4A',mood:-0.5,blink:blinkAt(l,.3),armL:40,phone:true,phoneX:352,phoneY:396,tilt:Math.sin(l*1.4)*1})));
+    const kb=back((l-0.3)/0.35); $('b2').style.opacity=E((l-0.3)/0.12); $('b2').style.transform=`scale(${0.6+0.4*kb})`; $('b2').style.transformOrigin='80% 100%';
+    words($('cap2'),'ומחר מתחילים|*בלי שקל ביד.*'); reveal($('cap2'),l,0.05,0.13);
+  }
+  if(t>6.3&&t<12.3){ const l=t-6.6;
+    const ok=l>3.4;
+    $('c3').innerHTML=full(person({...PLUMB,mood:ok?1:0.5,blink:blinkAt(l,.1),armL:40,phone:true,phoneX:352,phoneY:396}));
+    const kc=back((l-0.2)/0.45); $('card3').style.opacity=E((l-0.2)/0.15); $('card3').style.transform=`translateY(${(1-kc)*220}px)`;
+    const kd=E((l-1.2)/0.25); $('dep3').style.transform=`scale(${1+0.08*Math.sin(Math.PI*kd)})`;
+    const kp=E((l-2.0)/0.25); $('pay3').style.transform=`scale(${1+0.08*Math.sin(Math.PI*kp)})`;
+    const ks=back((l-3.4)/0.35); $('st3').style.opacity=E((l-3.4)/0.1); $('st3').style.transform=`rotate(-8deg) scale(${2.2-1.2*ks})`;
+    words($('cap3'),l<2.6?'עם תגיד:|*מקדמה עם החתימה.*':'הלקוח מאשר,|*ורואה כמה מקדמה*|*ואיך לשלם.*'); reveal($('cap3'),l,l<2.6?0.05:2.6,0.11);
+  }
+  if(t>11.7&&t<14.0){ const l=t-12.0;
+    $('c4').innerHTML=full(withTea(person({...PLUMB,shirt:'#E8A23A',pants:'#2F3346',mood:1,blink:blinkAt(l,.6),armL:20+Math.sin(l*2)*4,armR:8,bob:Math.sin(l*3)*3})));
+    words($('cap4'),'העבודה נסגרת אצלך.|*והערב נשאר שלך.*'); reveal($('cap4'),l,0.02,0.1);
+  }
+  if(t>13.4) endAnim(t-13.7);
+};
+frame(0);
+</script></body></html>
