@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="he"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:Heebo;src:url(assets/fonts/Heebo.woff) format("woff");font-weight:100 900}
+:root{--ground:#05070B;--yellow:#FFC72C;--ink:#10131A}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ground)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ground);font-family:Heebo;font-weight:900;color:#fff;direction:rtl}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.t{position:absolute;left:40px;width:1000px;text-align:center;line-height:1.08;letter-spacing:-3px;white-space:nowrap;text-shadow:0 6px 40px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.6)}
+.y{color:var(--yellow)}
+.shade{position:absolute;left:0;top:0;width:1080px;height:760px;background:linear-gradient(rgba(5,7,11,.82),rgba(5,7,11,.5) 60%,rgba(5,7,11,0))}
+#ill{left:120px;top:236px;width:auto;height:auto;font-size:28px;font-weight:600;color:#c9cdd6;z-index:50}
+#flash{background:#fff;opacity:0;z-index:40}
+.pill{position:absolute;left:390px;top:1330px;width:300px;height:96px;border-radius:48px;background:rgba(16,19,26,.86);border:3px solid #3a4050;font-size:52px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:-1px}
+.day{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0}
+#card{position:absolute;left:104px;top:700px;width:800px}
+#card img{width:800px;display:block;border-radius:40px;box-shadow:0 40px 120px #000}
+.ring{position:absolute;border-radius:28px;border:8px solid var(--yellow);box-shadow:0 0 50px rgba(255,199,44,.7);opacity:0}
+#tap{position:absolute;width:110px;height:110px;border-radius:55px;background:rgba(255,255,255,.55);border:6px solid #fff;opacity:0}
+.glow{position:absolute;left:-200px;top:300px;width:1408px;height:1300px;background:radial-gradient(closest-side,rgba(255,199,44,.22),rgba(255,199,44,0))}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17" data-width="1080" data-height="1920">
+ <video id="v-wait" class="clip" data-start="0" data-duration="7" data-track-index="0" src="assets/wait.mp4" muted playsinline></video>
+ <img id="bg" class="clip" data-start="7" data-duration="4.6" data-track-index="0" src="assets/bg.jpg" alt="">
+ <video id="v-yes" class="clip" data-start="11.6" data-duration="1.8" data-track-index="0" src="assets/yes.mp4" muted playsinline></video>
+
+ <div id="s1" class="clip" data-start="0" data-duration="7" data-track-index="1"><div class="shade"></div>
+  <div class="t" id="a1" style="top:300px;font-size:136px">שלחת הצעה.<br><span class="y">ומאז? שקט.</span></div>
+  <div class="t" id="a2" style="top:300px;font-size:124px;opacity:0">להתקשר שוב?<br><span class="y">לא נעים להציק.</span></div>
+  <div class="pill" id="pill"><div class="day" id="d1">יום 1</div><div class="day" id="d2">יום 2</div><div class="day" id="d3">יום 3</div><div class="day" id="d4">יום 4</div></div></div>
+
+ <div id="s3" class="clip" data-start="7" data-duration="4.6" data-track-index="1"><div class="glow"></div>
+  <div class="t y" id="c0" style="top:300px;font-size:84px">עם תגיד:</div>
+  <div class="t" id="c1" style="top:395px;font-size:100px">רואים מתי<br><span class="y">ההצעה נפתחה.</span></div>
+  <div class="t" id="c2" style="top:395px;font-size:100px;opacity:0">והתזכורת מוכנה<br><span class="y">בלחיצה.</span></div>
+  <div id="card"><img src="assets/row.png" alt=""><div class="ring" id="r1" style="left:562px;top:188px;width:216px;height:64px"></div><div class="ring" id="r2" style="left:410px;top:290px;width:378px;height:118px"></div><div id="tap" style="left:545px;top:290px"></div></div></div>
+
+ <div id="s4" class="clip" data-start="11.6" data-duration="1.8" data-track-index="1"><div class="shade" style="top:auto;bottom:0;height:900px;background:linear-gradient(rgba(5,7,11,0),rgba(5,7,11,.75) 40%,rgba(5,7,11,.85))"></div>
+  <div class="t" id="e1" style="top:1150px;font-size:140px">לא מנחשים.<br><span class="y">יודעים.</span></div></div>
+
+ <div id="s6" class="clip" data-start="13.4" data-duration="3.6" data-track-index="1"><div class="glow"></div>
+  <div id="g2" style="position:absolute;left:104px;width:800px;top:430px;display:flex;align-items:center;justify-content:center;gap:36px;font-size:230px;letter-spacing:-9px;line-height:1.1"><img src="assets/mark.svg" style="width:215px;border-radius:50px" alt=""><span>תגיד<span class="y">.</span></span></div>
+  <div class="t" id="g3" style="top:760px;font-size:66px;font-weight:800;letter-spacing:-1px;line-height:1.3">העבודה נסגרת אצלך,<br><span class="y">והערב נשאר שלך.</span></div>
+  <div class="t" id="g4" style="top:1010px;font-size:50px;font-weight:800;letter-spacing:-.5px">זמין עכשיו ב-App Store וב-Google Play</div>
+  <div class="t" id="g5" style="top:1100px;font-size:44px;font-weight:600;letter-spacing:0;color:#B9BDC7;direction:ltr">ryz-app.netlify.app/tagid</div></div>
+
+ <div id="flash" class="clip" data-start="0" data-duration="17" data-track-index="8"></div>
+ <div id="ill" class="clip" data-start="0" data-duration="17" data-track-index="9">המחשה</div>
+ <audio id="mix" data-start="0" data-duration="17" data-track-index="10" src="assets/mix.wav"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true,defaults:{ease:"power3.out",duration:.4}});
+const slam=(id,at,s=1.8)=>tl.set(id,{opacity:0},0).set(id,{opacity:1},at).fromTo(id,{scale:s},{scale:1,duration:.34,ease:"expo.out",immediateRender:false},at);
+tl.fromTo("#a1",{scale:1},{scale:1.04,duration:3.4,ease:"none"},0).to("#a1",{opacity:0,y:-40,duration:.25,ease:"power2.in"},3.35);
+tl.fromTo("#a2",{opacity:0,y:50},{opacity:1,y:0,duration:.4,immediateRender:false},3.6).to("#a2",{opacity:0,duration:.2},6.8);
+tl.from("#pill",{y:80,opacity:0,duration:.5},.6);
+[1,2,3,4].forEach((n,i)=>{const at=.7+i*1.45;tl.fromTo("#d"+n,{opacity:0,y:40},{opacity:1,y:0,duration:.3,immediateRender:false},at);if(n<4)tl.to("#d"+n,{opacity:0,y:-40,duration:.25},at+1.2)});
+tl.to("#pill",{opacity:0,duration:.25},6.7);
+slam("#c0",7.05,1.6);tl.from("#c1",{y:60,opacity:0},7.35).from("#card",{y:700,opacity:0,duration:.6,ease:"back.out(1.3)"},7.25)
+ .fromTo("#r1",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},8.05)
+ .to("#c1",{opacity:0,y:-40,duration:.2},9.05).fromTo("#c2",{opacity:0,y:50},{opacity:1,y:0,duration:.35,immediateRender:false},9.2)
+ .to("#r1",{opacity:0,duration:.2},9.1).fromTo("#r2",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},9.35)
+ .fromTo("#tap",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.25},10.0).to("#tap",{scale:.8,duration:.1},10.25).to("#tap",{scale:1.25,opacity:0,duration:.3},10.35)
+ .to("#card",{scale:1.04,duration:.25,yoyo:true,repeat:1},10.25)
+ .to("#card",{y:-1500,duration:.4,ease:"power3.in"},11.2).to(["#c0","#c2"],{opacity:0,duration:.2},11.3);
+slam("#e1",11.75,1.6);tl.to("#e1",{opacity:0,duration:.15},13.25);
+tl.from("#g2",{scale:.3,opacity:0,duration:.5,ease:"back.out(1.8)"},13.45).from("#g3",{y:50,opacity:0},13.95).from("#g4",{y:50,opacity:0},14.3).from("#g5",{y:40,opacity:0},14.5);
+tl.fromTo("#flash",{opacity:.7},{opacity:0,duration:.28,ease:"expo.out",immediateRender:false},7.0);
+tl.fromTo("#flash",{opacity:.6},{opacity:0,duration:.28,ease:"expo.out",immediateRender:false},11.6);
+tl.to({p:0},{p:1,duration:17,ease:"none"},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>

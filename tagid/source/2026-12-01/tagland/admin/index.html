@@ -58,6 +58,18 @@ select{min-height:38px;border-radius:10px;border:1.5px solid var(--line);backgro
   <h2>דף הלידים · 14 ימים אחרונים</h2>
   <div class="card"><table><thead><tr><th>יום</th><th>מקור</th><th>נכנסו לדף</th><th>פתחו טופס</th><th>התחילו למלא</th><th>שלחו פרטים</th><th>נכנסו לדמו</th><th>בנו הצעה בדמו</th></tr></thead><tbody id="site"><tr><td colspan="8" class="muted">טוען…</td></tr></tbody></table></div>
   <p class="muted" style="margin-top:8px">ספירה אנונימית של ביקורים, לפי המקור שבקישור (‎?src=). "ישיר" = בלי מקור.</p>
+  <h2>מקורות · מה עובד</h2>
+  <p class="muted" style="margin:0 0 8px">תקופה: <select id="days" aria-label="תקופה"><option value="7">7 ימים</option><option value="14" selected>14 ימים</option><option value="30">30 ימים</option><option value="90">90 ימים</option></select></p>
+  <div class="kpis" id="srcK"></div>
+  <h3 style="margin:18px 0 8px">לפי רשת</h3>
+  <div class="card"><table><thead><tr><th>רשת</th><th>נכנסו</th><th>לחצו על חנות</th><th>המרה</th><th>App Store</th><th>Google Play</th></tr></thead><tbody id="byNet"><tr><td colspan="6" class="muted">טוען…</td></tr></tbody></table></div>
+  <h3 style="margin:18px 0 8px">לפי כאב (נושא הפוסט)</h3>
+  <div class="card"><table><thead><tr><th>כאב</th><th>נכנסו</th><th>לחצו על חנות</th><th>המרה</th></tr></thead><tbody id="byPain"></tbody></table></div>
+  <h3 style="margin:18px 0 8px">כל הקישורים</h3>
+  <div class="card"><table><thead><tr><th>קישור (src)</th><th>נכנסו</th><th>לחצו על חנות</th><th>המרה</th><th>App Store</th><th>Play</th><th>דמו</th><th>אחרון</th></tr></thead><tbody id="bySrc"></tbody></table></div>
+  <h3 style="margin:18px 0 8px">מה עושים באתר</h3>
+  <div class="card"><table><thead><tr><th>דף</th><th>פעולה</th><th>אנשים</th></tr></thead><tbody id="evs"></tbody></table></div>
+  <p class="muted" style="margin-top:8px">"לחצו על חנות" הוא לא התקנה. התקנות אמיתיות רואים ב-App Store Connect וב-Google Play Console. מנוע הרשתות נלקח מתחילת ה-src (fb, ig, tt, home).</p>
   <h2>עסקים</h2>
   <input class="search" id="q" type="search" placeholder="חיפוש לפי מייל, שם עסק או טלפון" aria-label="חיפוש עסק">
   <div class="card"><table><thead><tr><th>עסק</th><th>מייל</th><th>טלפון</th><th>מסלול</th><th>בתוקף עד</th><th>הצעות החודש</th><th>הצטרף</th><th>הפעלה ידנית</th></tr></thead><tbody id="biz"></tbody></table></div>
@@ -116,6 +128,20 @@ load();
   const rows=data||[]; const sum=k=>rows.reduce((x,r)=>x+Number(r[k]||0),0);
   t.innerHTML = rows.length ? `<tr><td><b>סה״כ</b></td><td></td><td><b>${sum("visits")}</b></td><td><b>${sum("opens")}</b></td><td><b>${sum("starts")}</b></td><td><b>${sum("sent")}</b></td><td><b>${sum("demo")}</b></td><td><b>${sum("quotes")}</b></td></tr>`+rows.map(r=>`<tr><td>${new Date(r.day).toLocaleDateString("he-IL")}</td><td dir="ltr">${esc(r.src)}</td><td>${r.visits}</td><td>${r.opens}</td><td>${r.starts}</td><td>${r.sent}</td><td>${r.demo}</td><td>${r.quotes}</td></tr>`).join("") : `<tr><td colspan="8" class="muted">עוד אין ביקורים שנספרו.</td></tr>`; })();
 })();
+(async()=>{ const NET={fb:"פייסבוק",ig:"אינסטגרם",tt:"טיקטוק",home:"האתר",web:"האתר","tagid-site":"האתר"};
+  const pct=(a,b)=>b?Math.round(a/b*1000)/10+"%":"—";
+  async function src(){ const d=+$("days").value;
+    const { data, error }=await sb.rpc("admin_src_funnel",{ p_days:d }); if(error){ $("byNet").innerHTML=`<tr><td colspan="6" class="muted">צריך להריץ פעם אחת את 0007_src_funnel.sql ב-Supabase.</td></tr>`; return; }
+    const R=data||[], sum=k=>R.reduce((x,r)=>x+Number(r[k]||0),0);
+    $("srcK").innerHTML=`<div class="kpi"><b>${sum("visitors")}</b><span>נכנסו</span></div><div class="kpi y"><b>${sum("store")}</b><span>לחצו על חנות</span></div><div class="kpi"><b>${pct(sum("store"),sum("visitors"))}</b><span>המרה לחנות</span></div><div class="kpi"><b>${sum("leads")}</b><span>לחצו להתחיל / שלחו</span></div>`;
+    const net={}, pain={};
+    R.forEach(r=>{ const p=String(r.src).split("-"); const n=NET[p[0]]||(r.src==="ישיר"?"ישיר":p[0]); const a=net[n]||(net[n]={v:0,s:0,a:0,g:0}); a.v+=+r.visitors;a.s+=+r.store;a.a+=+r.appstore;a.g+=+r.play;
+      if(p.length>=3&&/^\d{8}$/.test(p[1])){ const k=p.slice(2).filter(x=>x!=="img").join("-"); const b=pain[k]||(pain[k]={v:0,s:0}); b.v+=+r.visitors; b.s+=+r.store; } });
+    $("byNet").innerHTML=Object.entries(net).sort((x,y)=>y[1].s-x[1].s||y[1].v-x[1].v).map(([n,a])=>`<tr><td><b>${esc(n)}</b></td><td>${a.v}</td><td>${a.s}</td><td>${pct(a.s,a.v)}</td><td>${a.a}</td><td>${a.g}</td></tr>`).join("")||`<tr><td colspan="6" class="muted">אין נתונים עדיין.</td></tr>`;
+    $("byPain").innerHTML=Object.entries(pain).sort((x,y)=>y[1].s-x[1].s||y[1].v-x[1].v).map(([k,b])=>`<tr><td><b>${esc(k)}</b></td><td>${b.v}</td><td>${b.s}</td><td>${pct(b.s,b.v)}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">אין עדיין פוסטים עם src בפורמט החדש.</td></tr>`;
+    $("bySrc").innerHTML=R.map(r=>`<tr><td dir="ltr">${esc(r.src)}</td><td>${r.visitors}</td><td>${r.store}</td><td>${pct(+r.store,+r.visitors)}</td><td>${r.appstore}</td><td>${r.play}</td><td>${r.demo}</td><td>${r.last_at?new Date(r.last_at).toLocaleString("he-IL"):""}</td></tr>`).join("");
+    const ev=await sb.rpc("admin_ev_counts",{ p_days:d }); $("evs").innerHTML=(ev.data||[]).map(r=>`<tr><td>${esc(r.page)}</td><td dir="ltr">${esc(r.ev)}</td><td>${r.sessions}</td></tr>`).join(""); }
+  $("days").onchange=src; src(); })();
 </script>
 </body>
 </html>
