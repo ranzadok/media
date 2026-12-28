@@ -1,0 +1,42 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../videos/src/common/common.css">
+<style>
+html,body{width:1080px;height:1350px}
+.cap .w{opacity:1;transform:none}
+.sol{position:absolute;left:70px;right:70px;top:862px;background:#fff;border-radius:40px;padding:30px 40px 30px;color:#10131A;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.sol b{display:block;font-size:46px;font-weight:900;line-height:1.25}
+.sol span{display:block;font-size:34px;font-weight:700;color:#55607A;margin-top:8px}
+.msg{position:absolute;left:90px;top:420px;width:400px;background:#fff;color:#10131A;border-radius:36px 36px 36px 8px;padding:22px 30px;font-size:38px;font-weight:800;line-height:1.22;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.msg small{display:block;font-size:24px;font-weight:700;color:#7A8296;margin-top:8px}
+</style></head><body>
+<svg width="1080" height="1350">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1846"/><stop offset=".45" stop-color="#6B2F5C"/><stop offset=".6" stop-color="#C8643F"/></linearGradient></defs>
+  <rect width="1080" height="1350" fill="url(#sky)"/>
+  <!-- buildings -->
+  <g fill="#1E1233"><rect x="0" y="520" width="200" height="290"/><rect x="190" y="580" width="150" height="230"/><rect x="760" y="540" width="170" height="270"/><rect x="920" y="600" width="160" height="210"/></g>
+  <g fill="#F2B36B" opacity=".75"><rect x="30" y="560" width="30" height="40"/><rect x="110" y="620" width="30" height="40"/><rect x="230" y="620" width="26" height="36"/><rect x="800" y="580" width="30" height="40"/><rect x="960" y="640" width="26" height="36"/></g>
+  <!-- street -->
+  <rect y="806" width="1080" height="544" fill="#1A1424"/><rect y="792" width="1080" height="16" fill="#3A2E48"/>
+  <!-- van -->
+  <g transform="translate(560 560)">
+    <rect x="0" y="40" width="440" height="200" rx="26" fill="#E9ECF2"/><path d="M300 40 h60 q60 0 80 70 v130 h-140 z" fill="#D5DAE3"/>
+    <rect x="330" y="70" width="80" height="60" rx="10" fill="#3B4B66"/>
+    <rect x="30" y="110" width="220" height="16" rx="8" fill="#FFC72C"/>
+    <circle cx="90" cy="240" r="38" fill="#14101C"/><circle cx="90" cy="240" r="15" fill="#6A7080"/><circle cx="350" cy="240" r="38" fill="#14101C"/><circle cx="350" cy="240" r="15" fill="#6A7080"/>
+  </g>
+</svg>
+<div class="msg">תודה, כבר סגרתי<br>עם מישהו אחר.<small>נשלח 18:12</small></div>
+<div id="pro" style="position:absolute;left:470px;top:372px;width:312px;height:468px"></div>
+<div class="cap" id="cap" style="top:66px;left:40px;right:40px;font-size:84px"></div>
+<div class="sol"><b>עם תגיד: אומרים את העבודה,<br><span style="display:inline;color:#10131A;background:#FFC72C;padding:0 10px;border-radius:12px;font-size:46px;font-weight:900;margin:0">וההצעה יוצאת כבר מהשטח.</span></b><span>העבודה נסגרת אצלך, והערב נשאר שלך.</span>
+  <div class="btn" style="font-size:42px;padding:18px 20px;margin-top:20px">זמין עכשיו ב-App Store וב-Google Play</div><div style="text-align:center;font-size:30px;font-weight:700;color:#55607A;margin-top:12px" dir="ltr">ryz-app.netlify.app/tagid</div></div>
+<div class="ill" style="top:auto;bottom:20px;left:70px;color:rgba(255,255,255,.8)">המחשה</div>
+<div style="position:absolute;bottom:18px;right:70px;color:#fff;font-weight:900;font-size:40px">תגיד<span class="y">.</span></div>
+<script src="../../../videos/src/common/common.js"></script>
+<script>
+const sad=s=>s.replace(/M150 205 l40 [\d.]+/,'M150 212 l40 -12').replace(/M250 205 l-40 [\d.]+/,'M250 212 l-40 -12');
+// electrician: dark curly-ish hair, green shirt, cap, looking at phone
+let p=sad(person({skin:'#C68E62',hair:'#1A1210',shirt:'#2F7D5B',pants:'#2B2F44',cap:true,overalls:true,mood:-0.5,armL:6,armR:-8,phone:true,phoneX:92,phoneY:448,phoneGlow:'#BFE3FF'}));
+$('pro').innerHTML=p;
+words($('cap'),'אמרת ״אשלח בערב״.|*הוא סגר עם מי ששלח ראשון.*');
+</script></body></html>
