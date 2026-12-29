@@ -1,0 +1,47 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../videos/src/common/common.css">
+<style>
+html,body{width:1080px;height:1350px}
+.cap .w{opacity:1;transform:none}
+.sol{position:absolute;left:70px;right:70px;top:862px;background:#fff;border-radius:40px;padding:30px 40px 30px;color:#10131A;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.sol b{display:block;font-size:46px;font-weight:900;line-height:1.25}
+.sol span{display:block;font-size:34px;font-weight:700;color:#55607A;margin-top:8px}
+.chip{position:absolute;background:#fff;color:#10131A;border-radius:28px;padding:14px 24px;font-size:32px;font-weight:800;line-height:1.15;box-shadow:0 16px 40px rgba(0,0,0,.35);white-space:nowrap}
+.chip i{font-style:normal;display:inline-block;width:16px;height:16px;border-radius:50%;margin-left:12px;vertical-align:middle}
+</style></head><body>
+<svg width="1080" height="1350">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2E33"/><stop offset=".6" stop-color="#14555A"/></linearGradient></defs>
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <!-- half-tiled wall -->
+  <g fill="#1B6A6C" stroke="#0E4347" stroke-width="4">
+    <rect x="560" y="430" width="120" height="120"/><rect x="680" y="430" width="120" height="120"/><rect x="800" y="430" width="120" height="120"/><rect x="920" y="430" width="120" height="120"/>
+    <rect x="560" y="550" width="120" height="120"/><rect x="680" y="550" width="120" height="120"/><rect x="800" y="550" width="120" height="120"/><rect x="920" y="550" width="120" height="120"/>
+    <rect x="560" y="670" width="120" height="130"/><rect x="680" y="670" width="120" height="130"/><rect x="800" y="670" width="120" height="130"/><rect x="920" y="670" width="120" height="130"/>
+  </g>
+  <!-- floor -->
+  <rect y="800" width="1080" height="550" fill="#0A2226"/><rect y="792" width="1080" height="12" fill="#21494C"/>
+  <!-- ladder -->
+  <g stroke="#C9CED8" stroke-width="12" stroke-linecap="round"><line x1="930" y1="380" x2="985" y2="800"/><line x1="1030" y1="380" x2="1060" y2="800"/>
+  <line x1="940" y1="470" x2="1036" y2="470"/><line x1="952" y1="560" x2="1044" y2="560"/><line x1="964" y1="650" x2="1050" y2="650"/><line x1="975" y1="740" x2="1056" y2="740"/></g>
+  <!-- toolbox -->
+  <g transform="translate(410 730)"><rect x="0" y="20" width="150" height="72" rx="10" fill="#D9452B"/><rect x="0" y="20" width="150" height="16" fill="#B23722"/><path d="M45 20 v-16 h60 v16" stroke="#3A3F4A" stroke-width="9" fill="none"/></g>
+  <!-- tile boxes -->
+  <g transform="translate(880 735)"><rect width="90" height="60" rx="6" fill="#B98A55"/><rect y="0" width="90" height="12" fill="#9C7243"/></g>
+</svg>
+<div class="chip" style="left:80px;top:390px"><i style="background:#E5484D"></i>לקוח חדש מתקשר</div>
+<div class="chip" style="left:120px;top:490px"><i style="background:#FFC72C"></i>״מתי אתה מגיע?״</div>
+<div class="chip" style="left:70px;top:590px"><i style="background:#FFC72C"></i>הצעה לשלוח עד הערב</div>
+<div class="chip" style="left:110px;top:690px"><i style="background:#8A93A6"></i>קבלות לסדר</div>
+<div id="pro" style="position:absolute;left:560px;top:366px;width:312px;height:468px"></div>
+<div class="cap" id="cap" style="top:66px;left:40px;right:40px;font-size:80px"></div>
+<div class="sol"><b>עם תגיד: אומרים את העבודה,<br><span style="display:inline;color:#10131A;background:#FFC72C;padding:0 10px;border-radius:12px;font-size:46px;font-weight:900;margin:0">וההצעות והלקוחות במקום אחד.</span></b><span>העבודה נסגרת אצלך, והערב נשאר שלך.</span>
+  <div class="btn" style="font-size:42px;padding:18px 20px;margin-top:20px">זמין עכשיו ב-App Store וב-Google Play</div><div style="text-align:center;font-size:30px;font-weight:700;color:#55607A;margin-top:12px" dir="ltr">ryz-app.netlify.app/tagid</div></div>
+<div class="ill" style="top:auto;bottom:20px;left:70px;color:rgba(255,255,255,.8)">המחשה</div>
+<div style="position:absolute;bottom:18px;right:70px;color:#fff;font-weight:900;font-size:40px">תגיד<span class="y">.</span></div>
+<script src="../../../videos/src/common/common.js"></script>
+<script>
+// tiler: short dark hair, beard-like mustache, mustard work shirt, grey pants, phone at ear, tired
+let p=person({skin:'#9A6440',hair:'#20160F',shirt:'#C98A2B',pants:'#3B4252',must:true,mood:-0.4,armL:150,armR:-6,phone:true,phoneX:276,phoneY:196,phoneGlow:'#BFE3FF'});
+$('pro').innerHTML=p;
+words($('cap'),'שטח, לקוחות, הצעות, ניירת.|*והכול על אדם אחד.*');
+</script></body></html>
