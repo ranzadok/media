@@ -126,6 +126,58 @@ elif which in('sofa','relax'):
         if o.name.startswith('mouth'): o.scale=(1.35,.4,.3)
       sc_=1+.0*T;k=ease(T/1.5);cm.location=(1.2-.3*k,-5.0+.5*k,2.1)
     cm.rotation_euler=(Vector((-.2,0,1.3))-cm.location).to_track_quat('-Z','Y').to_euler()
+elif which in('paint','paintok'):
+  # painted room: old wall behind/left, fresh mint stripe that grows
+  g=rbox('floor',30,.2,30,1,mat('fl','#6B5A48',.7));g.rotation_euler=(math.pi/2,0,0);g.location=(0,6,0)
+  OLD=mat('old','#B9AE9C',.9);NEW=mat('new','#4FC3A1',.55)
+  wl=rbox('wall',.3,14,9,.05,OLD);wl.location=(-1.3,2,4.4)
+  back=rbox('back',14,.3,9,.05,mat('bk','#9C9384',.9));back.location=(0,3.6,4.4)
+  door=rbox('door',1.6,.35,3.0,.05,mat('dk','#2A2420',.9));door.location=(1.6,3.45,1.5)
+  pnt=rbox('pnt',.06,2.6,1,.02,NEW);pnt.location=(-1.13,.3,.5)
+  tray=rbox('tray',.7,.5,.12,.05,mat('tr','#2B6FD6',.4));tray.rotation_euler=(math.pi/2,0,0);tray.location=(-.6,-.9,.06)
+  cyl(.28,.12,(-.6,-.9,.13),NEW,v=32)
+  lad=mat('ld','#C9CED6',.3,.8)
+  for x in(1.9,2.5): cyl(.04,2.4,(x,1.4,1.2),lad,rot=(-.18,0,0))
+  for z in(.5,1.0,1.5,2.0): cyl(.03,.6,(2.2,1.4-.18*z,z),lad,rot=(0,math.pi/2,0))
+  area((3,-5,5),(0,0,1),5,300,'#FFF1DA');area((-3,-4,3),(0,0,1),3,90,'#9FC2FF');world('#2A2D36',.5)
+  C=worker(skin='#8D5A3B',shirt='#F2F2F2',pants='#2F4A7A',hat='#FFC72C',vest='#FF7A1A')
+  C['R'].rotation_euler=(0,0,-math.pi/2+.55);C['R'].location=(.05,.0,0)
+  sh,up,el,hand=C['arms'][1];sh2,up2,el2,hand2=C['arms'][-1]
+  rh=emp('rh',(0,0,0),hand);hm=mat('hm','#E04A2C',.4)
+  cyl(.035,.55,(0,0,-.27),hm,rh)
+  rl=cyl(.12,.46,(0,0,-.58),NEW,rh,rot=(math.pi/2,0,0),v=32)
+  if which=='paint': cm=cam((3.6,-4.2,2.0),(-.6,.3,1.4),32)
+  else: cm=cam((3.0,-5.6,2.0),(-.2,.3,1.45),30)
+  def upd(i):
+    if which=='paint':
+      m=.9
+      for j in list(range(0,i,2))+[i]:
+        pose(j);bpy.context.view_layer.update();m=max(m,rl.matrix_world.translation.z-.05)
+      pnt.scale=(1,1,m);pnt.location.z=m/2
+    else: pose(i)
+  def pose(i):
+    T=i/30
+    if which=='paint':
+      st=.5-.5*math.cos(T*2*math.pi/1.25)  # stroke 0..1
+      look=ease((T-1.7)/.3)-ease((T-2.7)/.35)
+      a=1.45+.35*st*(1-look*.8)
+      up.rotation_euler=(-a,0,.1);el.rotation_euler=(-.35,0,0);rh.rotation_euler=(.25,0,0)
+      up2.rotation_euler=(-.25,0,.15);el2.rotation_euler=(-.5,0,0)
+      C['torso'].rotation_euler=(.05,0,-.25+.5*st*(1-look))
+      C['head'].rotation_euler=(-.1+.1*st,0,1.25*look)
+      for o in C['head'].children_recursive:
+        if o.name.startswith('mouth'): o.scale=(1,.35,.42-.2*look)
+        if o.name.startswith('brow'): o.location.z=.39+.04*look
+      k=ease(T/3.0);cm.location=(3.6-.4*k,-4.2+.7*k,2.0);cm.rotation_euler=(Vector((-.6,.3,1.4))-cm.location).to_track_quat('-Z','Y').to_euler()
+    else:
+      pnt.scale=(1,1,2.6);pnt.location.z=1.3;pnt.dimensions=(.06,4.2,2.6);pnt.location.y=.0
+      e=ease(T/.5);C['R'].rotation_euler=(0,0,(-math.pi/2+.55)*(1-e)+(.45)*e);C['R'].location=(.05+.3*e,-.3*e,0)
+      u=spring(T-.2,11,6.5);up.rotation_euler=(-.15,-2.7*u,0);el.rotation_euler=(0,1.0*u,0);rh.rotation_euler=(0,0,0)
+      up2.rotation_euler=(-.2,0,-.3);el2.rotation_euler=(-1.6,0,.0)
+      C['head'].rotation_euler=(-.1,0,.1*math.sin(T*5)*math.exp(-T))
+      for o in C['head'].children_recursive:
+        if o.name.startswith('mouth'): o.scale=(1.35,.4,.36)
+      k=ease(T/1.5);cm.location=(3.0-.3*k,-5.6+.5*k,2.0);cm.rotation_euler=(Vector((-.2,.3,1.45))-cm.location).to_track_quat('-Z','Y').to_euler()
 os.makedirs(which,exist_ok=True)
 for i in range(a,bb):
   fp=f'{which}/{i:03d}.jpg'
