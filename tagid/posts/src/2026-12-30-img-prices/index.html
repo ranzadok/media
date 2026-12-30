@@ -1,0 +1,48 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../videos/src/common/common.css">
+<style>
+html,body{width:1080px;height:1350px}
+.cap .w{opacity:1;transform:none}
+.sol{position:absolute;left:70px;right:70px;top:862px;background:#fff;border-radius:40px;padding:30px 40px 30px;color:#10131A;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.sol b{display:block;font-size:46px;font-weight:900;line-height:1.25}
+.sol span{display:block;font-size:34px;font-weight:700;color:#55607A;margin-top:8px}
+.tag{position:absolute;background:#fff;color:#10131A;border-radius:14px;padding:6px 14px;font-size:34px;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(-6deg)}
+.tag i{font-style:normal;color:#E5484D}
+.note{position:absolute;left:250px;top:610px;width:250px;background:#FFF8E6;color:#10131A;border-radius:14px;padding:18px 20px;font-size:30px;font-weight:800;line-height:1.25;box-shadow:0 16px 40px rgba(0,0,0,.4);transform:rotate(5deg)}
+.note s{color:#8A93A6;text-decoration-thickness:4px}
+</style></head><body>
+<svg width="1080" height="1350">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1638"/><stop offset=".6" stop-color="#4A2753"/></linearGradient></defs>
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <!-- store shelves -->
+  <g><rect x="40" y="420" width="470" height="16" rx="6" fill="#8A6A9A"/><rect x="40" y="600" width="470" height="16" rx="6" fill="#8A6A9A"/><rect x="40" y="780" width="470" height="16" rx="6" fill="#8A6A9A"/>
+  <rect x="36" y="380" width="14" height="420" fill="#6E5480"/><rect x="500" y="380" width="14" height="420" fill="#6E5480"/></g>
+  <!-- paint buckets -->
+  <g><rect x="70" y="330" width="90" height="90" rx="10" fill="#E9ECF2"/><rect x="70" y="355" width="90" height="26" fill="#FF8A3D"/>
+  <rect x="180" y="330" width="90" height="90" rx="10" fill="#E9ECF2"/><rect x="180" y="355" width="90" height="26" fill="#3DA5FF"/></g>
+  <!-- cable rolls -->
+  <g><circle cx="110" cy="550" r="48" fill="#E5484D"/><circle cx="110" cy="550" r="18" fill="#2A1638"/><circle cx="225" cy="550" r="48" fill="#2C7BE5"/><circle cx="225" cy="550" r="18" fill="#2A1638"/></g>
+  <!-- pipes -->
+  <g fill="#C9CED8"><rect x="70" y="745" width="300" height="20" rx="10"/><rect x="70" y="720" width="300" height="20" rx="10"/><rect x="70" y="695" width="300" height="20" rx="10"/></g>
+  <!-- floor -->
+  <rect y="800" width="1080" height="550" fill="#1E0F28"/><rect y="792" width="1080" height="12" fill="#5B3C6B"/>
+  <!-- cart -->
+  <g transform="translate(840 640)" stroke="#C9CED8" stroke-width="10" fill="none" stroke-linecap="round"><path d="M0 0 h40 l30 110 h150 l25 -90 h-195"/><circle cx="90" cy="140" r="12" fill="#C9CED8"/><circle cx="200" cy="140" r="12" fill="#C9CED8"/></g>
+  <g transform="translate(900 595)"><rect width="70" height="70" rx="8" fill="#E9ECF2"/><rect y="18" width="70" height="20" fill="#FF8A3D"/><circle cx="130" cy="40" r="34" fill="#E5484D"/><circle cx="130" cy="40" r="12" fill="#1E0F28"/></g>
+</svg>
+<div class="tag" style="left:150px;top:300px"><i>▲</i> מחיר חדש</div>
+<div class="tag" style="left:300px;top:480px"><i>▲</i> התייקר</div>
+<div class="note">ההצעה ששלחת:<br><s>מחירון ישן</s></div>
+<div id="pro" style="position:absolute;left:540px;top:366px;width:312px;height:468px"></div>
+<div class="cap" id="cap" style="top:66px;left:40px;right:40px;font-size:84px"></div>
+<div class="sol"><b>עם תגיד: המחירון שלכם שמור.<br><span style="display:inline;color:#10131A;background:#FFC72C;padding:0 10px;border-radius:12px;font-size:46px;font-weight:900;margin:0">מעדכנים פעם אחת, וההצעה נבנית ממנו.</span></b><span>העבודה נסגרת אצלך, והערב נשאר שלך.</span>
+  <div class="btn" style="font-size:42px;padding:18px 20px;margin-top:20px">זמין עכשיו ב-App Store וב-Google Play</div><div style="text-align:center;font-size:30px;font-weight:700;color:#55607A;margin-top:12px" dir="ltr">ryz-app.netlify.app/tagid</div></div>
+<div class="ill" style="top:auto;bottom:20px;left:70px;color:rgba(255,255,255,.8)">המחשה</div>
+<div style="position:absolute;bottom:18px;right:70px;color:#fff;font-weight:900;font-size:40px">תגיד<span class="y">.</span></div>
+<script src="../../../videos/src/common/common.js"></script>
+<script>
+// electrician: light skin, ginger hair, teal work shirt, looking at the new price tags, worried
+let p=person({skin:'#F1C7A6',hair:'#B5562A',shirt:'#1F8A84',pants:'#2B2F3A',mood:-0.5,armL:40,armR:-20});
+$('pro').innerHTML=p;
+words($('cap'),'החומרים התייקרו.|*וההצעה עדיין במחיר הישן.*');
+</script></body></html>
